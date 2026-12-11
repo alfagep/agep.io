@@ -216,8 +216,28 @@
 
       .event-detail p { margin: 0; }
       .event-detail .place { padding-right: 2.4rem; font-size: .86rem; color: var(--gold); }
+      .event-detail .street { display: block; }
       .event-detail h2 { margin: .4rem 0 .55rem; font-size: clamp(1.42rem, 2.5vw, 1.85rem); }
       .event-detail .date { font-size: .95rem; }
+
+      .event-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .45rem .75rem;
+      }
+
+      .zoom-place {
+        min-height: 2.75rem;
+        padding: .45rem .75rem;
+        border: 1px solid var(--line);
+        border-radius: .45rem;
+        background: var(--ink);
+        color: var(--gold);
+        font-size: .875rem;
+      }
+
+      .zoom-place:hover:not(:disabled) { border-color: var(--gold); }
 
       .event-detail .coordinates {
         display: flex;
@@ -235,7 +255,6 @@
       }
 
       .event-detail .event-description { line-height: 1.5; }
-      .event-detail .map-note { margin-top: .6rem; color: var(--muted); font-size: .85rem; }
 
       .photo-trigger {
         display: grid;
@@ -369,7 +388,10 @@
           <article id="first-flight" aria-labelledby="flight-title" hidden>
             <p class="place">Село Лысогорка, Запорожский район, Запорожская область, Украина</p>
             <h2 id="flight-title">Первый полёт AlfaGravity</h2>
-            <p class="date"><time datetime="2007-10-13">13 октября 2007 года</time> · около обеда</p>
+            <div class="event-meta">
+              <p class="date"><time datetime="2007-10-13">13 октября 2007 года</time> · около обеда</p>
+              <button class="zoom-place" type="button" disabled>Приблизить место</button>
+            </div>
             <p>Владимир Езерский</p>
             <p class="coordinates"><span>47°39′27.59″N</span><span>35°06′24.95″E</span></p>
           </article>
@@ -377,9 +399,13 @@
             <header>
               <p class="place">
                 Посёлок Солнечный, Запорожский район, Запорожская область, Украина
+                <span class="street">ул. Престижная, 7</span>
               </p>
               <h2 id="device-title">Первое стационарное устройство</h2>
-              <p class="date">Лето <time datetime="2008">2008</time> года</p>
+              <div class="event-meta">
+                <p class="date">Лето <time datetime="2008">2008</time> года</p>
+                <button class="zoom-place" type="button" disabled>Приблизить место</button>
+              </div>
             </header>
             <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить коллаж">
               <img src="assets/first-stationary-device.jpg" width="843" height="843" alt="Коллаж с полётами на подвесной конструкции AlfaGravity" />
@@ -387,19 +413,23 @@
             </button>
             <div>
               <p class="event-description">Устройство для полётов AlfaGravity установили во дворе дома, в котором жил Владимир Езерский.</p>
-              <p class="map-note">На карте отмечен посёлок.</p>
+              <p class="coordinates"><span>47°53′33.36″N</span><span>35°03′11.61″E</span></p>
             </div>
           </article>
           <article id="lutsk-device" aria-labelledby="lutsk-device-title" hidden>
             <header>
               <p class="place">
                 Луцк, Луцкий район, Волынская область, Украина
+                <span class="street">ул. Коперника, 43</span>
               </p>
               <h2 id="lutsk-device-title">Устройство для полётов в Луцке</h2>
-              <p class="date"><time datetime="2011">2011 год</time></p>
+              <div class="event-meta">
+                <p class="date"><time datetime="2011">2011 год</time></p>
+                <button class="zoom-place" type="button" disabled>Приблизить место</button>
+              </div>
             </header>
             <p class="event-description">После переезда в Луцк Владимир Езерский установил устройство для полётов AlfaGravity во дворе дома, в котором жил.</p>
-            <p class="map-note">На карте отмечен город.</p>
+            <p class="coordinates"><span>50°44′47.95″N</span><span>25°20′23.63″E</span></p>
           </article>
         </aside>
       </div>
@@ -428,8 +458,8 @@
     <script>
       document.addEventListener("DOMContentLoaded", () => {
         const firstFlight = [35 + 6 / 60 + 24.95 / 3600, 47 + 39 / 60 + 27.59 / 3600];
-        const sonyachne = [35.021, 47.89];
-        const lutsk = [25.325, 50.748];
+        const stationaryDeviceLocation = [35.053225, 47.8926];
+        const lutskCourtyard = [25 + 20 / 60 + 23.63 / 3600, 50 + 44 / 60 + 47.95 / 3600];
         const ukraineArea = [30.4, 49.25];
         const zaporizhzhiaArea = [35.13, 47.78];
         const countryOverviewZoom = 3;
@@ -474,24 +504,21 @@
             button: document.getElementById("visit-flight"),
             marker: createMarker("Лысогорка · 2007", "Лысогорка · первый полёт AlfaGravity"),
             location: firstFlight,
-            markerMinZoom: zaporizhzhiaMarkersZoom,
-            zoom: () => flyTo(firstFlight, 14.5)
+            markerMinZoom: zaporizhzhiaMarkersZoom
           },
           {
             card: document.getElementById("stationary-device"),
             button: document.getElementById("visit-device"),
             marker: createMarker("Солнечный · 2008", "Солнечный · первое стационарное устройство"),
-            location: sonyachne,
-            markerMinZoom: zaporizhzhiaMarkersZoom,
-            zoom: viewRegion
+            location: stationaryDeviceLocation,
+            markerMinZoom: zaporizhzhiaMarkersZoom
           },
           {
             card: document.getElementById("lutsk-device"),
             button: document.getElementById("visit-lutsk"),
             marker: createMarker("Луцк · 2011", "Луцк · устройство для полётов AlfaGravity"),
-            location: lutsk,
-            markerMinZoom: countryOverviewZoom,
-            zoom: () => flyTo(lutsk, 11)
+            location: lutskCourtyard,
+            markerMinZoom: countryOverviewZoom
           }
         ];
 
@@ -517,6 +544,10 @@
           if (!ready) return;
           const camera = { center, zoom, pitch: 0, bearing: 0 };
           map.stop().flyTo({ ...camera, duration: reducedMotion.matches ? 0 : 1050 });
+        }
+
+        function zoomToEvent(atlasEvent) {
+          flyTo(atlasEvent.location, 16.5);
         }
 
         function viewRegion() {
@@ -547,7 +578,7 @@
         function showEvent(atlasEvent, trigger, shouldZoom) {
           detailTrigger = trigger;
           setDetail(atlasEvent);
-          if (shouldZoom) atlasEvent.zoom();
+          if (shouldZoom) zoomToEvent(atlasEvent);
           // A resize can hide a marker that just opened the card.
           if (trigger && (trigger.hidden || trigger.matches(":focus-visible"))) {
             close.focus({ preventScroll: true });
@@ -570,6 +601,7 @@
           event.marker.setAttribute("aria-expanded", "false");
           event.button.addEventListener("click", () => showEvent(event, event.button, true));
           event.marker.addEventListener("click", () => showEvent(event, event.marker, false));
+          event.card.querySelector(".zoom-place").addEventListener("click", () => zoomToEvent(event));
         }
         countryMarker.addEventListener("click", viewUkraine);
         zaporizhzhiaMarker.addEventListener("click", viewRegion);
@@ -644,7 +676,8 @@
           status.hidden = true;
           world.disabled = false;
           for (const mode of modes) mode.disabled = false;
-          if (selectedEvent) selectedEvent.zoom();
+          for (const event of events) event.card.querySelector(".zoom-place").disabled = false;
+          if (selectedEvent) zoomToEvent(selectedEvent);
         });
       });
     </script>
