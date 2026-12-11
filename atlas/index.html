@@ -220,25 +220,6 @@
       .event-detail h2 { margin: .4rem 0 .55rem; font-size: clamp(1.42rem, 2.5vw, 1.85rem); }
       .event-detail .date { font-size: .95rem; }
 
-      .event-meta {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: .45rem .75rem;
-      }
-
-      .zoom-place {
-        min-height: 2.75rem;
-        padding: .45rem .75rem;
-        border: 1px solid var(--line);
-        border-radius: .45rem;
-        background: var(--ink);
-        color: var(--gold);
-        font-size: .875rem;
-      }
-
-      .zoom-place:hover:not(:disabled) { border-color: var(--gold); }
-
       .event-detail .coordinates {
         display: flex;
         flex-wrap: wrap;
@@ -388,10 +369,7 @@
           <article id="first-flight" aria-labelledby="flight-title" hidden>
             <p class="place">Село Лысогорка, Запорожский район, Запорожская область, Украина</p>
             <h2 id="flight-title">Первый полёт AlfaGravity</h2>
-            <div class="event-meta">
-              <p class="date"><time datetime="2007-10-13">13 октября 2007 года</time> · около обеда</p>
-              <button class="zoom-place" type="button" disabled>Приблизить место</button>
-            </div>
+            <p class="date"><time datetime="2007-10-13">13 октября 2007 года</time> · около обеда</p>
             <p>Владимир Езерский</p>
             <p class="coordinates"><span>47°39′27.59″N</span><span>35°06′24.95″E</span></p>
           </article>
@@ -402,10 +380,7 @@
                 <span class="street">ул. Престижная, 7</span>
               </p>
               <h2 id="device-title">Первое стационарное устройство</h2>
-              <div class="event-meta">
-                <p class="date">Лето <time datetime="2008">2008</time> года</p>
-                <button class="zoom-place" type="button" disabled>Приблизить место</button>
-              </div>
+              <p class="date">Лето <time datetime="2008">2008</time> года</p>
             </header>
             <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить коллаж">
               <img src="assets/first-stationary-device.jpg" width="843" height="843" alt="Коллаж с полётами на подвесной конструкции AlfaGravity" />
@@ -423,10 +398,7 @@
                 <span class="street">ул. Коперника, 43</span>
               </p>
               <h2 id="lutsk-device-title">Устройство для полётов в Луцке</h2>
-              <div class="event-meta">
-                <p class="date"><time datetime="2011">2011 год</time></p>
-                <button class="zoom-place" type="button" disabled>Приблизить место</button>
-              </div>
+              <p class="date"><time datetime="2011">2011 год</time></p>
             </header>
             <p class="event-description">После переезда в Луцк Владимир Езерский установил устройство для полётов AlfaGravity во дворе дома, в котором жил.</p>
             <p class="coordinates"><span>50°44′47.95″N</span><span>25°20′23.63″E</span></p>
@@ -575,10 +547,10 @@
           for (const event of events) event.marker.hidden = zoom < event.markerMinZoom;
         }
 
-        function showEvent(atlasEvent, trigger, shouldZoom) {
+        function showEvent(atlasEvent, trigger) {
           detailTrigger = trigger;
           setDetail(atlasEvent);
-          if (shouldZoom) zoomToEvent(atlasEvent);
+          zoomToEvent(atlasEvent);
           // A resize can hide a marker that just opened the card.
           if (trigger && (trigger.hidden || trigger.matches(":focus-visible"))) {
             close.focus({ preventScroll: true });
@@ -599,9 +571,8 @@
         for (const event of events) {
           event.marker.setAttribute("aria-controls", detail.id);
           event.marker.setAttribute("aria-expanded", "false");
-          event.button.addEventListener("click", () => showEvent(event, event.button, true));
-          event.marker.addEventListener("click", () => showEvent(event, event.marker, false));
-          event.card.querySelector(".zoom-place").addEventListener("click", () => zoomToEvent(event));
+          event.button.addEventListener("click", () => showEvent(event, event.button));
+          event.marker.addEventListener("click", () => showEvent(event, event.marker));
         }
         countryMarker.addEventListener("click", viewUkraine);
         zaporizhzhiaMarker.addEventListener("click", viewRegion);
@@ -676,7 +647,6 @@
           status.hidden = true;
           world.disabled = false;
           for (const mode of modes) mode.disabled = false;
-          for (const event of events) event.card.querySelector(".zoom-place").disabled = false;
           if (selectedEvent) zoomToEvent(selectedEvent);
         });
       });
