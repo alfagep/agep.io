@@ -113,6 +113,7 @@
       .actions {
         justify-content: center;
         flex-wrap: wrap;
+        gap: .5rem;
         border-top: 1px solid var(--line);
         padding-bottom: max(.75rem, env(safe-area-inset-bottom));
       }
@@ -131,6 +132,7 @@
       .actions .visit {
         display: grid;
         gap: .1rem;
+        padding-inline: .65rem;
         text-align: left;
       }
 
@@ -220,7 +222,7 @@
 
       .event-detail {
         position: relative;
-        width: min(24rem, 38vw);
+        width: clamp(19.5rem, 38vw, 24rem);
         min-height: 0;
         padding: 1.15rem 1.25rem;
         overflow: auto;
@@ -251,6 +253,44 @@
       }
 
       .event-detail .event-description { line-height: 1.5; }
+
+      .studio-nav {
+        display: flex;
+        justify-content: space-between;
+        gap: .3rem;
+        margin: -.65rem 1.8rem .9rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .studio-nav button {
+        min-height: 2.75rem;
+        padding: .4rem 0;
+        background: none;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        font-size: clamp(.72rem, 1.45vw, .88rem);
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      .studio-nav button:hover { color: var(--text); }
+      .studio-nav button[aria-pressed="true"] { color: var(--gold); border-color: currentColor; }
+      .studio-nav:not([hidden]) ~ article .place { padding-right: 0; }
+      .archive-film video {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: .45rem;
+        background: #080c10;
+      }
+
+      .archive-film figcaption { line-height: 1.4; }
+      .dynamics-story .event-description + .event-description { margin-top: .6rem; }
+      .event-detail .dynamics-question {
+        font: 500 1.3rem/1.24 Georgia, "Times New Roman", serif;
+        color: var(--gold);
+        text-wrap: balance;
+      }
 
       .street-view { margin: .9rem 0 0; }
 
@@ -412,13 +452,19 @@
         }
 
         .event-card--photo header { grid-column: 1 / -1; }
+        .studio-nav { margin: -.45rem 1.9rem .65rem 0; }
+        .studio-nav button { font-size: clamp(.72rem, 3.6vw, .9rem); }
+        .event-detail:has(.studio-nav:not([hidden])) {
+          max-height: min(60dvh, 32rem);
+        }
         .flight-marker[aria-expanded="true"]:not(.label-below) .flight-label {
           top: auto;
           bottom: calc(100% + .1rem);
         }
         .event-detail .event-description { font-size: .9rem; }
+        .event-detail .dynamics-question { font-size: 1.12rem; }
         .actions { gap: .35rem; }
-        .actions button { padding-inline: .6rem; }
+        .actions .visit { padding-inline: .6rem; }
       }
 
       @media (max-width: 27rem) {
@@ -436,7 +482,34 @@
         .toolbar { padding-inline: .65rem; }
         h1 { font-size: clamp(1.1rem, 5.25vw, 1.25rem); }
         .modes button { padding-inline: .43rem; font-size: .85rem; }
-        .actions button { padding-inline: .45rem; font-size: .81rem; }
+        .actions .visit { padding-inline: .35rem; font-size: .8rem; }
+      }
+
+      @media (max-width: 42rem) and (max-height: 47rem) {
+        .actions {
+          display: grid;
+          grid-template-columns: none;
+          grid-template-rows: repeat(2, auto);
+          grid-auto-flow: column;
+          grid-auto-columns: max-content;
+          justify-content: start;
+          overflow-x: auto;
+        }
+        .actions button { white-space: nowrap; }
+      }
+
+      @media (max-width: 42rem) {
+        .atlas:has(.event-detail:not([hidden])) .actions {
+          display: flex;
+          justify-content: flex-start;
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          scroll-padding-inline: .75rem;
+        }
+        .atlas:has(.event-detail:not([hidden])) .visit {
+          flex: 0 0 auto;
+          white-space: nowrap;
+        }
       }
     </style>
   </head>
@@ -651,6 +724,51 @@
               <figcaption>Из архива Владимира Езерского. <time datetime="2015-10-07">7 октября 2015 года</time>. AG-полёт на Успенской.</figcaption>
             </figure>
           </article>
+          <nav class="studio-nav" id="inber-nav" aria-label="Динамики на улице Веры Инбер, 5" hidden>
+            <button type="button" aria-controls="odesa-bettagravi" aria-pressed="false">BettaGravi</button>
+            <button type="button" aria-controls="odesa-gammagravi" aria-pressed="false">GammaGravi</button>
+            <button type="button" aria-controls="odesa-epsilongravi" aria-pressed="false">EpsilonGravi</button>
+          </nav>
+          <article class="event-card--photo dynamics-story" id="odesa-bettagravi" aria-labelledby="odesa-bettagravi-title" hidden>
+            <header>
+              <p class="place">Одесса, Одесская область, Украина<span class="street">ул. Веры Инбер, 5</span></p>
+              <h2 id="odesa-bettagravi-title">BettaGravi</h2>
+              <p class="date"><time datetime="2015-06-11">11 июня 2015 года</time></p>
+              <p class="event-description event-intro">Автор динамики — Владимир Езерский.</p>
+            </header>
+            <figure class="archive-photo gallery-lead archive-film">
+              <video controls playsinline muted preload="none" width="400" height="224"
+                src="assets/bettagravi-2015-06-11.mp4" poster="assets/bettagravi-2015-06-11.jpg"
+                aria-label="BettaGravi. Фрагмент «Бездны», 30 секунд без звука">
+                <a href="assets/bettagravi-2015-06-11.mp4">Открыть видео BettaGravi</a>
+              </video>
+              <figcaption>Фрагмент «Бездны». Владимир Езерский опубликовал это видео в день рождения BettaGravi.</figcaption>
+            </figure>
+            <div class="gallery-lead">
+              <p class="event-description dynamics-question">Ноги уже не касаются пола. Где теперь опора?</p>
+              <p class="event-description">В BettaGravi верёвки свободно движутся через блоки. Руки и ноги становятся опорой друг для друга. Чуть переносишь вес — и всё тело ищет новое равновесие.</p>
+            </div>
+          </article>
+          <article class="event-card--photo dynamics-story" id="odesa-gammagravi" aria-labelledby="odesa-gammagravi-title" hidden>
+            <header>
+              <p class="place">Одесса, Одесская область, Украина<span class="street">ул. Веры Инбер, 5</span></p>
+              <h2 id="odesa-gammagravi-title">GammaGravi</h2>
+              <p class="date"><time datetime="2015-10">Октябрь 2015 года</time></p>
+              <p class="event-description event-intro">Автор динамики — Владимир Езерский.</p>
+            </header>
+            <figure class="archive-photo gallery-lead archive-film">
+              <video controls playsinline muted preload="none" width="400" height="222"
+                src="assets/gammagravi-2016-01-03.mp4" poster="assets/gammagravi-2016-01-03.jpg"
+                aria-label="GammaGravi. Эксперимент у окна, 17 секунд без звука">
+                <a href="assets/gammagravi-2016-01-03.mp4">Открыть видео GammaGravi</a>
+              </video>
+              <figcaption>Эксперимент с GammaGravi. Владимир Езерский опубликовал это видео <time datetime="2016-01-03">3 января 2016 года</time>.</figcaption>
+            </figure>
+            <div class="gallery-lead">
+              <p class="event-description dynamics-question">Как двигаться плавно, когда скорость задаёшь уже не только ты?</p>
+              <p class="event-description">В GammaGravi эластичные тяги растягиваются под весом тела, а затем подхватывают тебя. У полёта появляется ритм. Ты можешь уловить его и продолжить движение.</p>
+            </div>
+          </article>
           <article class="event-card--photo" id="odesa-epsilongravi" aria-labelledby="odesa-epsilongravi-title" hidden>
             <header>
               <p class="place">
@@ -699,6 +817,12 @@
         </button>
         <button class="visit" type="button" id="visit-uspenska" aria-controls="event-detail" aria-expanded="false">
           <span>2014–2015</span>Успенская
+        </button>
+        <button class="visit" type="button" id="visit-bettagravi" aria-controls="event-detail" aria-expanded="false">
+          <span>Июнь 2015</span>BettaGravi
+        </button>
+        <button class="visit" type="button" id="visit-gammagravi" aria-controls="event-detail" aria-expanded="false">
+          <span>Окт. 2015</span>GammaGravi
         </button>
         <button class="visit" type="button" id="visit-epsilongravi" aria-controls="event-detail" aria-expanded="false">
           <span>2016</span>EpsilonGravi
@@ -765,10 +889,12 @@
           return button;
         }
 
-        const countryMarker = createMarker("Украина · 9 событий");
+        const countryMarker = createMarker("Украина · 11 событий");
         const zaporizhzhiaMarker = createMarker("Запорожская область · 2 события");
         const lutskMarker = createMarker("Луцк · 2 события");
-        const odesaMarker = createMarker("Одесса · 5 событий");
+        const odesaMarker = createMarker("Одесса · 7 событий");
+        const studioNav = document.getElementById("inber-nav");
+        const studioMarker = createMarker("3 динамики", "Одесса · Веры Инбер, 5 · BettaGravi, GammaGravi и EpsilonGravi");
         const events = [
           {
             card: document.getElementById("first-flight"),
@@ -827,29 +953,50 @@
             location: odesaUspenska,
             markerMinZoom: odesaMarkersZoom
           },
-          {
-            card: document.getElementById("odesa-epsilongravi"),
-            button: document.getElementById("visit-epsilongravi"),
-            marker: createMarker("EpsilonGravi · 2016", "Одесса · EpsilonGravi на улице Веры Инбер, 5"),
-            location: odesaInber,
-            markerMinZoom: odesaMarkersZoom
-          }
+          ...Array.from(studioNav.querySelectorAll("button"), tab => {
+            const card = document.getElementById(tab.getAttribute("aria-controls"));
+            return {
+              card, tab,
+              button: document.getElementById(card.id.replace("odesa-", "visit-")),
+              marker: studioMarker,
+              location: odesaInber,
+              markerMinZoom: odesaMarkersZoom
+            };
+          })
         ];
+
+        // Одна точка на карте может объединять несколько событий.
+        const places = new Map();
+        for (const event of events) {
+          if (!places.has(event.marker)) places.set(event.marker, event);
+        }
 
         function setDetail(atlasEvent) {
           const hash = atlasEvent ? "#" + atlasEvent.card.id : "";
           if (location.hash !== hash && (hash || selectedEvent)) {
             history.replaceState(history.state, "", hash || location.href.split("#")[0]);
           }
+          const button = (atlasEvent ?? selectedEvent)?.button;
+          if (selectedEvent !== atlasEvent) selectedEvent?.card.querySelector("video")?.pause();
           selectedEvent = atlasEvent;
+          studioNav.hidden = atlasEvent?.marker !== studioMarker;
           for (const event of events) {
             const selected = event === atlasEvent;
             event.card.hidden = !selected;
             event.button.setAttribute("aria-expanded", String(selected));
-            event.marker.setAttribute("aria-expanded", String(selected));
+            event.tab?.setAttribute("aria-pressed", String(selected));
+          }
+          for (const marker of places.keys()) {
+            marker.setAttribute("aria-expanded", String(marker === atlasEvent?.marker));
           }
           detail.hidden = !atlasEvent;
           detail.scrollTop = 0;
+          if (button) {
+            const bar = button.parentElement;
+            if (bar.scrollWidth > bar.clientWidth) {
+              bar.scrollLeft = button.offsetLeft - (bar.clientWidth - button.offsetWidth) / 2;
+            }
+          }
           if (ready) map.resize();
         }
 
@@ -875,7 +1022,7 @@
         function viewUkraine() {
           if (!ready) return;
           const bounds = new maplibregl.LngLatBounds();
-          for (const event of events) bounds.extend(event.location);
+          for (const event of places.values()) bounds.extend(event.location);
           const availableSize = Math.min(mapElement.clientWidth, mapElement.clientHeight);
           map.stop().fitBounds(bounds, {
             padding: Math.min(70, Math.floor(availableSize * 0.22)),
@@ -906,7 +1053,7 @@
           zaporizhzhiaMarker.hidden = zoom < countryOverviewZoom || zoom >= zaporizhzhiaMarkersZoom;
           lutskMarker.hidden = zoom < countryOverviewZoom || zoom >= lutskMarkersZoom;
           odesaMarker.hidden = zoom < countryOverviewZoom || zoom >= odesaMarkersZoom;
-          for (const event of events) event.marker.hidden = zoom < event.markerMinZoom;
+          for (const event of places.values()) event.marker.hidden = zoom < event.markerMinZoom;
         }
 
         function showEvent(atlasEvent, trigger) {
@@ -933,10 +1080,15 @@
         }
 
         for (const event of events) {
-          event.marker.setAttribute("aria-controls", detail.id);
-          event.marker.setAttribute("aria-expanded", "false");
           event.button.addEventListener("click", () => showEvent(event, event.button));
-          event.marker.addEventListener("click", () => showEvent(event, event.marker));
+          event.tab?.addEventListener("click", () => setDetail(event));
+        }
+        for (const [marker, firstEvent] of places) {
+          marker.setAttribute("aria-controls", detail.id);
+          marker.setAttribute("aria-expanded", "false");
+          marker.addEventListener("click", () => {
+            showEvent(selectedEvent?.marker === marker ? selectedEvent : firstEvent, marker);
+          });
         }
         countryMarker.addEventListener("click", viewUkraine);
         zaporizhzhiaMarker.addEventListener("click", viewRegion);
@@ -1052,7 +1204,7 @@
           addHistoryLine("odesa-romasenko", [odesaDolphin, odesaAtmosfera], odesaMarkersZoom);
           addHistoryLine("odesa-shyshko", [odesaDolphin, odesaUspenska], odesaMarkersZoom);
           addHistoryLine("odesa-piratovskyi", [odesaUspenska, odesaInber], odesaMarkersZoom);
-          for (const event of events) {
+          for (const event of places.values()) {
             new maplibregl.Marker({ element: event.marker, opacityWhenCovered: 0, subpixelPositioning: true })
               .setLngLat(event.location)
               .addTo(map);
