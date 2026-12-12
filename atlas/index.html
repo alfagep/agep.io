@@ -162,7 +162,7 @@
         background: radial-gradient(ellipse at 50% 48%, #1a2b30, #0a1014 74%);
       }
 
-      #atlas-map { position: absolute; inset: 0; }
+      #atlas-map { position: absolute; inset: 0; container-type: size; }
 
       .status {
         position: absolute;
@@ -212,6 +212,7 @@
       }
 
       .flight-marker:hover .flight-dot,
+      .flight-marker.has-card .flight-dot,
       .flight-marker[aria-expanded="true"] .flight-dot { background: #ffebc6; }
 
       .flight-label {
@@ -232,6 +233,87 @@
       .flight-marker.label-above .flight-label {
         top: auto;
         bottom: calc(100% + .1rem);
+      }
+
+      /* Вся группа закреплена на одной географической точке. */
+      .place-anchor { width: 2.75rem; height: 2.75rem; }
+      .place-anchor.is-open { z-index: 1; }
+      .place-anchor .flight-marker { position: relative; z-index: 1; }
+      .place-anchor.is-open .flight-label { padding-block: .18rem; }
+      .place-notes {
+        --dx: min(25cqw, 13.5rem);
+        --dy: clamp(5.25rem, 23cqh, 9.5rem);
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 0;
+        height: 0;
+        pointer-events: none;
+      }
+      .place-notes svg {
+        position: absolute;
+        left: calc(-1 * var(--dx));
+        top: calc(-1 * var(--dy));
+        width: calc(2 * var(--dx));
+        height: calc(2 * var(--dy));
+        fill: none;
+        stroke: #f3cf8c;
+        stroke-width: 2;
+        filter: drop-shadow(0 1px 2px #121d2a);
+      }
+      .place-note {
+        position: absolute;
+        display: flex;
+        gap: .7rem;
+        align-items: center;
+        justify-content: center;
+        width: min(45cqw, 13.25rem);
+        min-height: 3.3rem;
+        transform: translate(-50%, -50%);
+        padding: .35rem;
+        pointer-events: auto;
+        background: #111c21f7;
+        border: 1px solid var(--gold);
+        border-radius: .65rem;
+        box-shadow: 0 5px 16px #07111d66;
+        color: var(--text);
+        font: 650 .95rem/1.25 system-ui, sans-serif;
+        text-align: center;
+        touch-action: manipulation;
+      }
+      .place-note:hover, .place-note:focus-visible {
+        background: #26363d;
+        border-color: #ffebc6;
+      }
+      .place-note small {
+        display: block;
+        margin-top: .16rem;
+        color: #eaca92;
+        font-size: .78rem;
+        font-weight: 500;
+      }
+      .place-note img { display: none; }
+      @container (max-height: 22rem) {
+        .place-notes { --dy: 4.6rem; }
+        .place-note { padding-block: .2rem; min-height: 2.9rem; }
+        .place-anchor.is-open .flight-label { font-size: .74rem; padding: .1rem .35rem; }
+      }
+      @container (min-width: 29rem) and (min-height: 23rem) {
+        .place-note { text-align: left; justify-content: start; font-size: 1rem; }
+        .place-note img {
+          display: block;
+          width: 3.75rem;
+          height: 3.4rem;
+          object-fit: cover;
+          border-radius: .35rem;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .place-notes { animation: unfold .28s ease-out; }
+        @keyframes unfold {
+          from { opacity: 0; transform: scale(.55); }
+          to { opacity: 1; transform: scale(1); }
+        }
       }
 
       .event-detail {
@@ -473,7 +555,7 @@
         .event-detail:has(.studio-nav:not([hidden])) {
           max-height: min(60dvh, 32rem);
         }
-        .flight-marker[aria-expanded="true"]:not(.label-below) .flight-label {
+        .flight-marker.has-card:not(.label-below) .flight-label {
           top: auto;
           bottom: calc(100% + .1rem);
         }
@@ -911,6 +993,7 @@
         const odesaMarker = createMarker("Одесса · 7 событий");
         const studioNav = document.getElementById("inber-nav");
         const studioMarker = createMarker("Вера Инбер", "Одесса · Веры Инбер, 5 · BettaGravi, GammaGravi и EpsilonGravi");
+        studioMarker.dataset.place = "odesa-inber";
         const events = [
           {
             card: document.getElementById("first-flight"),
@@ -988,7 +1071,114 @@
           places.get(event.marker).push(event);
         }
 
+        const groups = new Map();
+        let openGroup = null;
+        let returnGroup = null;
+
+        function makeGroup(marker, items) {
+          const anchor = document.createElement("div");
+          anchor.className = "place-anchor";
+          const notes = document.createElement("div");
+          notes.className = "place-notes";
+          const hash = "#" + (marker.dataset.place || "place-" + items[0].card.id);
+          notes.id = "notes-" + hash.slice(1);
+          notes.setAttribute("role", "group");
+          notes.setAttribute("aria-label", marker.querySelector(".flight-label").textContent);
+          notes.hidden = true;
+          anchor.append(marker, notes);
+          marker.setAttribute("aria-controls", notes.id);
+
+          const svgNS = "http://www.w3.org/2000/svg";
+          const lines = document.createElementNS(svgNS, "svg");
+          lines.setAttribute("viewBox", "-100 -100 200 200");
+          lines.setAttribute("preserveAspectRatio", "none");
+          lines.setAttribute("aria-hidden", "true");
+          notes.append(lines);
+          const group = { marker, items, anchor, notes, hash };
+          groups.set(marker, group);
+
+          items.forEach((item, i) => {
+            const angle = (items.length === 2 ? .5 : 0) * Math.PI + i * 2 * Math.PI / items.length;
+            const [x, y] = items.length === 3
+              ? [[0, -1], [-1, 1], [1, 1]][i]
+              : [-Math.sin(angle), -Math.cos(angle)];
+            // Нижние ветви огибают название места под меткой.
+            const line = document.createElementNS(svgNS, "path");
+            const curve = items.length === 3 && y > 0 ? "C " + 92*x + " 0 " + 100*x + " 38 " : "L ";
+            line.setAttribute("d", "M 0 0 " + curve + 100*x + " " + 100*y);
+            line.setAttribute("vector-effect", "non-scaling-stroke");
+            lines.append(line);
+
+            const note = document.createElement("button");
+            note.type = "button";
+            note.className = "place-note";
+            note.style.left = "calc(var(--dx) * " + x + ")";
+            note.style.top = "calc(var(--dy) * " + y + ")";
+            note.setAttribute("aria-controls", detail.id);
+            const image = item.card.querySelector("video[poster]")?.poster || item.card.querySelector("img")?.src;
+            if (image) {
+              const thumb = document.createElement("img");
+              thumb.src = image;
+              thumb.alt = "";
+              thumb.draggable = false;
+              note.append(thumb);
+            }
+            const text = document.createElement("span");
+            text.textContent = item.card.querySelector("h2").textContent;
+            const date = document.createElement("small");
+            date.textContent = item.card.querySelector(".date").textContent.trim().replace(/ года$/, "");
+            text.append(date);
+            note.append(text);
+            note.addEventListener("click", () => {
+              const keyboard = note.matches(":focus-visible");
+              showEvent(item, marker);
+              returnGroup = group;
+              if (keyboard) close.focus({ preventScroll: true });
+            });
+            notes.append(note);
+          });
+          marker.addEventListener("click", () => {
+            if (openGroup === group) hideNotes();
+            else showNotes(group);
+          });
+        }
+
+        function hideNotes() {
+          if (!openGroup) return;
+          const { marker, notes, anchor, hash } = openGroup;
+          openGroup = null;
+          notes.hidden = true;
+          anchor.classList.remove("is-open");
+          marker.setAttribute("aria-expanded", "false");
+          if (location.hash === hash) {
+            history.replaceState(history.state, "", location.href.split("#")[0]);
+          }
+        }
+
+        function showNotes(group) {
+          if (!ready) return;
+          setDetail(null);
+          map.stop();
+          openGroup = group;
+          const { marker, items, notes, anchor } = group;
+          if (location.hash !== group.hash) history.replaceState(history.state, "", group.hash);
+          marker.setAttribute("aria-expanded", "true");
+          const reveal = () => {
+            if (openGroup !== group) return;
+            if (map.getZoom() < 14) return hideNotes();
+            anchor.classList.add("is-open");
+            notes.hidden = false;
+          };
+          const zoom = Math.max(map.getZoom(), items[0].eventZoom ?? 16.5);
+          if (map.getZoom() >= 16) map.jumpTo({ center: items[0].location, zoom });
+          else flyTo(items[0].location, zoom);
+          if (map.isMoving()) map.once("moveend", reveal);
+          else reveal();
+        }
+
         function setDetail(atlasEvent) {
+          hideNotes();
+          if (returnGroup?.marker !== atlasEvent?.marker) returnGroup = null;
           const hash = atlasEvent ? "#" + atlasEvent.card.id : "";
           if (location.hash !== hash && (hash || selectedEvent)) {
             history.replaceState(history.state, "", hash || location.href.split("#")[0]);
@@ -1004,7 +1194,8 @@
             event.tab?.setAttribute("aria-pressed", String(selected));
           }
           for (const marker of places.keys()) {
-            marker.setAttribute("aria-expanded", String(marker === atlasEvent?.marker));
+            marker.setAttribute("aria-expanded", String(!groups.has(marker) && marker === atlasEvent?.marker));
+            marker.classList.toggle("has-card", marker === atlasEvent?.marker);
           }
           detail.hidden = !atlasEvent;
           detail.scrollTop = 0;
@@ -1070,7 +1261,11 @@
           zaporizhzhiaMarker.hidden = zoom < countryOverviewZoom || zoom >= zaporizhzhiaMarkersZoom;
           lutskMarker.hidden = zoom < countryOverviewZoom || zoom >= lutskMarkersZoom;
           odesaMarker.hidden = zoom < countryOverviewZoom || zoom >= odesaMarkersZoom;
-          for (const [event] of places.values()) event.marker.hidden = zoom < event.markerMinZoom;
+          for (const [event] of places.values()) {
+            const anchor = groups.get(event.marker)?.anchor ?? event.marker;
+            anchor.hidden = zoom < event.markerMinZoom;
+          }
+          if (openGroup && !openGroup.notes.hidden && zoom < 14) hideNotes();
         }
 
         function showEvent(atlasEvent, trigger) {
@@ -1084,6 +1279,12 @@
         }
 
         function closeDetail() {
+          if (returnGroup) {
+            const group = returnGroup;
+            showNotes(group);
+            group.marker.focus({ preventScroll: true });
+            return;
+          }
           const focusTarget = detailTrigger && !detailTrigger.closest("[hidden]") && !detail.contains(detailTrigger)
             ? detailTrigger
             : selectedEvent.button;
@@ -1103,6 +1304,7 @@
         for (const [marker, placeEvents] of places) {
           const firstEvent = placeEvents[0];
           const count = placeEvents.length;
+          marker.setAttribute("aria-expanded", "false");
           if (count > 1) {
             const form = new Intl.PluralRules("ru").select(count);
             const noun = { one: "карточка", few: "карточки", many: "карточек" }[form];
@@ -1110,12 +1312,11 @@
             marker.querySelector(".flight-dot").textContent = String(count);
             marker.title = hint;
             marker.setAttribute("aria-label", hint + " · " + marker.getAttribute("aria-label"));
+            makeGroup(marker, placeEvents);
+            continue;
           }
           marker.setAttribute("aria-controls", detail.id);
-          marker.setAttribute("aria-expanded", "false");
-          marker.addEventListener("click", () => {
-            showEvent(selectedEvent?.marker === marker ? selectedEvent : firstEvent, marker);
-          });
+          marker.addEventListener("click", () => showEvent(firstEvent, marker));
         }
         countryMarker.addEventListener("click", viewUkraine);
         zaporizhzhiaMarker.addEventListener("click", viewRegion);
@@ -1144,7 +1345,11 @@
         }
         close.addEventListener("click", closeDetail);
         document.addEventListener("keydown", (event) => {
-          if (event.key === "Escape" && selectedEvent && !photo.open) closeDetail();
+          if (event.key !== "Escape" || photo.open) return;
+          if (openGroup) {
+            openGroup.marker.focus({ preventScroll: true });
+            hideNotes();
+          } else if (selectedEvent) closeDetail();
         });
         world.addEventListener("click", () => {
           setDetail(null);
@@ -1158,6 +1363,12 @@
         }
 
         function openLinkedEvent() {
+          const group = [...groups.values()].find(item => item.hash === location.hash);
+          if (group) {
+            showNotes(group);
+            return;
+          }
+          hideNotes();
           const event = events.find(item => "#" + item.card.id === location.hash);
           if (event) showEvent(event, event.button);
           else if (selectedEvent && !location.hash) setDetail(null);
@@ -1232,11 +1443,16 @@
           addHistoryLine("odesa-shyshko", [odesaDolphin, odesaUspenska], odesaMarkersZoom);
           addHistoryLine("odesa-piratovskyi", [odesaUspenska, odesaInber], odesaMarkersZoom);
           for (const [event] of places.values()) {
-            new maplibregl.Marker({ element: event.marker, opacityWhenCovered: 0, subpixelPositioning: true })
+            const element = groups.get(event.marker)?.anchor ?? event.marker;
+            new maplibregl.Marker({ element, opacityWhenCovered: 0, subpixelPositioning: true })
               .setLngLat(event.location)
               .addTo(map);
           }
           map.on("zoom", updateMarkers);
+          map.on("click", e => {
+            if (openGroup && !openGroup.anchor.contains(e.originalEvent.target)) hideNotes();
+          });
+          map.on("dragstart", hideNotes);
           updateMarkers();
           map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
           ready = true;
@@ -1244,6 +1460,7 @@
           world.disabled = false;
           for (const mode of modes) mode.disabled = false;
           if (selectedEvent) zoomToEvent(selectedEvent);
+          else openLinkedEvent();
         });
       });
     </script>
