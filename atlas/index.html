@@ -531,14 +531,14 @@
             <div class="event-gallery archive-photos" role="group" aria-label="Архивные фото">
               <h3>Кто продолжил практику</h3>
               <p class="participant-intro">По воспоминаниям Владимира Езерского, на «Дельфине» с AlfaGravity познакомились люди, которые затем помогли ей распространиться.</p>
-              <figure class="archive-photo">
+              <figure class="archive-photo" id="dolphin-furman" tabindex="-1">
                 <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить коллаж · Евгений Фурман">
                   <img src="assets/dolphin-furman-2013.jpg" width="843" height="843" loading="lazy" alt="Евгений Фурман на подвесах AlfaGravity" />
                 </button>
                 <figcaption>
                   <strong>Евгений Фурман</strong>
                   <time datetime="2013-10-24">24 октября 2013</time>
-                  <p class="participant-story">Позже основал компанию «Октопус», которая производила оборудование для AlfaGravity.</p>
+                  <button class="related-event" type="button" data-related-event="odesa-octopus" aria-controls="event-detail">Что Евгений сделал дальше →</button>
                 </figcaption>
               </figure>
               <figure class="archive-photo">
@@ -576,6 +576,21 @@
               <p class="archive-credit">Фото из архива Владимира Езерского</p>
             </div>
           </article>
+          <article class="event-card--photo" id="odesa-octopus" aria-labelledby="odesa-octopus-title" hidden>
+            <header>
+              <p class="place">Одесса, Украина · метка города</p>
+              <h2 id="odesa-octopus-title">Octopus for Alfa Gravity</h2>
+              <p class="date"><time datetime="2014">2014 год</time> · первые изделия</p>
+              <button class="related-event" type="button" data-related-event="odesa-dolphin" data-related-focus="dolphin-furman" aria-controls="event-detail">← Евгений Фурман на „Дельфине“, 24 октября 2013</button>
+            </header>
+            <figure class="archive-photo gallery-lead">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фото комплекта Octopus TOP 3">
+                <img src="assets/octopus-top-3.jpg" width="961" height="639" loading="lazy" alt="Комплект Octopus TOP 3 с синими стропами, карабинами и красно-чёрными ботинками" />
+              </button>
+              <figcaption>Комплект Octopus TOP 3 · фото из каталога производителя</figcaption>
+            </figure>
+            <p class="event-description gallery-lead">Осенью 2013 года Евгений Фурман пришёл на занятия AlfaGravity на пляже «Дельфин». В 2014 году он купил швейную машинку и начал делать сандалии для себя и друзей и шить манжеты для рук. Когда появились заказы, Евгений собрал команду. Сначала она работала со швейным цехом, а затем организовала собственное производство. Так появилось оборудование под маркой Octopus for AlfaGravity.</p>
+          </article>
         </aside>
       </div>
 
@@ -596,6 +611,9 @@
         <button class="visit" type="button" id="visit-lutsk-opening" aria-controls="event-detail" aria-expanded="false">
           <span>2013</span>Інтер Атлетика
         </button>
+        <button class="visit" type="button" id="visit-octopus" aria-controls="event-detail" aria-expanded="false">
+          <span>2014</span>Octopus
+        </button>
       </footer>
     </main>
 
@@ -614,11 +632,14 @@
         const interAtletika = [25.37181, 50.76931];
         const lutskArea = [25.35585, 50.75798];
         const odesaDolphin = [30.76939, 46.45108];
+        const odesaCity = [30.72963, 46.47135];
+        const odesaArea = [30.74951, 46.46122];
         const ukraineArea = [30.4, 49.25];
         const zaporizhzhiaArea = [35.13, 47.78];
         const countryOverviewZoom = 3;
         const zaporizhzhiaMarkersZoom = 7.5;
         const lutskMarkersZoom = 10.8;
+        const odesaMarkersZoom = 10.8;
 
         const mapElement = document.getElementById("atlas-map");
         const status = document.getElementById("atlas-status");
@@ -651,9 +672,10 @@
           return button;
         }
 
-        const countryMarker = createMarker("Украина · 5 событий");
+        const countryMarker = createMarker("Украина · 6 событий");
         const zaporizhzhiaMarker = createMarker("Запорожская область · 2 события");
         const lutskMarker = createMarker("Луцк · 2 события");
+        const odesaMarker = createMarker("Одесса · 2 события");
         const events = [
           {
             card: document.getElementById("first-flight"),
@@ -681,7 +703,7 @@
             button: document.getElementById("visit-dolphin"),
             marker: createMarker("Дельфин · 2013", "Одесса · открытые занятия на пляже «Дельфин»"),
             location: odesaDolphin,
-            markerMinZoom: countryOverviewZoom
+            markerMinZoom: odesaMarkersZoom
           },
           {
             card: document.getElementById("lutsk-opening"),
@@ -689,6 +711,14 @@
             marker: createMarker("Інтер Атлетика · 2013", "Луцк · открытие AlfaGravity в «Інтер Атлетика»"),
             location: interAtletika,
             markerMinZoom: lutskMarkersZoom
+          },
+          {
+            card: document.getElementById("odesa-octopus"),
+            button: document.getElementById("visit-octopus"),
+            marker: createMarker("Octopus · 2014", "Одесса · Octopus for Alfa Gravity, метка города"),
+            location: odesaCity,
+            markerMinZoom: odesaMarkersZoom,
+            eventZoom: 12.2
           }
         ];
 
@@ -717,7 +747,7 @@
         }
 
         function zoomToEvent(atlasEvent) {
-          flyTo(atlasEvent.location, 16.5);
+          flyTo(atlasEvent.location, atlasEvent.eventZoom ?? 16.5);
         }
 
         function viewRegion() {
@@ -738,10 +768,10 @@
           });
         }
 
-        function viewLutsk() {
+        function viewCity(firstLocation, secondLocation) {
           if (!ready) return;
           setDetail(null);
-          const bounds = new maplibregl.LngLatBounds(lutskCourtyard, interAtletika);
+          const bounds = new maplibregl.LngLatBounds(firstLocation, secondLocation);
           map.stop().fitBounds(bounds, {
             padding: { top: 30, right: 75, bottom: 55, left: 30 },
             maxZoom: 12.6,
@@ -756,6 +786,7 @@
           countryMarker.hidden = zoom >= countryOverviewZoom;
           zaporizhzhiaMarker.hidden = zoom < countryOverviewZoom || zoom >= zaporizhzhiaMarkersZoom;
           lutskMarker.hidden = zoom < countryOverviewZoom || zoom >= lutskMarkersZoom;
+          odesaMarker.hidden = zoom < countryOverviewZoom || zoom >= odesaMarkersZoom;
           for (const event of events) event.marker.hidden = zoom < event.markerMinZoom;
         }
 
@@ -790,12 +821,19 @@
         }
         countryMarker.addEventListener("click", viewUkraine);
         zaporizhzhiaMarker.addEventListener("click", viewRegion);
-        lutskMarker.addEventListener("click", viewLutsk);
+        lutskMarker.addEventListener("click", () => viewCity(lutskCourtyard, interAtletika));
+        odesaMarker.addEventListener("click", () => viewCity(odesaCity, odesaDolphin));
         for (const trigger of detail.querySelectorAll("[data-related-event]")) {
           const target = events.find((event) => event.card.id === trigger.dataset.relatedEvent);
           trigger.addEventListener("click", () => {
             showEvent(target, trigger);
-            close.focus({ preventScroll: true });
+            const focus = document.getElementById(trigger.dataset.relatedFocus);
+            if (focus) {
+              focus.focus({ preventScroll: true });
+              detail.scrollTop += focus.getBoundingClientRect().top - detail.getBoundingClientRect().top - 12;
+            } else {
+              close.focus({ preventScroll: true });
+            }
           });
         }
         for (const trigger of detail.querySelectorAll(".photo-trigger")) {
@@ -859,6 +897,9 @@
             .addTo(map);
           new maplibregl.Marker({ element: lutskMarker, opacityWhenCovered: 0, subpixelPositioning: true })
             .setLngLat(lutskArea)
+            .addTo(map);
+          new maplibregl.Marker({ element: odesaMarker, opacityWhenCovered: 0, subpixelPositioning: true })
+            .setLngLat(odesaArea)
             .addTo(map);
           map.addSource("lutsk-history", {
             type: "geojson",
