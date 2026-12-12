@@ -543,7 +543,7 @@
                 <figcaption>
                   <strong>Евгений Фурман</strong>
                   <time datetime="2013-10-24">24 октября 2013</time>
-                  <button class="related-event" type="button" data-related-event="odesa-octopus" aria-controls="event-detail">Что Евгений сделал дальше →</button>
+                  <button class="related-event" type="button" data-related-event="odesa-octopus" aria-controls="event-detail">Octopus for Alfa Gravity →</button>
                 </figcaption>
               </figure>
               <figure class="archive-photo" id="dolphin-romasenko" tabindex="-1">
@@ -955,6 +955,7 @@
             .setLngLat(odesaArea)
             .addTo(map);
           addHistoryLine("lutsk-history", [lutskCourtyard, interAtletika], lutskMarkersZoom);
+          addHistoryLine("odesa-furman", [odesaDolphin, odesaCity], odesaMarkersZoom);
           addHistoryLine("odesa-romasenko", [odesaDolphin, odesaAtmosfera], odesaMarkersZoom);
           for (const event of events) {
             new maplibregl.Marker({ element: event.marker, opacityWhenCovered: 0, subpixelPositioning: true })
