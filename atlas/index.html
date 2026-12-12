@@ -86,7 +86,7 @@
         flex-shrink: 0;
       }
 
-      .modes button, .actions button {
+      .modes button, .actions button, #world-view {
         min-height: 2.75rem;
         padding: .45rem .85rem;
         border: 1px solid transparent;
@@ -105,7 +105,7 @@
       }
 
       .modes button:not([aria-pressed="true"]):not(:disabled):hover,
-      .actions button:not(.visit):not(:disabled):hover {
+      #world-view:not(:disabled):hover {
         background: #263336;
         color: var(--text);
       }
@@ -117,7 +117,16 @@
         padding-bottom: max(.75rem, env(safe-area-inset-bottom));
       }
 
-      .actions button:not(.visit) { border-color: var(--line); }
+      #world-view {
+        position: absolute;
+        top: .9rem;
+        left: .9rem;
+        padding-inline: .6rem;
+        border-color: var(--line);
+        background: var(--panel);
+        color: var(--text);
+      }
+
       .actions .visit:not(:disabled):hover { background: #efd09a; }
       .actions .visit {
         display: grid;
@@ -327,6 +336,7 @@
       }
 
       .related-event:hover { color: var(--text); }
+      .related-event + .related-event { display: block; margin-top: 0; }
       .event-detail .archive-credit { margin-top: .6rem; color: var(--muted); font-size: .78rem; }
 
       .photo-dialog {
@@ -421,6 +431,7 @@
       }
 
       @media (max-width: 23rem) {
+        #world-view { left: .55rem; padding-inline: .45rem; font-size: .8rem; }
         .flight-label { font-size: .75rem; padding-inline: .4rem; }
         .toolbar { padding-inline: .65rem; }
         h1 { font-size: clamp(1.1rem, 5.25vw, 1.25rem); }
@@ -445,6 +456,7 @@
       <div class="stage">
         <div class="map-pane">
           <div id="atlas-map" aria-label="Карта Атласа AlfaGravity"></div>
+          <button type="button" id="world-view" disabled>Общий вид</button>
           <p class="status" id="atlas-status" role="status">Загружаем карту…</p>
           <noscript><p class="status">Для интерактивной карты включи JavaScript.</p></noscript>
         </div>
@@ -630,6 +642,7 @@
               <p class="date">Конец <time datetime="2014">2014</time> — начало <time datetime="2015">2015</time> года</p>
               <p class="event-description event-intro">Осенью 2013 года Максим Шишко познакомился с AlfaGravity на пляже «Дельфин». Позже он предложил создать студию и вместе с Дмитрием Пиратовским открыл её на Успенской, 66.</p>
               <button class="related-event" type="button" data-related-event="odesa-dolphin" data-related-focus="dolphin-shyshko" aria-controls="event-detail">← Максим Шишко на «Дельфине», 19&nbsp;ноября&nbsp;2013</button>
+              <button class="related-event" type="button" data-related-event="odesa-epsilongravi" aria-controls="event-detail">Дмитрий Пиратовский и EpsilonGravi →</button>
             </header>
             <figure class="archive-photo gallery-lead">
               <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фото AG-полёта на Успенской">
@@ -638,11 +651,31 @@
               <figcaption>Из архива Владимира Езерского. <time datetime="2015-10-07">7 октября 2015 года</time>. AG-полёт на Успенской.</figcaption>
             </figure>
           </article>
+          <article class="event-card--photo" id="odesa-epsilongravi" aria-labelledby="odesa-epsilongravi-title" hidden>
+            <header>
+              <p class="place">
+                Одесса, Одесская область, Украина
+                <span class="street">ул. Веры Инбер, 5</span>
+              </p>
+              <h2 id="odesa-epsilongravi-title">EpsilonGravi</h2>
+              <p class="date"><time datetime="2016-02-09">9 февраля 2016 года</time></p>
+              <p class="event-description event-intro">Автор динамики — Дмитрий Пиратовский.</p>
+            </header>
+            <figure class="archive-photo gallery-lead">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фото в день рождения EpsilonGravi">
+                <img src="assets/epsilongravi-2016-02-09.jpg" width="800" height="600" loading="lazy" alt="Двое мужчин держат поворотные блоки с розовыми верёвками на фоне эмблемы Gravi." />
+              </button>
+              <figcaption>День рождения EpsilonGravi в студии Владимира Езерского на улице Веры Инбер. <time datetime="2016-02-09">9 февраля 2016 года</time>. Из архива Владимира Езерского.</figcaption>
+            </figure>
+            <div class="gallery-lead">
+              <p class="event-description">Один оборот, второй, третий — и всё в одну сторону. Дмитрий предложил изменить подвес так, чтобы блоки поворачивались вслед за человеком. Теперь верёвки не запутываются.</p>
+              <button class="related-event" type="button" data-related-event="odesa-uspenska" aria-controls="event-detail">← Дмитрий Пиратовский на Успенской,&nbsp;66</button>
+            </div>
+          </article>
         </aside>
       </div>
 
-      <footer class="actions" aria-label="Общий вид и события">
-        <button type="button" id="world-view" disabled>Общий вид</button>
+      <footer class="actions" aria-label="События">
         <button class="visit" type="button" id="visit-flight" aria-controls="event-detail" aria-expanded="false">
           <span>2007</span>Первый полёт
         </button>
@@ -667,6 +700,9 @@
         <button class="visit" type="button" id="visit-uspenska" aria-controls="event-detail" aria-expanded="false">
           <span>2014–2015</span>Успенская
         </button>
+        <button class="visit" type="button" id="visit-epsilongravi" aria-controls="event-detail" aria-expanded="false">
+          <span>2016</span>EpsilonGravi
+        </button>
       </footer>
     </main>
 
@@ -688,6 +724,7 @@
         const odesaAtmosfera = [30.743664, 46.453656];
         const odesaCity = [30.72963, 46.47135];
         const odesaUspenska = [30.732313, 46.476499];
+        const odesaInber = [30.7583, 46.47238];
         const odesaArea = [30.74951, 46.46122];
         const ukraineArea = [30.4, 49.25];
         const zaporizhzhiaArea = [35.13, 47.78];
@@ -728,10 +765,10 @@
           return button;
         }
 
-        const countryMarker = createMarker("Украина · 8 событий");
+        const countryMarker = createMarker("Украина · 9 событий");
         const zaporizhzhiaMarker = createMarker("Запорожская область · 2 события");
         const lutskMarker = createMarker("Луцк · 2 события");
-        const odesaMarker = createMarker("Одесса · 4 события");
+        const odesaMarker = createMarker("Одесса · 5 событий");
         const events = [
           {
             card: document.getElementById("first-flight"),
@@ -789,10 +826,21 @@
             marker: createMarker("Успенская, 66", "Одесса · студия AlfaGravity на Успенской, 66", "label-above"),
             location: odesaUspenska,
             markerMinZoom: odesaMarkersZoom
+          },
+          {
+            card: document.getElementById("odesa-epsilongravi"),
+            button: document.getElementById("visit-epsilongravi"),
+            marker: createMarker("EpsilonGravi · 2016", "Одесса · EpsilonGravi на улице Веры Инбер, 5"),
+            location: odesaInber,
+            markerMinZoom: odesaMarkersZoom
           }
         ];
 
         function setDetail(atlasEvent) {
+          const hash = atlasEvent ? "#" + atlasEvent.card.id : "";
+          if (location.hash !== hash && (hash || selectedEvent)) {
+            history.replaceState(history.state, "", hash || location.href.split("#")[0]);
+          }
           selectedEvent = atlasEvent;
           for (const event of events) {
             const selected = event === atlasEvent;
@@ -893,7 +941,7 @@
         countryMarker.addEventListener("click", viewUkraine);
         zaporizhzhiaMarker.addEventListener("click", viewRegion);
         lutskMarker.addEventListener("click", () => viewCity(lutskCourtyard, interAtletika));
-        odesaMarker.addEventListener("click", () => viewCity(odesaCity, odesaDolphin, odesaAtmosfera, odesaUspenska));
+        odesaMarker.addEventListener("click", () => viewCity(odesaCity, odesaDolphin, odesaAtmosfera, odesaUspenska, odesaInber));
         for (const trigger of detail.querySelectorAll("[data-related-event]")) {
           const target = events.find((event) => event.card.id === trigger.dataset.relatedEvent);
           trigger.addEventListener("click", () => {
@@ -929,6 +977,14 @@
             for (const mode of modes) mode.setAttribute("aria-pressed", String(mode === button));
           });
         }
+
+        function openLinkedEvent() {
+          const event = events.find(item => "#" + item.card.id === location.hash);
+          if (event) showEvent(event, event.button);
+          else if (selectedEvent && !location.hash) setDetail(null);
+        }
+        window.addEventListener("hashchange", openLinkedEvent);
+        openLinkedEvent();
 
         if (!window.maplibregl) {
           showFailure("Карта не загрузилась. Проверь подключение к интернету и обнови страницу.");
@@ -995,6 +1051,7 @@
           addHistoryLine("odesa-furman", [odesaDolphin, odesaCity], odesaMarkersZoom);
           addHistoryLine("odesa-romasenko", [odesaDolphin, odesaAtmosfera], odesaMarkersZoom);
           addHistoryLine("odesa-shyshko", [odesaDolphin, odesaUspenska], odesaMarkersZoom);
+          addHistoryLine("odesa-piratovskyi", [odesaUspenska, odesaInber], odesaMarkersZoom);
           for (const event of events) {
             new maplibregl.Marker({ element: event.marker, opacityWhenCovered: 0, subpixelPositioning: true })
               .setLngLat(event.location)
