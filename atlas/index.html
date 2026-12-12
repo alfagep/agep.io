@@ -299,6 +299,18 @@
       }
       .place-note[aria-expanded="true"] small { color: inherit; }
       .place-note img { display: none; }
+      /* В верхних углах теперь две заметки. Оставляем кнопкам масштаба одну строку. */
+      @container (max-height: 33rem) {
+        .map-pane:has(.place-notes--four:not([hidden])) .maplibregl-ctrl-top-right .maplibregl-ctrl-group {
+          display: flex;
+          margin-top: .45rem;
+        }
+        .map-pane:has(.place-notes--four:not([hidden])) .maplibregl-ctrl-group button + button {
+          border-top: 0;
+          border-left: 1px solid var(--line);
+        }
+      }
+      .map-pane:has(.place-notes--four:not([hidden])) #world-view { top: .45rem; }
       @container (max-height: 22rem) {
         .place-notes { --dy: min(4.6rem, 22cqh); }
         .place-note { padding-block: .2rem; min-height: 2.9rem; }
@@ -382,6 +394,15 @@
 
       .studio-nav button:hover { color: var(--text); }
       .studio-nav button[aria-pressed="true"] { color: var(--gold); border-color: currentColor; }
+      .event-detail:has(.studio-nav:not([hidden])) { container-type: inline-size; }
+      .studio-nav:has(button:nth-child(4)) button { font-size: .78rem; }
+      @container (max-width: 21rem) {
+        .studio-nav:has(button:nth-child(4)) {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0 .4rem;
+        }
+      }
       /* При открытии по ссылке оставляем над заголовком выбор динамики. */
       .studio-nav ~ article { scroll-margin-top: 5rem; }
       .studio-nav:not([hidden]) ~ article .place { padding-right: 0; }
@@ -538,6 +559,10 @@
       #atlas-map .maplibregl-ctrl-attrib a { color: var(--text); }
       #atlas-map .maplibregl-ctrl-attrib-button { filter: invert(1); }
 
+      @media (min-width: 75rem) and (max-width: 85rem) {
+        .actions .visit { padding-inline: .38rem; }
+        .actions { gap: .35rem; padding-inline: .75rem; }
+      }
       @media (max-width: 42rem) {
         .toolbar { gap: .4rem; }
         .modes button { padding-inline: .55rem; }
@@ -618,6 +643,8 @@
         .atlas:has(.place-anchor.is-open) :is(.toolbar, .actions) {
           padding-block: .25rem;
         }
+        .stage:has(.place-anchor.is-open) .studio-nav:has(button:nth-child(4)) { display: none; }
+        .stage:has(.place-anchor.is-open) .studio-nav:has(button:nth-child(4)) ~ article .place { padding-right: 2.4rem; }
       }
 
       @media (min-width: 35.5rem) and (max-width: 42rem) and (max-height: 30rem) {
@@ -860,6 +887,7 @@
           <nav class="studio-nav" id="inber-nav" aria-label="Динамики на улице Веры Инбер, 5" hidden>
             <button type="button" aria-controls="odesa-bettagravi" aria-pressed="false">BettaGravi</button>
             <button type="button" aria-controls="odesa-gammagravi" aria-pressed="false">GammaGravi</button>
+            <button type="button" aria-controls="odesa-deltagravi" aria-pressed="false">DeltaGravi</button>
             <button type="button" aria-controls="odesa-epsilongravi" aria-pressed="false">EpsilonGravi</button>
           </nav>
           <article class="event-card--photo dynamics-story" id="odesa-bettagravi" aria-labelledby="odesa-bettagravi-title" hidden>
@@ -900,6 +928,27 @@
             <div class="gallery-lead">
               <p class="event-description dynamics-question">Как двигаться плавно, когда скорость задаёшь уже не только ты?</p>
               <p class="event-description">В GammaGravi эластичные тяги растягиваются под весом тела, а затем подхватывают тебя. У полёта появляется ритм. Ты можешь уловить его и продолжить движение.</p>
+            </div>
+          </article>
+          <article class="event-card--photo dynamics-story" id="odesa-deltagravi" aria-labelledby="odesa-deltagravi-title" hidden>
+            <header>
+              <p class="place">Одесса, Одесская область, Украина<span class="street">ул. Веры Инбер, 5</span></p>
+              <h2 id="odesa-deltagravi-title">DeltaGravi</h2>
+              <p class="date"><time datetime="2016-01">Январь 2016 года</time></p>
+              <p class="event-description event-intro">Автор динамики — Владимир Езерский.</p>
+            </header>
+            <figure class="archive-photo gallery-lead archive-film">
+              <video controls playsinline muted preload="none" width="400" height="222"
+                src="assets/deltagravi-2016-01-18.mp4" poster="assets/deltagravi-2016-01-18.jpg"
+                aria-label="DeltaGravi. Парный полёт, 26 секунд без звука">
+                <a href="assets/deltagravi-2016-01-18.mp4">Открыть видео DeltaGravi</a>
+              </video>
+              <figcaption>Парный полёт. Фрагмент видео, которое Владимир Езерский опубликовал <time datetime="2016-01-18">18 января 2016 года</time>.</figcaption>
+            </figure>
+            <div class="gallery-lead">
+              <p class="event-description dynamics-question">Коснулся земли. Полёт закончился?</p>
+              <p class="event-description">Двое сидят на полу лицом друг к другу. Расходятся, упираются стопами в пол и одновременно уходят в прогиб.</p>
+              <p class="event-description">В DeltaGravi пол становится ещё одной точкой опоры. От него можно оттолкнуться и продолжить полёт.</p>
             </div>
           </article>
           <article class="event-card--photo" id="odesa-epsilongravi" aria-labelledby="odesa-epsilongravi-title" hidden>
@@ -957,8 +1006,11 @@
         <button class="visit" type="button" id="visit-gammagravi" aria-controls="event-detail" aria-expanded="false">
           <span>Окт. 2015</span>GammaGravi
         </button>
+        <button class="visit" type="button" id="visit-deltagravi" aria-controls="event-detail" aria-expanded="false">
+          <span>Янв. 2016</span>DeltaGravi
+        </button>
         <button class="visit" type="button" id="visit-epsilongravi" aria-controls="event-detail" aria-expanded="false">
-          <span>2016</span>EpsilonGravi
+          <span>Фев. 2016</span>EpsilonGravi
         </button>
       </footer>
     </main>
@@ -1022,12 +1074,12 @@
           return button;
         }
 
-        const countryMarker = createMarker("Украина · 11 событий");
+        const countryMarker = createMarker("Украина · 12 событий");
         const zaporizhzhiaMarker = createMarker("Запорожская область · 2 события");
         const lutskMarker = createMarker("Луцк · 2 события");
-        const odesaMarker = createMarker("Одесса · 7 событий");
+        const odesaMarker = createMarker("Одесса · 8 событий");
         const studioNav = document.getElementById("inber-nav");
-        const studioMarker = createMarker("Вера Инбер", "Одесса · Веры Инбер, 5 · BettaGravi, GammaGravi и EpsilonGravi");
+        const studioMarker = createMarker("Вера Инбер", "Одесса · Веры Инбер, 5 · BettaGravi, GammaGravi, DeltaGravi и EpsilonGravi");
         studioMarker.dataset.place = "odesa-inber";
         const events = [
           {
@@ -1114,6 +1166,7 @@
           anchor.className = "place-anchor";
           const notes = document.createElement("div");
           notes.className = "place-notes";
+          if (items.length === 4) notes.classList.add("place-notes--four");
           const hash = "#" + (marker.dataset.place || "place-" + items[0].card.id);
           notes.id = "notes-" + hash.slice(1);
           notes.setAttribute("role", "group");
@@ -1131,14 +1184,16 @@
           const group = { marker, items, anchor, notes, hash };
           groups.set(marker, group);
 
+          const positions = {
+            3: [[0, -1], [-1, 1], [1, 1]],
+            4: [[-1, -1], [1, -1], [-1, 1], [1, 1]]
+          }[items.length];
           items.forEach((item, i) => {
             const angle = (items.length === 2 ? .5 : 0) * Math.PI + i * 2 * Math.PI / items.length;
-            const [x, y] = items.length === 3
-              ? [[0, -1], [-1, 1], [1, 1]][i]
-              : [-Math.sin(angle), -Math.cos(angle)];
+            const [x, y] = positions?.[i] ?? [-Math.sin(angle), -Math.cos(angle)];
             // Нижние ветви огибают название места под меткой.
             const line = document.createElementNS(svgNS, "path");
-            const curve = items.length === 3 && y > 0 ? "C " + 92*x + " 0 " + 100*x + " 38 " : "L ";
+            const curve = positions && y > 0 ? "C " + 92*x + " 0 " + 100*x + " 38 " : "L ";
             line.setAttribute("d", "M 0 0 " + curve + 100*x + " " + 100*y);
             line.setAttribute("vector-effect", "non-scaling-stroke");
             lines.append(line);
