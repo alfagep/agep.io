@@ -220,7 +220,7 @@
         transform: translateY(-50%);
       }
       @container (max-height: 15rem) {
-        .flight-marker[data-place="yo-space"].has-card .flight-label {
+        .flight-marker:is([data-place="yo-space"], [data-place="ansuya"]).has-card .flight-label {
           left: auto;
           right: calc(100% - .25rem);
           top: 50%;
@@ -395,7 +395,7 @@
       .event-detail .place { padding-right: 2.4rem; font-size: .86rem; color: var(--gold); }
       .event-detail .street { display: block; }
       .event-detail h2 { margin: .4rem 0 .55rem; font-size: clamp(1.42rem, 2.5vw, 1.85rem); }
-      #spb-yo-space-title { text-wrap: balance; }
+      #spb-yo-space-title, #chisinau-ansuya-title { text-wrap: balance; }
       .event-detail .date { font-size: .95rem; }
 
       .event-detail .coordinates {
@@ -1457,8 +1457,29 @@
             </figure>
             <div class="gallery-lead">
               <p class="event-description">На пятый курс в Одессу приехала Нагина Шива из Кишинёва. Уже в августе она организовала шестой курс в Молдове, в Цыпово.</p>
+              <button class="related-event" type="button" data-related-event="chisinau-ansuya" aria-controls="event-detail">Нагина Шива · Ansuya Yoga Centre в Кишинёве →</button>
               <button class="related-event" type="button" data-related-event="tipova-sixth-course" aria-controls="event-detail">VI курс · Нагина Шива в Цыпово →</button>
               <button class="related-event" type="button" data-related-event="odesa-ristalishche" aria-controls="event-detail">← IV курс · «Ристалище» в Одессе</button>
+            </div>
+          </article>
+          <article class="event-card--photo dynamics-story" data-place="ansuya" id="chisinau-ansuya" aria-labelledby="chisinau-ansuya-title" hidden>
+            <header>
+              <p class="place">Кишинёв, Молдова<span class="street">ул. Чуфля, 6</span></p>
+              <h2 id="chisinau-ansuya-title">AlfaGravity в Ansuya Yoga Centre</h2>
+              <p class="date"><time datetime="2016-07-30">30 июля 2016 года</time> · презентация</p>
+            </header>
+            <figure class="archive-photo gallery-lead">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фото с презентации AlfaGravity в Кишинёве">
+                <img src="assets/chisinau-ansuya-2016-07-30.jpg" width="900" height="600" loading="lazy" alt="Участница летит в центре зала. Рядом Владимир Езерский, вдоль стен сидят гости презентации." />
+              </button>
+              <figcaption>Полёт в Ansuya Yoga Centre. Фото Оливии.</figcaption>
+            </figure>
+            <div class="gallery-lead">
+              <p class="event-description">17 июля Нагина Шива закончила пятый курс инструкторов у Владимира Езерского в Одессе. Через тринадцать дней Владимир уже был её гостем в Кишинёве. Нагина открывала в своём центре йоги новое направление — AlfaGravity.</p>
+              <p class="event-description">В первую неделю августа в студии можно было полетать бесплатно. На следующую неделю Нагина уже включила полёты в расписание.</p>
+              <p class="event-description">Именно Нагина рассказала Владимиру о Цыпово. Там она и организовала шестой курс инструкторов. Он начался 21 августа.</p>
+              <button class="related-event" type="button" data-related-event="odesa-fifth-course" aria-controls="event-detail">← V курс · Нагина Шива в Одессе</button>
+              <button class="related-event" type="button" data-related-event="tipova-sixth-course" aria-controls="event-detail">VI курс · Нагина Шива в Цыпово →</button>
             </div>
           </article>
           <article class="event-card--photo dynamics-story" data-place="tipova" id="tipova-sixth-course" data-note="VI курс" aria-labelledby="tipova-sixth-course-title" hidden>
@@ -1489,6 +1510,7 @@
               </video>
               <figcaption>Нагина Шива о шестом курсе. Со звуком.</figcaption>
             </figure>
+            <button class="related-event gallery-lead" type="button" data-related-event="chisinau-ansuya" aria-controls="event-detail">← Нагина Шива · Ansuya Yoga Centre в Кишинёве</button>
             <p class="event-description gallery-lead">Среди участников курса был Анатолий Яковлев из Москвы, основатель студии горячей йоги Bikram.ru Yoga. Уже через неделю после возвращения из Молдовы он включил AlfaGravity в расписание своей студии на Пятницкой.</p>
             <figure class="archive-photo gallery-lead archive-film" id="tipova-yakovlev" tabindex="-1">
               <video controls playsinline preload="none" width="400" height="222"
@@ -1633,6 +1655,8 @@
         const khmelnytskyiCity = [27, 49 + 25 / 60];
         // Центр Цыпово, не координаты площадки. https://localitati.casata.md/index.php?action=viewlocalitate&id=6726&l=ro
         const tipovaCenter = [28.9794, 47.6049];
+        // Кишинёв, ул. Чуфля, 6. Метка здания Ansuya Yoga Centre.
+        const ansuyaCiuflea = [28.844041, 47.010689];
         const worldCenter = [52, 53];
         const zaporizhzhiaArea = [35.13, 47.78];
 
@@ -1649,6 +1673,7 @@
           kyiv: { name: "Киев", country: "ua" },
           khmelnytskyi: { name: "Хмельницкий", country: "ua" },
           tipova: { name: "Цыпово", country: "md" },
+          chisinau: { name: "Кишинёв", country: "md" },
           petersburg: { name: "Санкт-Петербург", country: "ru" },
           moscow: { name: "Москва", country: "ru", center: [37.6428, 55.7053], zoom: 10.5, maxZoom: 11.5, position: "label-above" }
         };
@@ -1665,6 +1690,7 @@
           khmelnytskyi: { area: "khmelnytskyi", center: khmelnytskyiCity, name: "Хмельницкий", eventZoom: 11, notesMinZoom: 9 },
           totem: { area: "kyiv", center: kyivTotem, name: "Totem Dance", label: "Киев · II курс", position: "label-above", css: "kyiv-marker" },
           tipova: { area: "tipova", center: tipovaCenter, name: "Цыпово", label: "Цыпово · VI курс", eventZoom: 11.5, position: "label-left" },
+          ansuya: { area: "chisinau", center: ansuyaCiuflea, name: "Кишинёв", selectedLabel: "Ansuya Yoga" },
           dancepoint: { area: "moscow", center: moscowDancePoint, name: "Dance Point", label: "Москва · I курс", position: "label-above" },
           "yo-space": { area: "petersburg", center: yoSpaceGoncharnaya, name: "Санкт-Петербург", selectedLabel: "Yo Space" },
           pyatnitskaya: { area: "moscow", center: moscowPyatnitskaya, name: "Пятницкая", label: "Пятницкая · 2016" }
