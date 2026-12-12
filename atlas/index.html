@@ -247,10 +247,24 @@
         top: auto;
         bottom: calc(100% + .1rem);
       }
-      @container (max-width: 40rem) {
+      .flight-marker.label-right .flight-label {
+        left: calc(100% - .25rem);
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      @container (max-width: 40rem) or (max-height: 32rem) {
+        .overview-city .flight-label {
+          font-size: .74rem;
+          line-height: 1.2;
+          padding: .18rem .3rem;
+        }
+        .overview-city .summary-count { display: none; }
+        .kyiv-marker .flight-label { left: 105%; }
+        .odesa-marker .flight-label { left: calc(100% - .5rem); }
         .region-marker .flight-label {
-          width: 7.25rem;
-          font-size: .75rem;
+          width: 6.1rem;
+          left: 78%;
+          font-size: .73rem;
           line-height: 1.2;
           white-space: normal;
           padding-inline: .25rem;
@@ -1063,6 +1077,34 @@
                   <li>Степан Силин</li>
                 </ul>
               </details>
+              <button class="related-event" type="button" data-related-event="kyiv-course" aria-controls="event-detail">II курс · Киев, март 2016 →</button>
+            </div>
+          </article>
+          <article class="event-card--photo dynamics-story" id="kyiv-course" aria-labelledby="kyiv-course-title" hidden>
+            <header>
+              <p class="place">Киев, Украина<span class="street">Totem Dance · ул. Куренёвская, 18</span></p>
+              <h2 id="kyiv-course-title">Второй курс инструкторов AlfaGravity</h2>
+              <p class="date"><time datetime="2016-03-21">21</time>-<time datetime="2016-03-27">27 марта 2016 года</time></p>
+              <p class="event-description event-intro">У каждого из семи дней курса Владимира Езерского был свой вопрос.</p>
+              <p class="event-description dynamics-question">Кто? Как? Что? Где? Зачем? Когда? Почему?</p>
+            </header>
+            <figure class="archive-photo gallery-lead">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить снимок киевского экзамена">
+                <img src="assets/kyiv-course-2016-03-26.jpg" width="800" height="600" loading="lazy" alt="Участники практикуют перевёрнутый полёт у панорамных окон." />
+              </button>
+              <figcaption>26 марта. Первый день экзаменов.</figcaption>
+            </figure>
+            <p class="event-description gallery-lead">Пять дней группа занималась в студии Totem Dance. В субботу начались экзамены. Вечером участники ещё выбирали имя для своей команды.</p>
+            <figure class="archive-photo gallery-lead">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фотографию команды GraviGeneration">
+                <img src="assets/kyiv-gravigeneration-2016-03-27.jpg" width="800" height="600" loading="lazy" alt="Участники команды с листами в руках одновременно подпрыгивают для общего снимка." />
+              </button>
+              <figcaption>27 марта. Команда GraviGeneration. Обе фотографии из архива Владимира Езерского.</figcaption>
+            </figure>
+            <div class="gallery-lead">
+              <p class="event-description">Лариса Неймеровец приехала на курс из Чернигова. С апреля 2015 года она самостоятельно вела там студию «МудРа». По воспоминаниям Ларисы, студию открыл Вячеслав Кедровский. Позже он открыл студию и в Сочи.</p>
+              <p class="event-description">В этой же команде была Наталья Персиянова из Хмельницкого. Через три недели она приехала на третий курс в Одессу вместе с мужем Вадимом Гаврилюком.</p>
+              <button class="related-event" type="button" data-related-event="moscow-course" aria-controls="event-detail">← I курс · Москва, февраль 2016</button>
             </div>
           </article>
           <nav class="studio-nav" id="khmelnytskyi-nav" aria-label="Динамики Вадима Гаврилюка в Хмельницком" hidden>
@@ -1156,6 +1198,9 @@
         <button class="visit" type="button" id="visit-moscow-course" aria-controls="event-detail" aria-expanded="false">
           <span>Фев. 2016</span>I · Москва
         </button>
+        <button class="visit" type="button" id="visit-kyiv-course" aria-controls="event-detail" aria-expanded="false">
+          <span>Март 2016</span>II · Киев
+        </button>
         <button class="visit" type="button" id="visit-etagravi" aria-controls="event-detail" aria-expanded="false">
           <span>Май 2016</span>EtaGravi
         </button>
@@ -1186,6 +1231,7 @@
         const odesaInber = [30.7583, 46.47238];
         const odesaArea = [30.74951, 46.46122];
         const moscowDancePoint = [37.65801454, 55.67916457];
+        const kyivTotem = [30.48877, 50.4934];
         // Координаты города по данным горсовета. Точный адрес не установлен.
         const khmelnytskyiCity = [27, 49 + 25 / 60];
         const worldCenter = [52, 53];
@@ -1238,7 +1284,20 @@
         const zaporizhzhiaMarker = createMarker("Запорожская область · 2 события", undefined, "label-above");
         zaporizhzhiaMarker.classList.add("region-marker");
         const lutskMarker = createMarker("Луцк · 2 события", undefined, "label-above");
-        const odesaMarker = createMarker("Одесса · 8 событий");
+        const odesaMarker = createMarker("Одесса · 8 событий", undefined, "label-right");
+        odesaMarker.classList.add("odesa-marker");
+        const kyivMarker = createMarker("Киев · II курс", "Киев · второй курс инструкторов AlfaGravity", "label-above");
+        kyivMarker.classList.add("kyiv-marker");
+        for (const marker of [kyivMarker, lutskMarker, zaporizhzhiaMarker, odesaMarker]) {
+          marker.classList.add("overview-city");
+          if (marker === kyivMarker) continue;
+          const label = marker.querySelector(".flight-label");
+          const [city, total] = label.textContent.split(" · ");
+          const suffix = document.createElement("span");
+          suffix.className = "summary-count";
+          suffix.textContent = " · " + total;
+          label.replaceChildren(city, suffix);
+        }
         const studioNav = document.getElementById("inber-nav");
         const studioMarker = createMarker("Вера Инбер", "Одесса · Веры Инбер, 5 · BettaGravi, GammaGravi, DeltaGravi и EpsilonGravi");
         studioMarker.dataset.place = "odesa-inber";
@@ -1312,6 +1371,13 @@
             button: document.getElementById("visit-moscow-course"),
             marker: createMarker("Москва · I курс", "Москва · первый курс инструкторов AlfaGravity"),
             country: "ru", location: moscowDancePoint,
+            markerMinZoom: countryOverviewZoom
+          },
+          {
+            card: document.getElementById("kyiv-course"),
+            button: document.getElementById("visit-kyiv-course"),
+            marker: kyivMarker,
+            country: "ua", location: kyivTotem,
             markerMinZoom: countryOverviewZoom
           },
           ...localities.flatMap(({ nav, ...place }) => Array.from(nav.querySelectorAll("button"), tab => {
