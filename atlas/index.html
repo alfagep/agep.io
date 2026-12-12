@@ -197,6 +197,20 @@
         box-shadow: 0 0 0 6px #e0be7e45, 0 0 18px #f0c37e91;
       }
 
+      .flight-dot:not(:empty) {
+        display: grid;
+        place-items: center;
+        width: auto;
+        min-width: 1.75rem;
+        height: 1.75rem;
+        padding-inline: .22rem;
+        border-radius: 1rem;
+        background: var(--gold);
+        color: #1c170f;
+        font: 750 .96rem/1 system-ui, sans-serif;
+        box-shadow: 0 0 0 4px #e0be7e4d, 0 2px 8px #10191d80;
+      }
+
       .flight-marker:hover .flight-dot,
       .flight-marker[aria-expanded="true"] .flight-dot { background: #ffebc6; }
 
@@ -970,7 +984,8 @@
         // Одна точка на карте может объединять несколько событий.
         const places = new Map();
         for (const event of events) {
-          if (!places.has(event.marker)) places.set(event.marker, event);
+          if (!places.has(event.marker)) places.set(event.marker, []);
+          places.get(event.marker).push(event);
         }
 
         function setDetail(atlasEvent) {
@@ -1024,7 +1039,7 @@
         function viewUkraine() {
           if (!ready) return;
           const bounds = new maplibregl.LngLatBounds();
-          for (const event of places.values()) bounds.extend(event.location);
+          for (const [event] of places.values()) bounds.extend(event.location);
           const availableSize = Math.min(mapElement.clientWidth, mapElement.clientHeight);
           map.stop().fitBounds(bounds, {
             padding: Math.min(70, Math.floor(availableSize * 0.22)),
@@ -1055,7 +1070,7 @@
           zaporizhzhiaMarker.hidden = zoom < countryOverviewZoom || zoom >= zaporizhzhiaMarkersZoom;
           lutskMarker.hidden = zoom < countryOverviewZoom || zoom >= lutskMarkersZoom;
           odesaMarker.hidden = zoom < countryOverviewZoom || zoom >= odesaMarkersZoom;
-          for (const event of places.values()) event.marker.hidden = zoom < event.markerMinZoom;
+          for (const [event] of places.values()) event.marker.hidden = zoom < event.markerMinZoom;
         }
 
         function showEvent(atlasEvent, trigger) {
@@ -1085,7 +1100,17 @@
           event.button.addEventListener("click", () => showEvent(event, event.button));
           event.tab?.addEventListener("click", () => setDetail(event));
         }
-        for (const [marker, firstEvent] of places) {
+        for (const [marker, placeEvents] of places) {
+          const firstEvent = placeEvents[0];
+          const count = placeEvents.length;
+          if (count > 1) {
+            const form = new Intl.PluralRules("ru").select(count);
+            const noun = { one: "карточка", few: "карточки", many: "карточек" }[form];
+            const hint = count + " " + noun;
+            marker.querySelector(".flight-dot").textContent = String(count);
+            marker.title = hint;
+            marker.setAttribute("aria-label", hint + " · " + marker.getAttribute("aria-label"));
+          }
           marker.setAttribute("aria-controls", detail.id);
           marker.setAttribute("aria-expanded", "false");
           marker.addEventListener("click", () => {
@@ -1206,7 +1231,7 @@
           addHistoryLine("odesa-romasenko", [odesaDolphin, odesaAtmosfera], odesaMarkersZoom);
           addHistoryLine("odesa-shyshko", [odesaDolphin, odesaUspenska], odesaMarkersZoom);
           addHistoryLine("odesa-piratovskyi", [odesaUspenska, odesaInber], odesaMarkersZoom);
-          for (const event of places.values()) {
+          for (const [event] of places.values()) {
             new maplibregl.Marker({ element: event.marker, opacityWhenCovered: 0, subpixelPositioning: true })
               .setLngLat(event.location)
               .addTo(map);
