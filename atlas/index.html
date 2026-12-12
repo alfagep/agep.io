@@ -292,11 +292,22 @@
         font-size: .78rem;
         font-weight: 500;
       }
+      .place-note[aria-expanded="true"] {
+        background: var(--gold);
+        border-color: #ffebc6;
+        color: #1c170f;
+      }
+      .place-note[aria-expanded="true"] small { color: inherit; }
       .place-note img { display: none; }
       @container (max-height: 22rem) {
-        .place-notes { --dy: 4.6rem; }
+        .place-notes { --dy: min(4.6rem, 22cqh); }
         .place-note { padding-block: .2rem; min-height: 2.9rem; }
-        .place-anchor.is-open .flight-label { font-size: .74rem; padding: .1rem .35rem; }
+        .place-anchor.is-open .flight-label {
+          top: calc(100% - .25rem);
+          padding: .1rem .35rem;
+          font-size: .74rem;
+          line-height: 1.2;
+        }
       }
       @container (min-width: 29rem) and (min-height: 23rem) {
         .place-note { text-align: left; justify-content: start; font-size: 1rem; }
@@ -555,7 +566,11 @@
         .event-detail:has(.studio-nav:not([hidden])) {
           max-height: min(60dvh, 32rem);
         }
-        .flight-marker.has-card:not(.label-below) .flight-label {
+        .stage:has(.place-anchor.is-open):has(.event-detail:not([hidden])) {
+          grid-template-rows: clamp(18.5rem, 37dvh, 27rem) minmax(0, 1fr);
+        }
+        .stage:has(.place-anchor.is-open) .event-detail { max-height: none; }
+        .flight-marker.has-card:not(.label-below):not([aria-expanded="true"]) .flight-label {
           top: auto;
           bottom: calc(100% + .1rem);
         }
@@ -594,6 +609,26 @@
           overflow-x: auto;
         }
         .actions button { white-space: nowrap; }
+      }
+
+      @media (max-width: 42rem) and (max-height: 40rem) {
+        .atlas:has(.place-anchor.is-open):has(.event-detail:not([hidden])) {
+          grid-template-rows: auto minmax(30rem, 1fr) auto;
+        }
+        .atlas:has(.place-anchor.is-open) :is(.toolbar, .actions) {
+          padding-block: .25rem;
+        }
+      }
+
+      @media (min-width: 35.5rem) and (max-width: 42rem) and (max-height: 30rem) {
+        .atlas:has(.place-anchor.is-open):has(.event-detail:not([hidden])) {
+          grid-template-rows: auto minmax(20rem, 1fr) auto;
+        }
+        .stage:has(.place-anchor.is-open):has(.event-detail:not([hidden])) {
+          grid-template-columns: minmax(0, 1fr) 18rem;
+          grid-template-rows: minmax(0, 1fr);
+        }
+        .stage:has(.place-anchor.is-open) .studio-nav button { font-size: .69rem; }
       }
 
       @media (max-width: 42rem) {
@@ -1073,7 +1108,6 @@
 
         const groups = new Map();
         let openGroup = null;
-        let returnGroup = null;
 
         function makeGroup(marker, items) {
           const anchor = document.createElement("div");
@@ -1115,6 +1149,8 @@
             note.style.left = "calc(var(--dx) * " + x + ")";
             note.style.top = "calc(var(--dy) * " + y + ")";
             note.setAttribute("aria-controls", detail.id);
+            note.setAttribute("aria-expanded", "false");
+            item.note = note;
             const image = item.card.querySelector("video[poster]")?.poster || item.card.querySelector("img")?.src;
             if (image) {
               const thumb = document.createElement("img");
@@ -1129,12 +1165,7 @@
             date.textContent = item.card.querySelector(".date").textContent.trim().replace(/ года$/, "");
             text.append(date);
             note.append(text);
-            note.addEventListener("click", () => {
-              const keyboard = note.matches(":focus-visible");
-              showEvent(item, marker);
-              returnGroup = group;
-              if (keyboard) close.focus({ preventScroll: true });
-            });
+            note.addEventListener("click", () => showEvent(item, note));
             notes.append(note);
           });
           marker.addEventListener("click", () => {
@@ -1155,13 +1186,13 @@
           }
         }
 
-        function showNotes(group) {
-          if (!ready) return;
-          setDetail(null);
+        function showNotes(group, atlasEvent = null) {
+          const alreadyOpen = group === openGroup && !group.notes.hidden;
+          setDetail(atlasEvent, group);
+          if (!ready || alreadyOpen) return;
           map.stop();
           openGroup = group;
           const { marker, items, notes, anchor } = group;
-          if (location.hash !== group.hash) history.replaceState(history.state, "", group.hash);
           marker.setAttribute("aria-expanded", "true");
           const reveal = () => {
             if (openGroup !== group) return;
@@ -1176,10 +1207,9 @@
           else reveal();
         }
 
-        function setDetail(atlasEvent) {
-          hideNotes();
-          if (returnGroup?.marker !== atlasEvent?.marker) returnGroup = null;
-          const hash = atlasEvent ? "#" + atlasEvent.card.id : "";
+        function setDetail(atlasEvent, group = null) {
+          if (openGroup !== group) hideNotes();
+          const hash = atlasEvent ? "#" + atlasEvent.card.id : (group?.hash ?? "");
           if (location.hash !== hash && (hash || selectedEvent)) {
             history.replaceState(history.state, "", hash || location.href.split("#")[0]);
           }
@@ -1192,9 +1222,11 @@
             event.card.hidden = !selected;
             event.button.setAttribute("aria-expanded", String(selected));
             event.tab?.setAttribute("aria-pressed", String(selected));
+            event.note?.setAttribute("aria-expanded", String(selected));
           }
           for (const marker of places.keys()) {
-            marker.setAttribute("aria-expanded", String(!groups.has(marker) && marker === atlasEvent?.marker));
+            const expanded = groups.has(marker) ? marker === group?.marker : marker === atlasEvent?.marker;
+            marker.setAttribute("aria-expanded", String(expanded));
             marker.classList.toggle("has-card", marker === atlasEvent?.marker);
           }
           detail.hidden = !atlasEvent;
@@ -1270,8 +1302,12 @@
 
         function showEvent(atlasEvent, trigger) {
           detailTrigger = trigger;
-          setDetail(atlasEvent);
-          zoomToEvent(atlasEvent);
+          const group = groups.get(atlasEvent.marker);
+          if (group) showNotes(group, atlasEvent);
+          else {
+            setDetail(atlasEvent);
+            zoomToEvent(atlasEvent);
+          }
           // A resize can hide a marker that just opened the card.
           if (trigger && (trigger.hidden || trigger.matches(":focus-visible"))) {
             close.focus({ preventScroll: true });
@@ -1279,10 +1315,10 @@
         }
 
         function closeDetail() {
-          if (returnGroup) {
-            const group = returnGroup;
-            showNotes(group);
-            group.marker.focus({ preventScroll: true });
+          if (openGroup && selectedEvent?.marker === openGroup.marker) {
+            const focusTarget = selectedEvent.note;
+            showNotes(openGroup);
+            focusTarget.focus({ preventScroll: true });
             return;
           }
           const focusTarget = detailTrigger && !detailTrigger.closest("[hidden]") && !detail.contains(detailTrigger)
@@ -1299,7 +1335,7 @@
 
         for (const event of events) {
           event.button.addEventListener("click", () => showEvent(event, event.button));
-          event.tab?.addEventListener("click", () => setDetail(event));
+          event.tab?.addEventListener("click", () => showNotes(groups.get(event.marker), event));
         }
         for (const [marker, placeEvents] of places) {
           const firstEvent = placeEvents[0];
@@ -1346,10 +1382,11 @@
         close.addEventListener("click", closeDetail);
         document.addEventListener("keydown", (event) => {
           if (event.key !== "Escape" || photo.open) return;
-          if (openGroup) {
+          if (selectedEvent) closeDetail();
+          else if (openGroup) {
             openGroup.marker.focus({ preventScroll: true });
             hideNotes();
-          } else if (selectedEvent) closeDetail();
+          }
         });
         world.addEventListener("click", () => {
           setDetail(null);
@@ -1368,10 +1405,9 @@
             showNotes(group);
             return;
           }
-          hideNotes();
           const event = events.find(item => "#" + item.card.id === location.hash);
           if (event) showEvent(event, event.button);
-          else if (selectedEvent && !location.hash) setDetail(null);
+          else if (!location.hash) setDetail(null);
         }
         window.addEventListener("hashchange", openLinkedEvent);
         openLinkedEvent();
@@ -1459,8 +1495,7 @@
           status.hidden = true;
           world.disabled = false;
           for (const mode of modes) mode.disabled = false;
-          if (selectedEvent) zoomToEvent(selectedEvent);
-          else openLinkedEvent();
+          openLinkedEvent();
         });
       });
     </script>
