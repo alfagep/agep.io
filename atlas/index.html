@@ -176,6 +176,15 @@
         height: 2rem;
       }
       .country-marker .flight-label { font-size: .92rem; }
+      /* На общем плане у соседних стран остаются отдельные зоны нажатия. */
+      #atlas-map:has(.moldova-marker:not([hidden])) .ukraine-marker { translate: 0 -1.4rem; }
+      #atlas-map:has(.ukraine-marker:not([hidden])) .moldova-marker { translate: 0 1.4rem; }
+      .flight-marker.label-left .flight-label {
+        left: auto;
+        right: calc(100% - .25rem);
+        top: 50%;
+        transform: translateY(-50%);
+      }
 
       .flight-marker:hover .flight-dot,
       .flight-marker.has-card .flight-dot,
@@ -1434,7 +1443,71 @@
             </figure>
             <div class="gallery-lead">
               <p class="event-description">На пятый курс в Одессу приехала Нагина Шива из Кишинёва. Уже в августе она организовала шестой курс в Молдове, в Цыпово.</p>
+              <button class="related-event" type="button" data-related-event="tipova-sixth-course" aria-controls="event-detail">VI курс · Нагина Шива в Цыпово →</button>
               <button class="related-event" type="button" data-related-event="odesa-ristalishche" aria-controls="event-detail">← IV курс · «Ристалище» в Одессе</button>
+            </div>
+          </article>
+          <article class="event-card--photo dynamics-story" data-place="tipova" id="tipova-sixth-course" data-note="VI курс" aria-labelledby="tipova-sixth-course-title" hidden>
+            <header>
+              <p class="place">Цыпово, Молдова<span class="street">Место указано приблизительно</span></p>
+              <h2 id="tipova-sixth-course-title">Шестой курс инструкторов AlfaGravity</h2>
+              <p class="date"><time datetime="2016-08-21">21</time>–<time datetime="2016-08-28">28 августа 2016 года</time></p>
+              <p class="event-description dynamics-question">Кто из них ведёт полёт?</p>
+            </header>
+            <figure class="archive-photo gallery-lead archive-film">
+              <video controls playsinline muted preload="none" width="640" height="360"
+                src="assets/tipova-pair-2016-08.mp4" poster="assets/tipova-pair-2016-08.jpg"
+                aria-label="Парный полёт на террасе. Одна участница лежит на спине и поддерживает вторую ногами. 25 секунд без звука">
+                <a href="assets/tipova-pair-2016-08.mp4">Открыть видео парного полёта</a>
+              </video>
+              <figcaption>Парный полёт. Из видеоархива Владимира Езерского.</figcaption>
+            </figure>
+            <div class="gallery-lead">
+              <p class="event-description">В Цыпово Владимир Езерский предложил участникам за семь дней собрать команду, в которой каждый может принимать решения.</p>
+              <p class="event-description">Курс организовала Нагина Шива из Кишинёва. В июле она сама училась в Одессе. Месяц спустя уже встречала участников в Молдове.</p>
+            </div>
+            <figure class="archive-photo gallery-lead archive-film">
+              <video controls playsinline preload="none" width="400" height="222"
+                src="assets/tipova-nagina-2016-08.mp4" poster="assets/tipova-nagina-2016-08.jpg"
+                aria-label="Нагина Шива о шестом курсе. 26 секунд со звуком">
+                <track kind="captions" src="assets/tipova-nagina-2016-08.ru.vtt" srclang="ru" label="Русский" />
+                <a href="assets/tipova-nagina-2016-08.mp4">Открыть отзыв Нагины Шивы</a>
+              </video>
+              <figcaption>Нагина Шива о шестом курсе. Со звуком.</figcaption>
+            </figure>
+            <p class="event-description gallery-lead">Среди участников курса был Анатолий Яковлев из Москвы, основатель студии горячей йоги Bikram.ru Yoga. Уже через неделю после возвращения из Молдовы он включил AlfaGravity в расписание своей студии на Пятницкой.</p>
+            <figure class="archive-photo gallery-lead archive-film" id="tipova-yakovlev" tabindex="-1">
+              <video controls playsinline preload="none" width="400" height="222"
+                src="assets/tipova-yakovlev-2016-08.mp4" poster="assets/tipova-yakovlev-2016-08.jpg"
+                aria-label="Анатолий Яковлев о шестом курсе. 58 секунд со звуком">
+                <track kind="captions" src="assets/tipova-yakovlev-2016-08.ru.vtt" srclang="ru" label="Русский" />
+                <a href="assets/tipova-yakovlev-2016-08.mp4">Открыть отзыв Анатолия Яковлева</a>
+              </video>
+              <figcaption>Анатолий Яковлев о шестом курсе. Со звуком.</figcaption>
+            </figure>
+            <div class="gallery-lead">
+              <button class="related-event" type="button" data-related-event="moscow-pyatnitskaya" aria-controls="event-detail">AlfaGravity на Пятницкой · Москва →</button>
+              <button class="related-event" type="button" data-related-event="odesa-fifth-course" aria-controls="event-detail">← V курс · Нагина Шива в Одессе</button>
+            </div>
+          </article>
+
+          <article class="event-card--photo dynamics-story" data-place="pyatnitskaya" id="moscow-pyatnitskaya" aria-labelledby="moscow-pyatnitskaya-title" hidden>
+            <header>
+              <p class="place">Москва, Россия<span class="street">Bikram.ru Yoga · ул. Пятницкая, 71/5, стр. 2</span></p>
+              <h2 id="moscow-pyatnitskaya-title">AlfaGravity на Пятницкой</h2>
+              <p class="date"><time datetime="2016-09">Сентябрь 2016 года</time></p>
+              <p class="event-description dynamics-question">«Учу, учу, а тут учился. И сразу использовал».</p>
+            </header>
+            <figure class="archive-photo gallery-lead">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить кадр с Анатолием Яковлевым">
+                <img src="assets/tipova-yakovlev-portrait-2016-08.jpg" width="400" height="222" loading="lazy" alt="Анатолий Яковлев делится впечатлениями в кругу участников шестого курса в Цыпово" />
+              </button>
+              <figcaption>Анатолий Яковлев. Цыпово, август 2016 года. Кадр из видеоархива Владимира Езерского.</figcaption>
+            </figure>
+            <div class="gallery-lead">
+              <p class="event-description">Вернувшись из Цыпово в Москву, Анатолий Яковлев пригласил на полёты инструкторов своей студии горячей йоги. На Пятницкой стали летать трижды в неделю — по понедельникам, средам и пятницам в семь утра.</p>
+              <p class="event-description">В понедельник, 5 сентября, собрались втроём. Часа им не хватило. В восемь в зале уже началась тренировка TRX, а они всё ещё летали.</p>
+              <button class="related-event" type="button" data-related-event="tipova-sixth-course" data-related-focus="tipova-yakovlev" aria-controls="event-detail">← VI курс · Отзыв Анатолия Яковлева в Цыпово</button>
             </div>
           </article>
         </aside>
@@ -1487,15 +1560,20 @@
         const odesaInber = [30.7583, 46.47238];
         const odesaArea = [30.74951, 46.46122];
         const moscowDancePoint = [37.65801454, 55.67916457];
+        // Пятницкая, 71/5, стр. 2. Адресный перечень Москвы, запись 25575.
+        const moscowPyatnitskaya = [37.62755139, 55.73145209];
         const kyivTotem = [30.48877, 50.4934];
         // Координаты города по данным горсовета. Точный адрес не установлен.
         const khmelnytskyiCity = [27, 49 + 25 / 60];
+        // Центр Цыпово, не координаты площадки. https://localitati.casata.md/index.php?action=viewlocalitate&id=6726&l=ro
+        const tipovaCenter = [28.9794, 47.6049];
         const worldCenter = [52, 53];
         const zaporizhzhiaArea = [35.13, 47.78];
 
         // География задаётся один раз для каждого места. Даты и названия берутся из карточек.
         const countries = {
-          ua: { name: "Украина", center: [30.4, 49.25] },
+          ua: { name: "Украина", center: [30.4, 49.25], position: "label-above", css: "ukraine-marker" },
+          md: { name: "Молдова", center: [28.5, 47.1], css: "moldova-marker" },
           ru: { name: "Россия", center: [82, 60], position: "label-above" }
         };
         const areas = {
@@ -1504,7 +1582,8 @@
           odesa: { name: "Одесса", country: "ua", center: odesaArea, zoom: 10.8, position: "label-right", css: "odesa-marker" },
           kyiv: { name: "Киев", country: "ua" },
           khmelnytskyi: { name: "Хмельницкий", country: "ua" },
-          moscow: { name: "Москва", country: "ru" }
+          tipova: { name: "Цыпово", country: "md" },
+          moscow: { name: "Москва", country: "ru", center: [37.6428, 55.7053], zoom: 10.5, maxZoom: 11.5, position: "label-above" }
         };
         const places = {
           lysogorka: { area: "zaporizhzhia", center: firstFlight, name: "Лысогорка", label: "Лысогорка · 2007" },
@@ -1518,7 +1597,9 @@
           "odesa-inber": { area: "odesa", center: odesaInber, name: "Веры Инбер, 5", label: "Вера Инбер" },
           khmelnytskyi: { area: "khmelnytskyi", center: khmelnytskyiCity, name: "Хмельницкий", eventZoom: 11, notesMinZoom: 9 },
           totem: { area: "kyiv", center: kyivTotem, name: "Totem Dance", label: "Киев · II курс", position: "label-above", css: "kyiv-marker" },
-          dancepoint: { area: "moscow", center: moscowDancePoint, name: "Dance Point", label: "Москва · I курс" }
+          tipova: { area: "tipova", center: tipovaCenter, name: "Цыпово", label: "Цыпово · VI курс", eventZoom: 11.5, position: "label-left" },
+          dancepoint: { area: "moscow", center: moscowDancePoint, name: "Dance Point", label: "Москва · I курс", position: "label-above" },
+          pyatnitskaya: { area: "moscow", center: moscowPyatnitskaya, name: "Пятницкая", label: "Пятницкая · 2016" }
         };
         const countryOverviewZoom = 3;
         const notesLimit = 5;
@@ -1987,13 +2068,19 @@
           for (const place of points) {
             if (place.inView) bounds.extend(country && place.parent.center ? place.parent.center : place.center);
           }
+          const maxZoom = country ? 6.4 : scope.maxZoom ?? 12.6;
+          // У страны с одним городом границы совпадают. MapLibre в этом случае
+          // может приблизить карту до отдельного дома и скрыть метку города.
+          if (bounds.getWest() === bounds.getEast() && bounds.getNorth() === bounds.getSouth()) {
+            return flyTo(bounds.getCenter(), maxZoom);
+          }
           const size = Math.min(mapElement.clientWidth, mapElement.clientHeight);
           const camera = map.cameraForBounds(bounds, {
             padding: Math.min(90, Math.floor(size * 0.22)),
-            maxZoom: country ? 6.4 : scope.maxZoom ?? 12.6,
+            maxZoom,
             bearing: 0
           });
-          if (camera) flyTo(camera.center, Math.max(scope.zoom ?? countryOverviewZoom, camera.zoom));
+          if (camera) flyTo(camera.center, Math.max(scope.zoom ?? countryOverviewZoom, Math.min(camera.zoom, maxZoom)));
         }
 
         function navigate(node, item = null, trigger = null) {
@@ -2064,6 +2151,13 @@
           status.hidden = false;
         }
 
+        // При смене отзыва предыдущий голос не должен звучать поверх следующего.
+        detail.addEventListener("play", event => {
+          if (!(event.target instanceof HTMLVideoElement)) return;
+          for (const video of event.target.closest("article").querySelectorAll("video")) {
+            if (video !== event.target && !video.paused) video.pause();
+          }
+        }, true);
         for (const trigger of detail.querySelectorAll("[data-related-event]")) {
           const target = events.get(trigger.dataset.relatedEvent);
           trigger.addEventListener("click", () => {
