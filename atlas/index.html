@@ -292,6 +292,20 @@
         object-fit: cover;
       }
 
+
+      .archive-photos .photo-trigger img { aspect-ratio: 1; }
+      .archive-photos h3, .archive-photos .participant-intro { grid-column: 1 / -1; }
+      .archive-photos h3 { margin: .15rem 0 0; font-size: 1rem; }
+      .archive-photos .participant-intro { margin-bottom: .35rem; font-size: .85rem; color: var(--muted); }
+      .archive-photo figcaption strong { display: block; color: var(--text); }
+      .archive-photo .participant-story {
+        margin: .3rem 0 .6rem;
+        color: var(--text);
+        font-size: .85rem;
+        line-height: 1.4;
+        hyphens: auto;
+      }
+
       .related-event {
         min-height: 2.75rem;
         margin-top: .65rem;
@@ -515,6 +529,38 @@
               <p class="event-description event-intro">В мае 2013 года на пляже «Дельфин» начались открытые утренние занятия. Теперь попробовать AlfaGravity мог каждый желающий.</p>
             </header>
             <div class="event-gallery archive-photos" role="group" aria-label="Архивные фото">
+              <h3>Кто продолжил практику</h3>
+              <p class="participant-intro">По воспоминаниям Владимира Езерского, на «Дельфине» с AlfaGravity познакомились люди, которые затем помогли ей распространиться.</p>
+              <figure class="archive-photo">
+                <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить коллаж · Евгений Фурман">
+                  <img src="assets/dolphin-furman-2013.jpg" width="843" height="843" loading="lazy" alt="Евгений Фурман на подвесах AlfaGravity" />
+                </button>
+                <figcaption>
+                  <strong>Евгений Фурман</strong>
+                  <time datetime="2013-10-24">24 октября 2013</time>
+                  <p class="participant-story">Позже основал компанию «Октопус», которая производила оборудование для AlfaGravity.</p>
+                </figcaption>
+              </figure>
+              <figure class="archive-photo">
+                <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить коллаж · Дмитрий Ромасенко">
+                  <img src="assets/dolphin-romasenko-2013.jpg" width="843" height="843" loading="lazy" alt="Дмитрий Ромасенко на подвесах AlfaGravity" />
+                </button>
+                <figcaption>
+                  <strong>Дмитрий Ромасенко</strong>
+                  <time datetime="2013-11-01">1 ноября 2013</time>
+                  <p class="participant-story">Вместе с женой Анной Моляровой открыл студию AlfaGravity на улице Гагарина в Одессе.</p>
+                </figcaption>
+              </figure>
+              <figure class="archive-photo">
+                <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить коллаж · Максим Шишко">
+                  <img src="assets/dolphin-shyshko-2013.jpg" width="843" height="843" loading="lazy" alt="Максим Шишко на подвесах AlfaGravity" />
+                </button>
+                <figcaption>
+                  <strong>Максим Шишко</strong>
+                  <time datetime="2013-11-19">19 ноября 2013</time>
+                  <p class="participant-story">Организовал интервью Владимира Езерского об AlfaGravity для одесского телеканала. Позже стал инициатором создания студии на Успенской.</p>
+                </figcaption>
+              </figure>
               <figure class="archive-photo">
                 <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фото утренней практики у моря">
                   <img src="assets/dolphin-morning-2013-06.jpg" width="640" height="640" loading="lazy" alt="Упражнение на подвесах на фоне одесского берега" />
