@@ -204,6 +204,11 @@
         white-space: nowrap;
       }
 
+      .flight-marker.label-above .flight-label {
+        top: auto;
+        bottom: calc(100% + .1rem);
+      }
+
       .event-detail {
         position: relative;
         width: min(24rem, 38vw);
@@ -397,7 +402,7 @@
         }
 
         .event-card--photo header { grid-column: 1 / -1; }
-        .flight-marker[aria-expanded="true"] .flight-label {
+        .flight-marker[aria-expanded="true"]:not(.label-below) .flight-label {
           top: auto;
           bottom: calc(100% + .1rem);
         }
@@ -556,14 +561,15 @@
                   <button class="related-event" type="button" data-related-event="odesa-atmosfera" aria-controls="event-detail">Студия «Атмосфера» на Гагарина →</button>
                 </figcaption>
               </figure>
-              <figure class="archive-photo">
+              <figure class="archive-photo" id="dolphin-shyshko" tabindex="-1">
                 <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить коллаж · Максим Шишко">
                   <img src="assets/dolphin-shyshko-2013.jpg" width="843" height="843" loading="lazy" alt="Максим Шишко на подвесах AlfaGravity" />
                 </button>
                 <figcaption>
                   <strong>Максим Шишко</strong>
                   <time datetime="2013-11-19">19 ноября 2013</time>
-                  <p class="participant-story">Организовал интервью Владимира Езерского об AlfaGravity для одесского телеканала. Позже стал инициатором создания студии на Успенской.</p>
+                  <p class="participant-story">Организовал интервью Владимира Езерского об AlfaGravity для одесского телеканала.</p>
+                  <button class="related-event" type="button" data-related-event="odesa-uspenska" aria-controls="event-detail">Студия на Успенской, 66 →</button>
                 </figcaption>
               </figure>
               <figure class="archive-photo">
@@ -614,6 +620,24 @@
             </figure>
             <p class="event-description gallery-lead">Осенью 2013 года Евгений Фурман пришёл на занятия AlfaGravity на пляже «Дельфин». В 2014 году он купил швейную машинку и начал делать сандалии и пальцепы для себя и друзей. Когда появились заказы, Евгений собрал команду. Сначала она работала со швейным цехом, а затем организовала собственное производство. Так появилось оборудование под маркой Octopus for AlfaGravity.</p>
           </article>
+          <article class="event-card--photo" id="odesa-uspenska" aria-labelledby="odesa-uspenska-title" hidden>
+            <header>
+              <p class="place">
+                Одесса, Одесская область, Украина
+                <span class="street">ул. Успенская, 66</span>
+              </p>
+              <h2 id="odesa-uspenska-title">Студия AlfaGravity на Успенской</h2>
+              <p class="date">Конец <time datetime="2014">2014</time> — начало <time datetime="2015">2015</time> года</p>
+              <p class="event-description event-intro">Осенью 2013 года Максим Шишко познакомился с AlfaGravity на пляже «Дельфин». Позже он предложил создать студию и вместе с Дмитрием Пиратовским открыл её на Успенской, 66.</p>
+              <button class="related-event" type="button" data-related-event="odesa-dolphin" data-related-focus="dolphin-shyshko" aria-controls="event-detail">← Максим Шишко на «Дельфине», 19&nbsp;ноября&nbsp;2013</button>
+            </header>
+            <figure class="archive-photo gallery-lead">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фото AG-полёта на Успенской">
+                <img src="assets/uspenska-2015-10-07.jpg" width="800" height="600" loading="lazy" alt="Участница выполняет поперечный шпагат на подвесах AlfaGravity." />
+              </button>
+              <figcaption>Из архива Владимира Езерского. <time datetime="2015-10-07">7 октября 2015 года</time>. AG-полёт на Успенской.</figcaption>
+            </figure>
+          </article>
         </aside>
       </div>
 
@@ -640,6 +664,9 @@
         <button class="visit" type="button" id="visit-octopus" aria-controls="event-detail" aria-expanded="false">
           <span>2014</span>Octopus
         </button>
+        <button class="visit" type="button" id="visit-uspenska" aria-controls="event-detail" aria-expanded="false">
+          <span>2014–2015</span>Успенская
+        </button>
       </footer>
     </main>
 
@@ -660,6 +687,7 @@
         const odesaDolphin = [30.76939, 46.45108];
         const odesaAtmosfera = [30.743664, 46.453656];
         const odesaCity = [30.72963, 46.47135];
+        const odesaUspenska = [30.732313, 46.476499];
         const odesaArea = [30.74951, 46.46122];
         const ukraineArea = [30.4, 49.25];
         const zaporizhzhiaArea = [35.13, 47.78];
@@ -683,10 +711,11 @@
         let selectedEvent = null;
         let detailTrigger = null;
 
-        function createMarker(label, accessibleName = label) {
+        function createMarker(label, accessibleName = label, labelPosition = "") {
           const button = document.createElement("button");
           button.type = "button";
           button.className = "flight-marker";
+          if (labelPosition) button.classList.add(labelPosition);
           button.setAttribute("aria-label", accessibleName);
           const dot = document.createElement("span");
           dot.className = "flight-dot";
@@ -699,10 +728,10 @@
           return button;
         }
 
-        const countryMarker = createMarker("Украина · 7 событий");
+        const countryMarker = createMarker("Украина · 8 событий");
         const zaporizhzhiaMarker = createMarker("Запорожская область · 2 события");
         const lutskMarker = createMarker("Луцк · 2 события");
-        const odesaMarker = createMarker("Одесса · 3 события");
+        const odesaMarker = createMarker("Одесса · 4 события");
         const events = [
           {
             card: document.getElementById("first-flight"),
@@ -749,10 +778,17 @@
           {
             card: document.getElementById("odesa-octopus"),
             button: document.getElementById("visit-octopus"),
-            marker: createMarker("Octopus · 2014", "Одесса · Octopus for Alfa Gravity, метка города"),
+            marker: createMarker("Octopus · 2014", "Одесса · Octopus for Alfa Gravity, метка города", "label-below"),
             location: odesaCity,
             markerMinZoom: odesaMarkersZoom,
             eventZoom: 12.2
+          },
+          {
+            card: document.getElementById("odesa-uspenska"),
+            button: document.getElementById("visit-uspenska"),
+            marker: createMarker("Успенская, 66", "Одесса · студия AlfaGravity на Успенской, 66", "label-above"),
+            location: odesaUspenska,
+            markerMinZoom: odesaMarkersZoom
           }
         ];
 
@@ -802,12 +838,13 @@
           });
         }
 
-        function viewCity(firstLocation, secondLocation) {
+        function viewCity(...locations) {
           if (!ready) return;
           setDetail(null);
-          const bounds = new maplibregl.LngLatBounds(firstLocation, secondLocation);
+          const bounds = new maplibregl.LngLatBounds();
+          for (const location of locations) bounds.extend(location);
           map.stop().fitBounds(bounds, {
-            padding: { top: 30, right: 70, bottom: 55, left: 70 },
+            padding: { top: 55, right: 70, bottom: 55, left: 70 },
             maxZoom: 12.6,
             bearing: 0,
             pitch: 0,
@@ -856,7 +893,7 @@
         countryMarker.addEventListener("click", viewUkraine);
         zaporizhzhiaMarker.addEventListener("click", viewRegion);
         lutskMarker.addEventListener("click", () => viewCity(lutskCourtyard, interAtletika));
-        odesaMarker.addEventListener("click", () => viewCity(odesaCity, odesaDolphin));
+        odesaMarker.addEventListener("click", () => viewCity(odesaCity, odesaDolphin, odesaAtmosfera, odesaUspenska));
         for (const trigger of detail.querySelectorAll("[data-related-event]")) {
           const target = events.find((event) => event.card.id === trigger.dataset.relatedEvent);
           trigger.addEventListener("click", () => {
@@ -957,6 +994,7 @@
           addHistoryLine("lutsk-history", [lutskCourtyard, interAtletika], lutskMarkersZoom);
           addHistoryLine("odesa-furman", [odesaDolphin, odesaCity], odesaMarkersZoom);
           addHistoryLine("odesa-romasenko", [odesaDolphin, odesaAtmosfera], odesaMarkersZoom);
+          addHistoryLine("odesa-shyshko", [odesaDolphin, odesaUspenska], odesaMarkersZoom);
           for (const event of events) {
             new maplibregl.Marker({ element: event.marker, opacityWhenCovered: 0, subpixelPositioning: true })
               .setLngLat(event.location)
