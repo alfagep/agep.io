@@ -281,6 +281,11 @@
         gap: .4rem;
       }
 
+      .archive-photos, .archive-photos .archive-credit { grid-column: 1 / -1; }
+      .archive-photo { min-width: 0; margin: 0; }
+      .archive-photo figcaption { margin-top: .3rem; color: var(--muted); font-size: .8rem; }
+      .event-detail .event-intro { margin-top: .5rem; }
+
       .gallery-lead { grid-column: 1 / -1; }
       .event-gallery button:not(.gallery-lead) img {
         aspect-ratio: 1.5;
@@ -386,10 +391,10 @@
       @media (max-width: 27rem) {
         .actions {
           display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-template-columns: repeat(3, minmax(0, 1fr));
         }
 
-        .actions #world-view { grid-column: 1 / -1; }
+        .actions button { white-space: normal; }
       }
 
       @media (max-width: 23rem) {
@@ -499,6 +504,32 @@
               <p class="archive-credit">Фото из архива Владимира Езерского</p>
             </div>
           </article>
+          <article class="event-card--photo" id="odesa-dolphin" aria-labelledby="odesa-dolphin-title" hidden>
+            <header>
+              <p class="place">
+                Одесса, Одесская область, Украина
+                <span class="street">Пляж «Дельфин»</span>
+              </p>
+              <h2 id="odesa-dolphin-title">Открытые утренние занятия AlfaGravity</h2>
+              <p class="date"><time datetime="2013-05">Май 2013 года</time></p>
+              <p class="event-description event-intro">В мае 2013 года на пляже «Дельфин» начались открытые утренние занятия. Теперь попробовать AlfaGravity мог каждый желающий.</p>
+            </header>
+            <div class="event-gallery archive-photos" role="group" aria-label="Архивные фото">
+              <figure class="archive-photo">
+                <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фото утренней практики у моря">
+                  <img src="assets/dolphin-morning-2013-06.jpg" width="640" height="640" loading="lazy" alt="Упражнение на подвесах на фоне одесского берега" />
+                </button>
+                <figcaption>Утро у моря · <time datetime="2013-06-26">26 июня 2013</time></figcaption>
+              </figure>
+              <figure class="archive-photo">
+                <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить коллаж с занятий на пляже «Дельфин»">
+                  <img src="assets/dolphin-session-2013-11.jpg" width="843" height="843" loading="lazy" alt="Коллаж с первой пробой AlfaGravity участником на пляже «Дельфин»" />
+                </button>
+                <figcaption>Первое занятие участника · <time datetime="2013-11-04">4 ноября 2013</time></figcaption>
+              </figure>
+              <p class="archive-credit">Фото из архива Владимира Езерского</p>
+            </div>
+          </article>
         </aside>
       </div>
 
@@ -512,6 +543,9 @@
         </button>
         <button class="visit" type="button" id="visit-lutsk" aria-controls="event-detail" aria-expanded="false">
           <span>2011</span>Луцк
+        </button>
+        <button class="visit" type="button" id="visit-dolphin" aria-controls="event-detail" aria-expanded="false">
+          <span>Май 2013</span>Дельфин
         </button>
         <button class="visit" type="button" id="visit-lutsk-opening" aria-controls="event-detail" aria-expanded="false">
           <span>2013</span>Інтер Атлетика
@@ -533,6 +567,7 @@
         const lutskCourtyard = [25 + 20 / 60 + 23.63 / 3600, 50 + 44 / 60 + 47.95 / 3600];
         const interAtletika = [25.37181, 50.76931];
         const lutskArea = [25.35585, 50.75798];
+        const odesaDolphin = [30.76939, 46.45108];
         const ukraineArea = [30.4, 49.25];
         const zaporizhzhiaArea = [35.13, 47.78];
         const countryOverviewZoom = 3;
@@ -570,7 +605,7 @@
           return button;
         }
 
-        const countryMarker = createMarker("Украина · 4 события");
+        const countryMarker = createMarker("Украина · 5 событий");
         const zaporizhzhiaMarker = createMarker("Запорожская область · 2 события");
         const lutskMarker = createMarker("Луцк · 2 события");
         const events = [
@@ -594,6 +629,13 @@
             marker: createMarker("Коперника · 2011", "Луцк · устройство для полётов AlfaGravity на Коперника"),
             location: lutskCourtyard,
             markerMinZoom: lutskMarkersZoom
+          },
+          {
+            card: document.getElementById("odesa-dolphin"),
+            button: document.getElementById("visit-dolphin"),
+            marker: createMarker("Дельфин · 2013", "Одесса · открытые занятия на пляже «Дельфин»"),
+            location: odesaDolphin,
+            markerMinZoom: countryOverviewZoom
           },
           {
             card: document.getElementById("lutsk-opening"),
