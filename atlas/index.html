@@ -397,6 +397,10 @@
         }
 
         .event-card--photo header { grid-column: 1 / -1; }
+        .flight-marker[aria-expanded="true"] .flight-label {
+          top: auto;
+          bottom: calc(100% + .1rem);
+        }
         .event-detail .event-description { font-size: .9rem; }
         .actions { gap: .35rem; }
         .actions button { padding-inline: .6rem; }
@@ -412,6 +416,7 @@
       }
 
       @media (max-width: 23rem) {
+        .flight-label { font-size: .75rem; padding-inline: .4rem; }
         .toolbar { padding-inline: .65rem; }
         h1 { font-size: clamp(1.1rem, 5.25vw, 1.25rem); }
         .modes button { padding-inline: .43rem; font-size: .85rem; }
@@ -541,14 +546,14 @@
                   <button class="related-event" type="button" data-related-event="odesa-octopus" aria-controls="event-detail">Что Евгений сделал дальше →</button>
                 </figcaption>
               </figure>
-              <figure class="archive-photo">
+              <figure class="archive-photo" id="dolphin-romasenko" tabindex="-1">
                 <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить коллаж · Дмитрий Ромасенко">
                   <img src="assets/dolphin-romasenko-2013.jpg" width="843" height="843" loading="lazy" alt="Дмитрий Ромасенко на подвесах AlfaGravity" />
                 </button>
                 <figcaption>
                   <strong>Дмитрий Ромасенко</strong>
                   <time datetime="2013-11-01">1 ноября 2013</time>
-                  <p class="participant-story">Вместе с женой Анной Моляровой открыл студию AlfaGravity на улице Гагарина в Одессе.</p>
+                  <button class="related-event" type="button" data-related-event="odesa-atmosfera" aria-controls="event-detail">Студия «Атмосфера» на Гагарина →</button>
                 </figcaption>
               </figure>
               <figure class="archive-photo">
@@ -575,6 +580,24 @@
               </figure>
               <p class="archive-credit">Фото из архива Владимира Езерского</p>
             </div>
+          </article>
+          <article class="event-card--photo" id="odesa-atmosfera" aria-labelledby="odesa-atmosfera-title" hidden>
+            <header>
+              <p class="place">
+                Одесса, Одесская область, Украина
+                <span class="street">проспект Гагарина, 25 · ныне проспект Лесі Українки, 25</span>
+              </p>
+              <h2 id="odesa-atmosfera-title">Студия «Атмосфера»</h2>
+              <p class="date"><time datetime="2013-12">Декабрь 2013 года</time></p>
+              <button class="related-event" type="button" data-related-event="odesa-dolphin" data-related-focus="dolphin-romasenko" aria-controls="event-detail">← Дмитрий Ромасенко на «Дельфине», 1&nbsp;ноября&nbsp;2013</button>
+            </header>
+            <figure class="archive-photo gallery-lead">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить коллаж с занятий в «Атмосфере»">
+                <img src="assets/atmosfera-2013-12-05.jpg" width="843" height="843" loading="lazy" alt="Три снимка с занятий AlfaGravity на подвесах в зале «Атмосферы»" />
+              </button>
+              <figcaption>Владимир Езерский опубликовал коллаж <time datetime="2013-12-05">5 декабря 2013 года</time>.</figcaption>
+            </figure>
+            <p class="event-description gallery-lead">На пляже «Дельфин» Дмитрий Ромасенко познакомился с AlfaGravity. Вместе с женой Анной Моляровой он открыл студию «Атмосфера» на проспекте Гагарина. Уже в декабре здесь проходили занятия AlfaGravity.</p>
           </article>
           <article class="event-card--photo" id="odesa-octopus" aria-labelledby="odesa-octopus-title" hidden>
             <header>
@@ -611,6 +634,9 @@
         <button class="visit" type="button" id="visit-lutsk-opening" aria-controls="event-detail" aria-expanded="false">
           <span>2013</span>Інтер Атлетика
         </button>
+        <button class="visit" type="button" id="visit-atmosfera" aria-controls="event-detail" aria-expanded="false">
+          <span>Дек. 2013</span>Атмосфера
+        </button>
         <button class="visit" type="button" id="visit-octopus" aria-controls="event-detail" aria-expanded="false">
           <span>2014</span>Octopus
         </button>
@@ -632,6 +658,7 @@
         const interAtletika = [25.37181, 50.76931];
         const lutskArea = [25.35585, 50.75798];
         const odesaDolphin = [30.76939, 46.45108];
+        const odesaAtmosfera = [30.743664, 46.453656];
         const odesaCity = [30.72963, 46.47135];
         const odesaArea = [30.74951, 46.46122];
         const ukraineArea = [30.4, 49.25];
@@ -672,10 +699,10 @@
           return button;
         }
 
-        const countryMarker = createMarker("Украина · 6 событий");
+        const countryMarker = createMarker("Украина · 7 событий");
         const zaporizhzhiaMarker = createMarker("Запорожская область · 2 события");
         const lutskMarker = createMarker("Луцк · 2 события");
-        const odesaMarker = createMarker("Одесса · 2 события");
+        const odesaMarker = createMarker("Одесса · 3 события");
         const events = [
           {
             card: document.getElementById("first-flight"),
@@ -711,6 +738,13 @@
             marker: createMarker("Інтер Атлетика · 2013", "Луцк · открытие AlfaGravity в «Інтер Атлетика»"),
             location: interAtletika,
             markerMinZoom: lutskMarkersZoom
+          },
+          {
+            card: document.getElementById("odesa-atmosfera"),
+            button: document.getElementById("visit-atmosfera"),
+            marker: createMarker("Атмосфера · 2013", "Одесса · студия «Атмосфера» на Гагарина, 25"),
+            location: odesaAtmosfera,
+            markerMinZoom: odesaMarkersZoom
           },
           {
             card: document.getElementById("odesa-octopus"),
@@ -773,7 +807,7 @@
           setDetail(null);
           const bounds = new maplibregl.LngLatBounds(firstLocation, secondLocation);
           map.stop().fitBounds(bounds, {
-            padding: { top: 30, right: 75, bottom: 55, left: 30 },
+            padding: { top: 30, right: 70, bottom: 55, left: 70 },
             maxZoom: 12.6,
             bearing: 0,
             pitch: 0,
@@ -884,6 +918,25 @@
           return;
         }
 
+        function addHistoryLine(id, coordinates, minzoom) {
+          map.addSource(id, {
+            type: "geojson",
+            data: {
+              type: "Feature",
+              properties: {},
+              geometry: { type: "LineString", coordinates }
+            }
+          });
+          map.addLayer({
+            id,
+            type: "line",
+            source: id,
+            minzoom,
+            layout: { "line-cap": "round" },
+            paint: { "line-color": "#e0be7e", "line-width": 2, "line-dasharray": [2, 2] }
+          });
+        }
+
         map.once("style.load", () => map.setProjection({ type: "globe" }));
         map.on("error", () => {
           if (!ready) showFailure("Карта не загрузилась. Проверь подключение к интернету и обнови страницу.");
@@ -901,22 +954,8 @@
           new maplibregl.Marker({ element: odesaMarker, opacityWhenCovered: 0, subpixelPositioning: true })
             .setLngLat(odesaArea)
             .addTo(map);
-          map.addSource("lutsk-history", {
-            type: "geojson",
-            data: {
-              type: "Feature",
-              properties: {},
-              geometry: { type: "LineString", coordinates: [lutskCourtyard, interAtletika] }
-            }
-          });
-          map.addLayer({
-            id: "lutsk-history",
-            type: "line",
-            source: "lutsk-history",
-            minzoom: lutskMarkersZoom,
-            layout: { "line-cap": "round" },
-            paint: { "line-color": "#e0be7e", "line-width": 2, "line-dasharray": [2, 2] }
-          });
+          addHistoryLine("lutsk-history", [lutskCourtyard, interAtletika], lutskMarkersZoom);
+          addHistoryLine("odesa-romasenko", [odesaDolphin, odesaAtmosfera], odesaMarkersZoom);
           for (const event of events) {
             new maplibregl.Marker({ element: event.marker, opacityWhenCovered: 0, subpixelPositioning: true })
               .setLngLat(event.location)
