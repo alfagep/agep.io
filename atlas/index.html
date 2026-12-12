@@ -244,7 +244,7 @@
         }
       }
 
-      /* Не закрываем линию из Хмельницкого к Одессе подписью города. */
+      /* Оставляем место между подписями соседних городов. */
       .place-anchor:not(.is-open) [data-place="khmelnytskyi"] .flight-label {
         left: auto;
         right: 50%;
@@ -1643,7 +1643,6 @@
           addHistoryLine("odesa-romasenko", [odesaDolphin, odesaAtmosfera], odesaMarkersZoom);
           addHistoryLine("odesa-shyshko", [odesaDolphin, odesaUspenska], odesaMarkersZoom);
           addHistoryLine("odesa-piratovskyi", [odesaUspenska, odesaInber], odesaMarkersZoom);
-          addHistoryLine("havryliuk", [khmelnytskyiCity, odesaInber], countryOverviewZoom, odesaMarkersZoom);
           for (const [event] of places.values()) {
             const element = groups.get(event.marker)?.anchor ?? event.marker;
             new maplibregl.Marker({ element, opacityWhenCovered: 0, subpixelPositioning: true })
