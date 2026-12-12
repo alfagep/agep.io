@@ -219,6 +219,14 @@
         top: 50%;
         transform: translateY(-50%);
       }
+      @container (max-height: 15rem) {
+        .flight-marker[data-place="yo-space"].has-card .flight-label {
+          left: auto;
+          right: calc(100% - .25rem);
+          top: 50%;
+          transform: translateY(-50%);
+        }
+      }
       @container (max-width: 40rem) or (max-height: 32rem) {
         .overview-city .flight-label {
           font-size: .74rem;
@@ -387,6 +395,7 @@
       .event-detail .place { padding-right: 2.4rem; font-size: .86rem; color: var(--gold); }
       .event-detail .street { display: block; }
       .event-detail h2 { margin: .4rem 0 .55rem; font-size: clamp(1.42rem, 2.5vw, 1.85rem); }
+      #spb-yo-space-title { text-wrap: balance; }
       .event-detail .date { font-size: .95rem; }
 
       .event-detail .coordinates {
@@ -728,6 +737,11 @@
         #trail:has(#trail-path > *) #world-view span,
         #trail-path button:not(:last-of-type) { display: none; }
         #trail button, #trail-path > span { font-size: .79rem; }
+      }
+      @container (max-width: 22rem) {
+        #trail { max-width: calc(100% - 5rem); }
+        #trail-path > *:is(button, span) { gap: .2rem; padding-inline: .12rem .32rem; font-size: .75rem; }
+        #trail-path > *::before { margin-right: .06rem; }
       }
       @container (max-height: 33rem) {
         .map-pane:has(.place-anchor.is-open) #trail { top: .45rem; max-width: calc(100% - 8rem); }
@@ -1534,13 +1548,31 @@
               <figcaption>На следующий день, 23 сентября, в группе курса появились эти рисунки.</figcaption>
             </figure>
             <p class="event-description gallery-lead">А в ноябре в рассказе Владимира Езерского черепахи уже летали.</p>
-            <figure class="archive-photo gallery-lead">
+            <figure class="archive-photo gallery-lead" id="seventh-group" tabindex="-1">
               <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить общую фотографию седьмого курса">
                 <img src="assets/odesa-seventh-group-2016-09.jpg" width="800" height="600" loading="lazy" alt="Участники седьмого курса с сертификатами у зелёной стены студии." />
               </button>
               <figcaption>Седьмой курс. Одесса, сентябрь 2016 года. Из архива Владимира Езерского.</figcaption>
             </figure>
-            <button class="related-event gallery-lead" type="button" data-related-event="tipova-sixth-course" aria-controls="event-detail">← VI курс · Цыпово, август 2016</button>
+            <div class="gallery-lead">
+              <p class="event-description">На седьмой курс в Одессу приехала Валерия Шалаева. К тому времени она уже была соосновательницей петербургской студии «Yo Space».</p>
+              <button class="related-event" type="button" data-related-event="spb-yo-space" aria-controls="event-detail">← Открытие «Yo Space» в Санкт-Петербурге</button>
+              <button class="related-event" type="button" data-related-event="tipova-sixth-course" aria-controls="event-detail">← VI курс · Цыпово, август 2016</button>
+            </div>
+          </article>
+
+          <article class="event-card--photo dynamics-story" data-place="yo-space" id="spb-yo-space" aria-labelledby="spb-yo-space-title" hidden>
+            <header>
+              <p class="place">Санкт-Петербург, Россия<span class="street">ул. Гончарная, 15А</span></p>
+              <h2 id="spb-yo-space-title">Студия AlfaGravity «Yo Space»</h2>
+              <p class="date"><time datetime="2016-06-01">1 июня 2016 года</time> · открытие</p>
+            </header>
+            <div class="gallery-lead">
+              <p class="event-description">Валерия Шалаева и Макс Романов открыли в Санкт-Петербурге студию «Yo Space». В сентябре того же года Валерия прошла седьмой курс инструкторов AlfaGravity в Одессе.</p>
+              <p class="event-description">6 ноября Владимир Езерский поделился страницей студии с короткой подписью «#AlfaGravity Питер».</p>
+              <p class="archive-credit">Адрес и метка взяты с сайта студии за 2017 год.</p>
+              <button class="related-event" type="button" data-related-event="odesa-seventh-course" data-related-focus="seventh-group" aria-controls="event-detail">Валерия на VII курсе в Одессе →</button>
+            </div>
           </article>
         </aside>
       </div>
@@ -1594,6 +1626,8 @@
         const moscowDancePoint = [37.65801454, 55.67916457];
         // Пятницкая, 71/5, стр. 2. Адресный перечень Москвы, запись 25575.
         const moscowPyatnitskaya = [37.62755139, 55.73145209];
+        // Гончарная, 15А. Метка Yo Space на https://web.archive.org/web/20170420141156/http://yo-space.ru:80/
+        const yoSpaceGoncharnaya = [30.364817, 59.928068];
         const kyivTotem = [30.48877, 50.4934];
         // Координаты города по данным горсовета. Точный адрес не установлен.
         const khmelnytskyiCity = [27, 49 + 25 / 60];
@@ -1615,6 +1649,7 @@
           kyiv: { name: "Киев", country: "ua" },
           khmelnytskyi: { name: "Хмельницкий", country: "ua" },
           tipova: { name: "Цыпово", country: "md" },
+          petersburg: { name: "Санкт-Петербург", country: "ru" },
           moscow: { name: "Москва", country: "ru", center: [37.6428, 55.7053], zoom: 10.5, maxZoom: 11.5, position: "label-above" }
         };
         const places = {
@@ -1631,6 +1666,7 @@
           totem: { area: "kyiv", center: kyivTotem, name: "Totem Dance", label: "Киев · II курс", position: "label-above", css: "kyiv-marker" },
           tipova: { area: "tipova", center: tipovaCenter, name: "Цыпово", label: "Цыпово · VI курс", eventZoom: 11.5, position: "label-left" },
           dancepoint: { area: "moscow", center: moscowDancePoint, name: "Dance Point", label: "Москва · I курс", position: "label-above" },
+          "yo-space": { area: "petersburg", center: yoSpaceGoncharnaya, name: "Санкт-Петербург", selectedLabel: "Yo Space" },
           pyatnitskaya: { area: "moscow", center: moscowPyatnitskaya, name: "Пятницкая", label: "Пятницкая · 2016" }
         };
         const countryOverviewZoom = 3;
@@ -2009,7 +2045,8 @@
             node.inView = n > 0 && (node.kind === "country" || scope === all ||
               (country === ancestry(node)[0] && (area === country || (point ? node.parent : node) === area)));
             marker.querySelector(".flight-dot").textContent = point && n < 2 ? "" : String(n);
-            const label = node.label || node.name;
+            const label = (node === selectedEvent?.place && node.selectedLabel) || node.label || node.name;
+            if (node.selectedLabel) marker.querySelector(".flight-label").textContent = label;
             marker.setAttribute("aria-label", label + " · " + (point && n === 1 ? entries(node)[0].title : countLabel(n)));
             marker.setAttribute("aria-expanded", String(node === openPlace || node === selectedEvent?.place));
             marker.classList.toggle("has-card", node === selectedEvent?.place);
