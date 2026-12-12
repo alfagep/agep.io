@@ -275,6 +275,8 @@
 
       .studio-nav button:hover { color: var(--text); }
       .studio-nav button[aria-pressed="true"] { color: var(--gold); border-color: currentColor; }
+      /* При открытии по ссылке оставляем над заголовком выбор динамики. */
+      .studio-nav ~ article { scroll-margin-top: 5rem; }
       .studio-nav:not([hidden]) ~ article .place { padding-right: 0; }
       .archive-film video {
         display: block;
