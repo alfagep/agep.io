@@ -421,6 +421,7 @@
       .event-detail:has(.studio-nav:not([hidden])) { container-type: inline-size; }
       .studio-nav:has(button:nth-child(4)) button { font-size: .78rem; }
       #place-nav:has(button:nth-child(4)) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 .3rem; }
+      #place-nav:has(button:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       #place-nav:has(button:nth-child(4)) button { font-size: clamp(.67rem, 3.65cqw, .8rem); }
       @container (max-width: 21rem) {
         .studio-nav:has(button:nth-child(4)) {
@@ -1327,6 +1328,7 @@
               <p class="event-description">А 2 июня родилась ещё одна — IotaGravi. Обе динамики Владимир опробовал здесь, в одесской студии на Веры Инбер.</p>
               <button class="related-event" type="button" data-related-event="khmelnytskyi-etagravi" aria-controls="event-detail">7 мая · EtaGravi Вадима Гаврилюка →</button>
               <button class="related-event" type="button" data-related-event="khmelnytskyi-iotagravi" aria-controls="event-detail">2 июня · IotaGravi Вадима Гаврилюка →</button>
+              <button class="related-event" type="button" data-related-event="odesa-ristalishche" aria-controls="event-detail">IV курс · «Ристалище» в Одессе →</button>
               <button class="related-event" type="button" data-related-event="kyiv-course" aria-controls="event-detail">← Наталья Персиянова · II курс в Киеве</button>
             </div>
           </article>
@@ -1354,6 +1356,35 @@
               <button class="related-event" type="button" data-related-event="odesa-course" aria-controls="event-detail">← Вадим и Наталья на курсе в Одессе</button>
             </div>
           </article>
+          <article class="event-card--photo dynamics-story" data-place="odesa-inber" id="odesa-ristalishche" data-note="IV курс" aria-labelledby="odesa-ristalishche-title" hidden>
+            <header>
+              <p class="place">Одесса, Украина<span class="street">ул. Веры Инбер, 5</span></p>
+              <h2 id="odesa-ristalishche-title">Четвёртый курс инструкторов AlfaGravity. «Ристалище»</h2>
+              <p class="date"><time datetime="2016-05-29">29 мая</time> — <time datetime="2016-06-05">5 июня 2016 года</time></p>
+              <p class="event-description dynamics-question">Сколько слов нужно инструктору, чтобы человек полетел?</p>
+              <p class="event-description event-intro">Владимир Езерский предложил инструкторам стать почти незаметными. Обойтись минимумом слов. Помочь человеку самому освоиться в подвесах, закрыть глаза и потянуться.</p>
+            </header>
+            <div class="gallery-lead">
+              <p class="event-description">На вечер 29 мая назначили установочную встречу. Утром 30 мая начались семь дней практики. В последний день, 5 июня, участники сдавали экзамен под девизом «Рождение проекта».</p>
+            </div>
+            <figure class="archive-photo gallery-lead">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фотографию надписи «Ристалище»">
+                <img src="assets/odesa-ristalishche-2016-06-05.jpg" width="1067" height="600" loading="lazy" alt="Две участницы кистями выводят на асфальте «Ристалище» и #AlfaGravity. Мимо едут велосипедисты." />
+              </button>
+              <figcaption>Утро 5 июня. На асфальте уже можно прочитать «Ристалище» и #AlfaGravity.</figcaption>
+            </figure>
+            <figure class="archive-photo gallery-lead">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить общую фотографию четвёртого курса">
+                <img src="assets/odesa-ristalishche-group-2016-06-05.jpg" width="800" height="600" loading="lazy" alt="Участники четвёртого курса с сертификатами в одесской студии." />
+              </button>
+              <figcaption>Команда «Ристалища» с сертификатами. Одесса, 5 июня 2016 года. Оба снимка из архива Владимира Езерского.</figcaption>
+            </figure>
+            <div class="gallery-lead">
+              <p class="event-description">Вадим Гаврилюк из Хмельницкого начал обучение на третьем курсе в апреле и продолжил на четвёртом. На эту же неделю пришлось рождение его новой динамики — IotaGravi.</p>
+              <button class="related-event" type="button" data-related-event="khmelnytskyi-iotagravi" aria-controls="event-detail">2 июня · IotaGravi в Хмельницком →</button>
+              <button class="related-event" type="button" data-related-event="odesa-course" aria-controls="event-detail">← III курс · Одесса, апрель 2016</button>
+            </div>
+          </article>
           <article class="event-card--photo dynamics-story" data-place="khmelnytskyi" id="khmelnytskyi-iotagravi" aria-labelledby="khmelnytskyi-iotagravi-title" hidden>
             <header>
               <p class="place">Хмельницкий, Украина · метка города</p>
@@ -1373,6 +1404,7 @@
               <p class="event-description">Вадим создал ЙотаГрави в Хмельницком. Владимир Езерский опробовал её в своей студии на Веры Инбер.</p>
               <a class="related-event" href="#odesa-inber">Одесса · ул. Веры Инбер, 5 →</a>
               <button class="related-event" type="button" data-related-event="khmelnytskyi-etagravi" aria-controls="event-detail">← 7 мая · EtaGravi Вадима Гаврилюка</button>
+              <button class="related-event" type="button" data-related-event="odesa-ristalishche" aria-controls="event-detail">Вадим на IV курсе · «Ристалище» →</button>
               <button class="related-event" type="button" data-related-event="odesa-course" aria-controls="event-detail">← Вадим и Наталья на курсе в Одессе</button>
             </div>
           </article>
