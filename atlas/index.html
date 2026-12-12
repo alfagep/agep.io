@@ -211,6 +211,14 @@
         box-shadow: 0 0 0 4px #e0be7e4d, 0 2px 8px #10191d80;
       }
 
+      .country-marker .flight-dot:not(:empty) {
+        width: 2rem;
+        height: 2rem;
+        padding: 0;
+      }
+      .country-marker .flight-label { font-size: .92rem; }
+      .actions.single-event { display: flex; justify-content: center; }
+
       .flight-marker:hover .flight-dot,
       .flight-marker.has-card .flight-dot,
       .flight-marker[aria-expanded="true"] .flight-dot { background: #ffebc6; }
@@ -230,6 +238,11 @@
         white-space: nowrap;
       }
 
+      .region-marker .flight-label {
+        width: 9rem;
+        white-space: normal;
+        text-wrap: balance;
+      }
       .flight-marker.label-above .flight-label {
         top: auto;
         bottom: calc(100% + .1rem);
@@ -1175,7 +1188,15 @@
         const moscowDancePoint = [37.65801454, 55.67916457];
         // Координаты города по данным горсовета. Точный адрес не установлен.
         const khmelnytskyiCity = [27, 49 + 25 / 60];
-        const ukraineArea = [30.4, 49.25];
+        const worldCenter = [52, 53];
+        // Положение обзорных кружков. При выборе приближаем сами места событий.
+        const countries = {
+          ua: { name: "Украина", center: [30.4, 49.25] },
+          ru: { name: "Россия", center: [82, 60], labelPosition: "label-above" }
+        };
+        const actions = document.querySelector(".actions");
+        const historyLines = [];
+        let activeCountry = null;
         const zaporizhzhiaArea = [35.13, 47.78];
         const countryOverviewZoom = 3;
         const zaporizhzhiaMarkersZoom = 7.5;
@@ -1214,7 +1235,6 @@
           return button;
         }
 
-        const countryMarker = createMarker("Атлас · 15 событий");
         const zaporizhzhiaMarker = createMarker("Запорожская область · 2 события", undefined, "label-above");
         zaporizhzhiaMarker.classList.add("region-marker");
         const lutskMarker = createMarker("Луцк · 2 события", undefined, "label-above");
@@ -1225,58 +1245,58 @@
         const khmelnytskyiMarker = createMarker("Хмельницкий", "Хмельницкий · EtaGravi и IotaGravi Вадима Гаврилюка, метка города");
         khmelnytskyiMarker.dataset.place = "khmelnytskyi";
         const localities = [
-          { nav: studioNav, marker: studioMarker, location: odesaInber, markerMinZoom: odesaMarkersZoom },
+          { nav: studioNav, marker: studioMarker, country: "ua", location: odesaInber, markerMinZoom: odesaMarkersZoom },
           { nav: document.getElementById("khmelnytskyi-nav"), marker: khmelnytskyiMarker,
-            location: khmelnytskyiCity, markerMinZoom: countryOverviewZoom, eventZoom: 11, notesMinZoom: 9 }
+            country: "ua", location: khmelnytskyiCity, markerMinZoom: countryOverviewZoom, eventZoom: 11, notesMinZoom: 9 }
         ];
         const events = [
           {
             card: document.getElementById("first-flight"),
             button: document.getElementById("visit-flight"),
             marker: createMarker("Лысогорка · 2007", "Лысогорка · первый полёт AlfaGravity"),
-            location: firstFlight,
+            country: "ua", location: firstFlight,
             markerMinZoom: zaporizhzhiaMarkersZoom
           },
           {
             card: document.getElementById("stationary-device"),
             button: document.getElementById("visit-device"),
             marker: createMarker("Солнечный · 2008", "Солнечный · первое стационарное устройство"),
-            location: stationaryDeviceLocation,
+            country: "ua", location: stationaryDeviceLocation,
             markerMinZoom: zaporizhzhiaMarkersZoom
           },
           {
             card: document.getElementById("lutsk-device"),
             button: document.getElementById("visit-lutsk"),
             marker: createMarker("Коперника · 2011", "Луцк · устройство для полётов AlfaGravity на Коперника"),
-            location: lutskCourtyard,
+            country: "ua", location: lutskCourtyard,
             markerMinZoom: lutskMarkersZoom
           },
           {
             card: document.getElementById("odesa-dolphin"),
             button: document.getElementById("visit-dolphin"),
             marker: createMarker("Дельфин · 2013", "Одесса · открытые занятия на пляже «Дельфин»"),
-            location: odesaDolphin,
+            country: "ua", location: odesaDolphin,
             markerMinZoom: odesaMarkersZoom
           },
           {
             card: document.getElementById("lutsk-opening"),
             button: document.getElementById("visit-lutsk-opening"),
             marker: createMarker("Інтер Атлетика · 2013", "Луцк · открытие AlfaGravity в «Інтер Атлетика»"),
-            location: interAtletika,
+            country: "ua", location: interAtletika,
             markerMinZoom: lutskMarkersZoom
           },
           {
             card: document.getElementById("odesa-atmosfera"),
             button: document.getElementById("visit-atmosfera"),
             marker: createMarker("Атмосфера · 2013", "Одесса · студия «Атмосфера» на Гагарина, 25"),
-            location: odesaAtmosfera,
+            country: "ua", location: odesaAtmosfera,
             markerMinZoom: odesaMarkersZoom
           },
           {
             card: document.getElementById("odesa-octopus"),
             button: document.getElementById("visit-octopus"),
             marker: createMarker("Octopus · 2014", "Одесса · Octopus for Alfa Gravity, метка города", "label-below"),
-            location: odesaCity,
+            country: "ua", location: odesaCity,
             markerMinZoom: odesaMarkersZoom,
             eventZoom: 12.2
           },
@@ -1284,14 +1304,14 @@
             card: document.getElementById("odesa-uspenska"),
             button: document.getElementById("visit-uspenska"),
             marker: createMarker("Успенская, 66", "Одесса · студия AlfaGravity на Успенской, 66", "label-above"),
-            location: odesaUspenska,
+            country: "ua", location: odesaUspenska,
             markerMinZoom: odesaMarkersZoom
           },
           {
             card: document.getElementById("moscow-course"),
             button: document.getElementById("visit-moscow-course"),
             marker: createMarker("Москва · I курс", "Москва · первый курс инструкторов AlfaGravity"),
-            location: moscowDancePoint,
+            country: "ru", location: moscowDancePoint,
             markerMinZoom: countryOverviewZoom
           },
           ...localities.flatMap(({ nav, ...place }) => Array.from(nav.querySelectorAll("button"), tab => {
@@ -1417,6 +1437,8 @@
 
         function setDetail(atlasEvent, group = null) {
           if (openGroup !== group) hideNotes();
+          const target = atlasEvent ?? group?.items[0];
+          if (target && activeCountry && activeCountry !== target.country) setCountry(target.country);
           const hash = atlasEvent ? "#" + atlasEvent.card.id : (group?.hash ?? "");
           if (location.hash !== hash && (hash || selectedEvent)) {
             history.replaceState(history.state, "", hash || location.href.split("#")[0]);
@@ -1472,10 +1494,31 @@
           flyTo(zaporizhzhiaArea, mapElement.clientHeight < 430 ? 7.9 : 8.5);
         }
 
-        function viewAllEvents() {
+        function setCountry(code) {
+          activeCountry = code;
+          for (const event of events) event.button.hidden = Boolean(code && event.country !== code);
+          actions.classList.toggle("single-event", countries[code]?.events.length === 1);
+          actions.setAttribute("aria-label", code ? "События · " + countries[code].name : "События");
+          actions.scrollLeft = 0;
+          for (const { id, country } of historyLines) {
+            map.setLayoutProperty(id, "visibility", !code || code === country ? "visible" : "none");
+          }
+          map.resize();
+          updateMarkers();
+        }
+
+        function viewCountry(code) {
           if (!ready) return;
+          setDetail(null);
+          setCountry(code);
+          const items = countries[code].events;
+          if (items.length === 1) {
+            showEvent(items[0], items[0].button);
+            close.focus({ preventScroll: true });
+            return;
+          }
           const bounds = new maplibregl.LngLatBounds();
-          for (const [event] of places.values()) bounds.extend(event.location);
+          for (const event of items) bounds.extend(event.location);
           const availableSize = Math.min(mapElement.clientWidth, mapElement.clientHeight);
           map.stop().fitBounds(bounds, {
             padding: Math.min(80, Math.floor(availableSize * 0.23)),
@@ -1502,13 +1545,15 @@
 
         function updateMarkers() {
           const zoom = map.getZoom();
-          countryMarker.hidden = zoom >= countryOverviewZoom;
-          zaporizhzhiaMarker.hidden = zoom < countryOverviewZoom || zoom >= zaporizhzhiaMarkersZoom;
-          lutskMarker.hidden = zoom < countryOverviewZoom || zoom >= lutskMarkersZoom;
-          odesaMarker.hidden = zoom < countryOverviewZoom || zoom >= odesaMarkersZoom;
+          const overview = zoom < countryOverviewZoom;
+          for (const { marker } of Object.values(countries)) marker.hidden = !overview;
+          const hideUkraine = overview || (activeCountry !== null && activeCountry !== "ua");
+          zaporizhzhiaMarker.hidden = hideUkraine || zoom >= zaporizhzhiaMarkersZoom;
+          lutskMarker.hidden = hideUkraine || zoom >= lutskMarkersZoom;
+          odesaMarker.hidden = hideUkraine || zoom >= odesaMarkersZoom;
           for (const [event] of places.values()) {
             const anchor = groups.get(event.marker)?.anchor ?? event.marker;
-            anchor.hidden = zoom < event.markerMinZoom;
+            anchor.hidden = zoom < event.markerMinZoom || Boolean(activeCountry && activeCountry !== event.country);
           }
           if (openGroup && !openGroup.notes.hidden && zoom < openGroup.minZoom) hideNotes();
         }
@@ -1567,7 +1612,18 @@
           marker.setAttribute("aria-controls", detail.id);
           marker.addEventListener("click", () => showEvent(firstEvent, marker));
         }
-        countryMarker.addEventListener("click", viewAllEvents);
+        for (const [code, country] of Object.entries(countries)) {
+          country.events = events.filter(event => event.country === code);
+          const count = country.events.length;
+          const form = new Intl.PluralRules("ru").select(count);
+          const noun = { one: "событие", few: "события", many: "событий" }[form];
+          const label = country.name + " · " + count + " " + noun;
+          const marker = createMarker(country.name, label, country.labelPosition);
+          marker.classList.add("country-marker");
+          marker.querySelector(".flight-dot").textContent = String(count);
+          marker.addEventListener("click", () => viewCountry(code));
+          country.marker = marker;
+        }
         zaporizhzhiaMarker.addEventListener("click", viewRegion);
         lutskMarker.addEventListener("click", () => viewCity(lutskCourtyard, interAtletika));
         odesaMarker.addEventListener("click", () => viewCity(odesaCity, odesaDolphin, odesaAtmosfera, odesaUspenska, odesaInber));
@@ -1603,7 +1659,8 @@
         });
         world.addEventListener("click", () => {
           setDetail(null);
-          flyTo(ukraineArea, worldZoom());
+          setCountry(null);
+          flyTo(worldCenter, worldZoom());
         });
         for (const button of modes) {
           button.addEventListener("click", () => {
@@ -1634,7 +1691,7 @@
           map = new maplibregl.Map({
             container: mapElement,
             style: "https://tiles.openfreemap.org/styles/fiord",
-            center: ukraineArea,
+            center: worldCenter,
             zoom: worldZoom(),
             minZoom: 0,
             maxZoom: 18,
@@ -1650,7 +1707,8 @@
           return;
         }
 
-        function addHistoryLine(id, coordinates, minzoom, maxzoom = 24) {
+        function addHistoryLine(country, id, coordinates, minzoom) {
+          historyLines.push({ country, id });
           map.addSource(id, {
             type: "geojson",
             data: {
@@ -1664,7 +1722,6 @@
             type: "line",
             source: id,
             minzoom,
-            maxzoom,
             layout: { "line-cap": "round" },
             paint: { "line-color": "#e0be7e", "line-width": 2, "line-dasharray": [2, 2] }
           });
@@ -1675,9 +1732,11 @@
           if (!ready) showFailure("Карта не загрузилась. Проверь подключение к интернету и обнови страницу.");
         });
         map.once("load", () => {
-          new maplibregl.Marker({ element: countryMarker, opacityWhenCovered: 0, subpixelPositioning: true })
-            .setLngLat(ukraineArea)
-            .addTo(map);
+          for (const { marker, center } of Object.values(countries)) {
+            new maplibregl.Marker({ element: marker, opacityWhenCovered: 0, subpixelPositioning: true })
+              .setLngLat(center)
+              .addTo(map);
+          }
           new maplibregl.Marker({ element: zaporizhzhiaMarker, opacityWhenCovered: 0, subpixelPositioning: true })
             .setLngLat(zaporizhzhiaArea)
             .addTo(map);
@@ -1687,11 +1746,11 @@
           new maplibregl.Marker({ element: odesaMarker, opacityWhenCovered: 0, subpixelPositioning: true })
             .setLngLat(odesaArea)
             .addTo(map);
-          addHistoryLine("lutsk-history", [lutskCourtyard, interAtletika], lutskMarkersZoom);
-          addHistoryLine("odesa-furman", [odesaDolphin, odesaCity], odesaMarkersZoom);
-          addHistoryLine("odesa-romasenko", [odesaDolphin, odesaAtmosfera], odesaMarkersZoom);
-          addHistoryLine("odesa-shyshko", [odesaDolphin, odesaUspenska], odesaMarkersZoom);
-          addHistoryLine("odesa-piratovskyi", [odesaUspenska, odesaInber], odesaMarkersZoom);
+          addHistoryLine("ua", "lutsk-history", [lutskCourtyard, interAtletika], lutskMarkersZoom);
+          addHistoryLine("ua", "odesa-furman", [odesaDolphin, odesaCity], odesaMarkersZoom);
+          addHistoryLine("ua", "odesa-romasenko", [odesaDolphin, odesaAtmosfera], odesaMarkersZoom);
+          addHistoryLine("ua", "odesa-shyshko", [odesaDolphin, odesaUspenska], odesaMarkersZoom);
+          addHistoryLine("ua", "odesa-piratovskyi", [odesaUspenska, odesaInber], odesaMarkersZoom);
           for (const [event] of places.values()) {
             const element = groups.get(event.marker)?.anchor ?? event.marker;
             new maplibregl.Marker({ element, opacityWhenCovered: 0, subpixelPositioning: true })
@@ -1699,6 +1758,9 @@
               .addTo(map);
           }
           map.on("zoom", updateMarkers);
+          map.on("zoomend", () => {
+            if (activeCountry && map.getZoom() < countryOverviewZoom && !selectedEvent) setCountry(null);
+          });
           map.on("click", e => {
             if (openGroup && !openGroup.anchor.contains(e.originalEvent.target)) hideNotes();
           });
