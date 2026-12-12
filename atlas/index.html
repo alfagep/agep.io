@@ -42,7 +42,7 @@
         height: 100dvh;
       }
 
-      .toolbar, .actions {
+      .toolbar {
         position: relative;
         z-index: 1;
         display: flex;
@@ -86,7 +86,7 @@
         flex-shrink: 0;
       }
 
-      .modes button, .actions button, #world-view {
+      .modes button {
         min-height: 2.75rem;
         padding: .45rem .85rem;
         border: 1px solid transparent;
@@ -98,56 +98,16 @@
         white-space: nowrap;
       }
 
-      .modes button[aria-pressed="true"], .actions .visit {
+      .modes button[aria-pressed="true"] {
         background: var(--gold);
         color: #1c170f;
         font-weight: 650;
       }
 
-      .modes button:not([aria-pressed="true"]):not(:disabled):hover,
-      #world-view:not(:disabled):hover {
+      .modes button:not([aria-pressed="true"]):not(:disabled):hover {
         background: #263336;
         color: var(--text);
       }
-
-      .actions {
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: .5rem;
-        border-top: 1px solid var(--line);
-        padding-bottom: max(.75rem, env(safe-area-inset-bottom));
-      }
-
-      #world-view {
-        position: absolute;
-        top: .9rem;
-        left: .9rem;
-        padding-inline: .6rem;
-        border-color: var(--line);
-        background: var(--panel);
-        color: var(--text);
-      }
-
-      .actions .visit:not(:disabled):hover { background: #efd09a; }
-      .actions .visit {
-        display: grid;
-        gap: .1rem;
-        padding-inline: .65rem;
-        text-align: left;
-      }
-
-      .actions .visit span {
-        font-size: .78rem;
-        font-weight: 500;
-      }
-
-      .actions .visit[aria-expanded="false"] {
-        background: var(--panel);
-        border-color: var(--line);
-        color: var(--text);
-      }
-
-      .actions .visit[aria-expanded="false"]:hover { background: #263336; }
 
       .stage {
         display: grid;
@@ -212,12 +172,10 @@
       }
 
       .country-marker .flight-dot:not(:empty) {
-        width: 2rem;
+        min-width: 2rem;
         height: 2rem;
-        padding: 0;
       }
       .country-marker .flight-label { font-size: .92rem; }
-      .actions.single-event { display: flex; justify-content: center; }
 
       .flight-marker:hover .flight-dot,
       .flight-marker.has-card .flight-dot,
@@ -258,7 +216,6 @@
           line-height: 1.2;
           padding: .18rem .3rem;
         }
-        .overview-city .summary-count { display: none; }
         .kyiv-marker .flight-label { left: 105%; }
         .odesa-marker .flight-label { left: calc(100% - .5rem); }
         .region-marker .flight-label {
@@ -378,7 +335,6 @@
           border-left: 1px solid var(--line);
         }
       }
-      .map-pane:has(.place-notes--paired:not([hidden])) #world-view { top: .45rem; }
       @container (max-height: 22rem) {
         .place-notes { --dy: min(4.6rem, 22cqh); }
         .place-note { padding-block: .2rem; min-height: 2.9rem; }
@@ -464,9 +420,8 @@
       .studio-nav button[aria-pressed="true"] { color: var(--gold); border-color: currentColor; }
       .event-detail:has(.studio-nav:not([hidden])) { container-type: inline-size; }
       .studio-nav:has(button:nth-child(4)) button { font-size: .78rem; }
-      #inber-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 .3rem; }
-      #inber-nav button { font-size: clamp(.67rem, 3.65cqw, .8rem); }
-      #inber-nav button:last-child { color: var(--gold); }
+      #place-nav:has(button:nth-child(4)) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 .3rem; }
+      #place-nav:has(button:nth-child(4)) button { font-size: clamp(.67rem, 3.65cqw, .8rem); }
       @container (max-width: 21rem) {
         .studio-nav:has(button:nth-child(4)) {
           display: grid;
@@ -475,7 +430,7 @@
         }
       }
       /* При открытии по ссылке оставляем над заголовком выбор динамики. */
-      .studio-nav ~ article { scroll-margin-top: 5rem; }
+      .studio-nav ~ article { scroll-margin-top: 9rem; }
       .studio-nav:not([hidden]) ~ article .place { padding-right: 0; }
       .archive-film video {
         display: block;
@@ -639,23 +594,6 @@
       #atlas-map .maplibregl-ctrl-attrib a { color: var(--text); }
       #atlas-map .maplibregl-ctrl-attrib-button { filter: invert(1); }
 
-      @media (min-width: 42.01rem) and (max-width: 120rem) {
-        .actions {
-          display: grid;
-          grid-template-columns: repeat(9, minmax(0, 1fr));
-          gap: .35rem;
-          padding-inline: .75rem;
-        }
-        .actions .visit { padding-inline: .38rem; font-size: clamp(.78rem, 1.45vw, 1rem); white-space: normal; }
-      }
-      @media (min-width: 42.01rem) and (max-width: 69rem) {
-        .actions { display: flex; justify-content: start; flex-wrap: nowrap; overflow-x: auto; }
-        .actions .visit { flex: none; white-space: nowrap; }
-      }
-      @media (min-width: 120.01rem) and (max-width: 135rem) {
-        .actions .visit { padding-inline: .38rem; }
-        .actions { gap: .35rem; padding-inline: .75rem; }
-      }
       @media (max-width: 42rem) {
         .toolbar { gap: .4rem; }
         .modes button { padding-inline: .55rem; }
@@ -694,46 +632,20 @@
         }
         .event-detail .event-description { font-size: .9rem; }
         .event-detail .dynamics-question { font-size: 1.12rem; }
-        .actions { gap: .35rem; }
-        .actions .visit { padding-inline: .6rem; }
-      }
-
-      @media (max-width: 27rem) {
-        .actions {
-          display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-
-        .actions button { white-space: normal; }
       }
 
       @media (max-width: 23rem) {
-        #world-view { left: .55rem; padding-inline: .45rem; font-size: .8rem; }
         .flight-label { font-size: .75rem; padding-inline: .4rem; }
         .toolbar { padding-inline: .65rem; }
         h1 { font-size: clamp(1.1rem, 5.25vw, 1.25rem); }
         .modes button { padding-inline: .43rem; font-size: .85rem; }
-        .actions .visit { padding-inline: .35rem; font-size: .8rem; }
-      }
-
-      @media (max-width: 42rem) {
-        .actions {
-          display: grid;
-          grid-template-columns: none;
-          grid-template-rows: repeat(2, auto);
-          grid-auto-flow: column;
-          grid-auto-columns: max-content;
-          justify-content: start;
-          overflow-x: auto;
-        }
-        .actions button { white-space: nowrap; }
       }
 
       @media (max-width: 42rem) and (max-height: 40rem) {
         .atlas:has(.place-anchor.is-open):has(.event-detail:not([hidden])) {
           grid-template-rows: auto minmax(27rem, 1fr) auto;
         }
-        .atlas:has(.place-anchor.is-open) :is(.toolbar, .actions) {
+        .atlas:has(.place-anchor.is-open) .toolbar {
           padding-block: .25rem;
         }
         .stage:has(.place-anchor.is-open) .studio-nav:not([hidden]) { display: none !important; }
@@ -756,18 +668,274 @@
         .stage:has(.place-anchor.is-open) .studio-nav button { font-size: .69rem; }
       }
 
+      /* Путь от общего вида к выбранной точке. */
+      .map-pane { container-type: size; }
+      #trail {
+        position: absolute;
+        top: .9rem;
+        left: .9rem;
+        display: flex;
+        align-items: center;
+        max-width: calc(100% - 5.75rem);
+        min-height: 2.75rem;
+        border-radius: .6rem;
+        background: #101a1eed;
+        border: 1px solid var(--line);
+        box-shadow: 0 2px 12px #09121430;
+      }
+      #trail-path, #world-view { display: flex; align-items: center; min-width: 0; }
+      #trail button, #trail-path > span {
+        display: flex;
+        align-items: center;
+        gap: .43rem;
+        font: 550 .86rem/1.16 system-ui, sans-serif;
+        color: var(--text);
+        border: none;
+        padding: .32rem .65rem;
+        min-height: 2.65rem;
+        background: none;
+        border-radius: .5rem;
+      }
+      #trail button:hover, #trail button:focus-visible { background: #273639; }
+      #trail #world-view { flex: none; }
+      #trail svg { color: var(--gold); flex: none; }
+      #trail-path > *::before {
+        content: "";
+        width: .35rem;
+        height: .35rem;
+        border: solid #93a2a3;
+        border-width: 1px 1px 0 0;
+        transform: rotate(45deg);
+        margin-right: .3rem;
+        flex: none;
+      }
+      #trail-path > span { color: var(--gold); }
+      #trail-path > * { min-width: 0; }
+      #trail-path > *:is(button, span) { padding-left: .22rem; }
+      #trail-path .place-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+      @container (max-width: 37rem) {
+        #trail { top: .6rem; left: .55rem; }
+        #trail:has(#trail-path > *) #world-view span,
+        #trail-path button:not(:last-of-type) { display: none; }
+        #trail button, #trail-path > span { font-size: .79rem; }
+      }
+      @container (max-height: 33rem) {
+        .map-pane:has(.place-anchor.is-open) #trail { top: .45rem; max-width: calc(100% - 8rem); }
+        .map-pane:has(.place-anchor.is-open) #trail-path > span { display: none; }
+        .map-pane:has(.place-anchor.is-open) #world-view span { display: none; }
+      }
+
+      /* Шкала остаётся на экране при чтении карточки. */
+      .atlas, .stage, .timeline { min-width: 0; }
+      .atlas { grid-template-columns: minmax(0,1fr); }
+      .timeline {
+        --track: #56615e;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: clamp(.7rem, 2.6vw, 2.5rem);
+        padding: .6rem clamp(.9rem, 3vw, 3.5rem) max(.6rem, env(safe-area-inset-bottom));
+        border-top: 1px solid var(--line);
+        background: #101719;
+        font-variant-numeric: tabular-nums;
+      }
+      .timeline button, #index-body button {
+        font: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
+      }
+      .timeline > button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: .6rem;
+        white-space: nowrap;
+        min-height: 2.75rem;
+        padding: .5rem 1rem;
+        font-size: .9rem;
+        font-weight: 600;
+        color: var(--gold);
+        border: 1px solid #e0be7e68;
+        border-radius: .6rem;
+      }
+      .timeline > button:hover { background: #263336; }
+      #all-years[aria-pressed="true"] { background: var(--gold); color: #201a10; }
+      #year-browser { display: flex; align-items: center; min-width: 0; flex: 1 1 auto; max-width: 65rem; }
+      #year-browser > button {
+        color: var(--gold);
+        width: 1.8rem;
+        height: 2.85rem;
+        flex: none;
+        font-size: 1.45rem;
+        border-radius: .35rem;
+      }
+      #year-browser > button:disabled { opacity: .32; }
+      #year-browser > button:not(:disabled):hover { background: #283333; }
+      #year-scroll {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+        scroll-snap-type: x mandatory;
+      }
+      #years { display: flex; padding-block: .1rem; justify-content: safe center; }
+      #years button { scroll-snap-align: start; }
+      #years.paged { justify-content: start; }
+      #years.paged button { flex-basis: calc(100% / var(--slots)); min-width: 0; max-width: none; }
+      #years button {
+        position: relative;
+        flex: 1 0 3.85rem;
+        min-width: 3.85rem;
+        max-width: 8rem;
+        display: grid;
+        justify-items: center;
+        align-content: center;
+        gap: .4rem;
+        height: 3.85rem;
+        font-size: .95rem;
+        font-weight: 600;
+        color: var(--text);
+        outline-offset: -3px;
+        border-radius: .4rem;
+      }
+      #years button:disabled { color: #87938f; opacity: 1; }
+      #years button::after {
+        position: absolute;
+        content: "";
+        top: calc(50% + .77rem);
+        height: 1px;
+        left: 0; right: 0;
+        background: var(--track);
+      }
+      #years button:first-child::after { left: 50%; }
+      #years button:last-child::after { right: 50%; }
+      .year-label { line-height: 1.15rem; }
+      .year-count {
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        min-width: 1.35rem;
+        height: 1.35rem;
+        padding: 0 .22rem;
+        background: #233030;
+        color: #f3d69f;
+        border: 1px solid #a48e65;
+        border-radius: 1.2rem;
+        font-size: .74rem;
+        line-height: 1;
+      }
+      .year-count:empty {
+        align-self: center;
+        margin-block: .49rem;
+        height: .37rem;
+        min-width: .37rem;
+        padding: 0;
+        border: none;
+        background: #6a7673;
+      }
+      #years button:is(:hover:not(:disabled),[aria-pressed="true"]) { color: var(--gold); background: #e0be7e0e; }
+      #years button:is(:hover:not(:disabled),[aria-pressed="true"]) .year-count {
+        background: var(--gold);
+        color: var(--ink);
+        box-shadow: 0 0 0 .23rem #e0be7e35;
+      }
+      #years button[aria-current="date"] .year-label { color: var(--gold); }
+
+      #event-index {
+        position: fixed;
+        inset: 0;
+        padding: 0;
+        margin: auto;
+        width: min(26rem, calc(100vw - 1.4rem));
+        max-height: min(35rem, 75dvh);
+        border: 1px solid #617071;
+        border-radius: .85rem;
+        background: var(--panel);
+        color: var(--text);
+        box-shadow: 0 12px 60px #0008;
+        overflow: auto;
+        overscroll-behavior: contain;
+      }
+      #event-index::backdrop { background: #08101461; }
+      #event-index header {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        padding: 1.05rem 3rem .9rem 1.15rem;
+        border-bottom: 1px solid var(--line);
+        background: var(--panel);
+      }
+      #index-title { margin: 0; font-size: 1.55rem; }
+      #index-summary { margin: .3rem 0 0; font-size: .88rem; color: var(--gold); }
+      #index-body { padding: .25rem 1rem .55rem; }
+      #index-body details + details { border-top: 1px solid var(--line); }
+      #index-body summary {
+        display: flex;
+        align-items: center;
+        gap: .7rem;
+        min-height: 3.1rem;
+        cursor: pointer;
+        font-weight: 650;
+        list-style: none;
+      }
+      #index-body summary::-webkit-details-marker { display: none; }
+      #index-body summary::after {
+        content: "";
+        border: solid var(--muted);
+        border-width: 0 1.5px 1.5px 0;
+        width: .45rem; height: .45rem;
+        margin: -.28rem .4rem 0 .15rem;
+        transform: rotate(45deg);
+      }
+      #index-body details[open] summary::after { transform: rotate(225deg); margin-top: .18rem; }
+      #index-body summary span {
+        margin-left: auto;
+        color: var(--gold);
+        font-size: .8rem;
+        border-radius: 1.5rem;
+        padding: .15rem .55rem;
+        background: #e0be7e19;
+      }
+      #index-body button {
+        display: flex;
+        gap: .85rem;
+        width: 100%;
+        margin: .24rem 0;
+        padding: .42rem;
+        border-radius: .5rem;
+        align-items: center;
+        text-align: left;
+        line-height: 1.3;
+        font-size: .96rem;
+      }
+      #index-body button:hover, #index-body button[aria-current] { background: #243336; }
+      #index-body small { display: block; color: var(--muted); font-size: .8rem; margin-bottom: .18rem; }
+      #index-body img, .no-photo {
+        width: 3.75rem; height: 3.1rem; object-fit: cover; border-radius: .35rem;
+        display: grid; place-items: center; flex-shrink: 0; color: var(--gold);
+        background: #2a393b;
+      }
+      #index-body button[aria-current] { border-left: 2px solid var(--gold); }
+      #index-body button.more { justify-content: center; color: var(--gold); min-height: 2.75rem; }
+
+      @media (max-width: 50rem) {
+        .timeline { gap: .5rem; padding-inline: .65rem; padding-top: .32rem; padding-bottom: max(.32rem, env(safe-area-inset-bottom)); }
+        .timeline > button { font-size: .8rem; padding-inline: .65rem; }
+        #years button { min-width: 3.2rem; flex-basis: 3.2rem; height: 3.6rem; font-size: .85rem; }
+      }
       @media (max-width: 42rem) {
-        .atlas:has(.place-anchor.is-open) .actions, .atlas:has(.event-detail:not([hidden])) .actions {
-          display: flex;
-          justify-content: flex-start;
-          flex-wrap: nowrap;
-          overflow-x: auto;
-          scroll-padding-inline: .75rem;
-        }
-        .atlas:has(.place-anchor.is-open) .visit, .atlas:has(.event-detail:not([hidden])) .visit {
-          flex: 0 0 auto;
-          white-space: nowrap;
-        }
+        .timeline { gap: .18rem; padding-inline: .45rem; }
+        #show-events { gap: .28rem; padding: .42rem .48rem; }
+        #show-events .noun { display: none; }
+        #years button { min-width: 2.95rem; flex-basis: 2.95rem; }
+        .timeline > button { padding-inline: .55rem; }
+      }
+      @media (max-height: 41rem) {
+        .timeline { padding-block: .13rem max(.13rem, env(safe-area-inset-bottom)); }
+        #years button { height: 3.16rem; gap: .18rem; }
+        #years button::after { top: calc(50% + .66rem); }
       }
     </style>
   </head>
@@ -787,20 +955,29 @@
       <div class="stage">
         <div class="map-pane">
           <div id="atlas-map" aria-label="Карта Атласа AlfaGravity"></div>
-          <button type="button" id="world-view" disabled>Общий вид</button>
+          <nav id="trail" aria-label="Место на карте">
+            <button type="button" id="world-view" aria-label="Общий вид" title="Показать все страны и годы">
+              <svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="8"/><ellipse cx="10" cy="10" rx="3.6" ry="8"/><path d="M2 10h16"/>
+              </svg>
+              <span>Общий вид</span>
+            </button>
+            <div id="trail-path"></div>
+          </nav>
           <p class="status" id="atlas-status" role="status">Загружаем карту…</p>
           <noscript><p class="status">Для интерактивной карты включи JavaScript.</p></noscript>
         </div>
         <aside class="event-detail" id="event-detail" aria-label="Карточка события" hidden>
           <button class="close" id="close-detail" type="button" aria-label="Закрыть карточку">×</button>
-          <article id="first-flight" aria-labelledby="flight-title" hidden>
+          <nav class="studio-nav" id="place-nav" aria-label="События этого места" hidden></nav>
+          <article data-place="lysogorka" id="first-flight" aria-labelledby="flight-title" hidden>
             <p class="place">Село Лысогорка, Запорожский район, Запорожская область, Украина</p>
             <h2 id="flight-title">Первый полёт AlfaGravity</h2>
             <p class="date"><time datetime="2007-10-13">13 октября 2007 года</time> · около обеда</p>
             <p>Владимир Езерский</p>
             <p class="coordinates"><span>47°39′27.59″N</span><span>35°06′24.95″E</span></p>
           </article>
-          <article class="event-card--photo" id="stationary-device" aria-labelledby="device-title" hidden>
+          <article class="event-card--photo" data-place="sunny" id="stationary-device" aria-labelledby="device-title" hidden>
             <header>
               <p class="place">
                 Посёлок Солнечный, Запорожский район, Запорожская область, Украина
@@ -818,7 +995,7 @@
               <p class="coordinates"><span>47°53′33.36″N</span><span>35°03′11.61″E</span></p>
             </div>
           </article>
-          <article id="lutsk-device" aria-labelledby="lutsk-device-title" hidden>
+          <article data-place="kopernyka" id="lutsk-device" aria-labelledby="lutsk-device-title" hidden>
             <header>
               <p class="place">
                 Луцк, Луцкий район, Волынская область, Украина
@@ -844,7 +1021,7 @@
               </figcaption>
             </figure>
           </article>
-          <article class="event-card--photo" id="lutsk-opening" aria-labelledby="lutsk-opening-title" hidden>
+          <article class="event-card--photo" data-place="inter" id="lutsk-opening" aria-labelledby="lutsk-opening-title" hidden>
             <header>
               <p class="place">
                 Луцк, Луцкий район, Волынская область, Украина
@@ -871,7 +1048,7 @@
               <p class="archive-credit">Фото из архива Владимира Езерского</p>
             </div>
           </article>
-          <article class="event-card--photo" id="odesa-dolphin" aria-labelledby="odesa-dolphin-title" hidden>
+          <article class="event-card--photo" data-place="dolphin" id="odesa-dolphin" aria-labelledby="odesa-dolphin-title" hidden>
             <header>
               <p class="place">
                 Одесса, Одесская область, Украина
@@ -930,7 +1107,7 @@
               <p class="archive-credit">Фото из архива Владимира Езерского</p>
             </div>
           </article>
-          <article class="event-card--photo" id="odesa-atmosfera" aria-labelledby="odesa-atmosfera-title" hidden>
+          <article class="event-card--photo" data-place="atmosfera" id="odesa-atmosfera" aria-labelledby="odesa-atmosfera-title" hidden>
             <header>
               <p class="place">
                 Одесса, Одесская область, Украина
@@ -948,7 +1125,7 @@
             </figure>
             <p class="event-description gallery-lead">На пляже «Дельфин» Дмитрий Ромасенко познакомился с AlfaGravity. Вместе с женой Анной Моляровой они открыли студию «Атмосфера» на проспекте Гагарина. Первыми в этой студии начали практиковаться AG-полёты. Затем в «Атмосфере» стали расширяться развивающиеся направления.</p>
           </article>
-          <article class="event-card--photo" id="odesa-octopus" aria-labelledby="odesa-octopus-title" hidden>
+          <article class="event-card--photo" data-place="octopus" id="odesa-octopus" aria-labelledby="odesa-octopus-title" hidden>
             <header>
               <p class="place">Одесса, Украина · метка города</p>
               <h2 id="odesa-octopus-title">Octopus for Alfa Gravity</h2>
@@ -963,7 +1140,7 @@
             </figure>
             <p class="event-description gallery-lead">Осенью 2013 года Евгений Фурман пришёл на занятия AlfaGravity на пляже «Дельфин». В 2014 году он купил швейную машинку и начал делать сандалии и пальцепы для себя и друзей. Когда появились заказы, Евгений собрал команду. Сначала она работала со швейным цехом, а затем организовала собственное производство. Так появилось оборудование под маркой Octopus for AlfaGravity.</p>
           </article>
-          <article class="event-card--photo" id="odesa-uspenska" aria-labelledby="odesa-uspenska-title" hidden>
+          <article class="event-card--photo" data-place="uspenska" id="odesa-uspenska" aria-labelledby="odesa-uspenska-title" hidden>
             <header>
               <p class="place">
                 Одесса, Одесская область, Украина
@@ -982,14 +1159,7 @@
               <figcaption>Из архива Владимира Езерского. <time datetime="2015-10-07">7 октября 2015 года</time>. AG-полёт на Успенской.</figcaption>
             </figure>
           </article>
-          <nav class="studio-nav" id="inber-nav" aria-label="События на улице Веры Инбер, 5" hidden>
-            <button type="button" aria-controls="odesa-bettagravi" aria-pressed="false">BettaGravi</button>
-            <button type="button" aria-controls="odesa-gammagravi" aria-pressed="false">GammaGravi</button>
-            <button type="button" aria-controls="odesa-deltagravi" aria-pressed="false">DeltaGravi</button>
-            <button type="button" aria-controls="odesa-epsilongravi" aria-pressed="false">EpsilonGravi</button>
-            <button type="button" aria-controls="odesa-course" aria-pressed="false">III курс</button>
-          </nav>
-          <article class="event-card--photo dynamics-story" id="odesa-bettagravi" aria-labelledby="odesa-bettagravi-title" hidden>
+          <article class="event-card--photo dynamics-story" data-place="odesa-inber" id="odesa-bettagravi" aria-labelledby="odesa-bettagravi-title" hidden>
             <header>
               <p class="place">Одесса, Одесская область, Украина<span class="street">ул. Веры Инбер, 5</span></p>
               <h2 id="odesa-bettagravi-title">BettaGravi</h2>
@@ -1009,7 +1179,7 @@
               <p class="event-description">В BettaGravi верёвки свободно движутся через блоки. Руки и ноги становятся опорой друг для друга. Чуть переносишь вес — и всё тело ищет новое равновесие.</p>
             </div>
           </article>
-          <article class="event-card--photo dynamics-story" id="odesa-gammagravi" aria-labelledby="odesa-gammagravi-title" hidden>
+          <article class="event-card--photo dynamics-story" data-place="odesa-inber" id="odesa-gammagravi" aria-labelledby="odesa-gammagravi-title" hidden>
             <header>
               <p class="place">Одесса, Одесская область, Украина<span class="street">ул. Веры Инбер, 5</span></p>
               <h2 id="odesa-gammagravi-title">GammaGravi</h2>
@@ -1029,7 +1199,7 @@
               <p class="event-description">В GammaGravi эластичные тяги растягиваются под весом тела, а затем подхватывают тебя. У полёта появляется ритм. Ты можешь уловить его и продолжить движение.</p>
             </div>
           </article>
-          <article class="event-card--photo dynamics-story" id="odesa-deltagravi" aria-labelledby="odesa-deltagravi-title" hidden>
+          <article class="event-card--photo dynamics-story" data-place="odesa-inber" id="odesa-deltagravi" aria-labelledby="odesa-deltagravi-title" hidden>
             <header>
               <p class="place">Одесса, Одесская область, Украина<span class="street">ул. Веры Инбер, 5</span></p>
               <h2 id="odesa-deltagravi-title">DeltaGravi</h2>
@@ -1050,7 +1220,7 @@
               <p class="event-description">В DeltaGravi пол становится ещё одной точкой опоры. От него можно оттолкнуться и продолжить полёт.</p>
             </div>
           </article>
-          <article class="event-card--photo" id="odesa-epsilongravi" aria-labelledby="odesa-epsilongravi-title" hidden>
+          <article class="event-card--photo" data-place="odesa-inber" id="odesa-epsilongravi" aria-labelledby="odesa-epsilongravi-title" hidden>
             <header>
               <p class="place">
                 Одесса, Одесская область, Украина
@@ -1071,7 +1241,7 @@
               <button class="related-event" type="button" data-related-event="odesa-uspenska" aria-controls="event-detail">← Дмитрий Пиратовский на Успенской,&nbsp;66</button>
             </div>
           </article>
-          <article class="event-card--photo dynamics-story" id="moscow-course" aria-labelledby="moscow-course-title" hidden>
+          <article class="event-card--photo dynamics-story" data-place="dancepoint" id="moscow-course" aria-labelledby="moscow-course-title" hidden>
             <header>
               <p class="place">Москва, Россия<span class="street">Dance Point · ул. Нагатинская, 29, корп. 4</span></p>
               <h2 id="moscow-course-title">Первый курс инструкторов AlfaGravity</h2>
@@ -1102,7 +1272,7 @@
               <button class="related-event" type="button" data-related-event="kyiv-course" aria-controls="event-detail">II курс · Киев, март 2016 →</button>
             </div>
           </article>
-          <article class="event-card--photo dynamics-story" id="kyiv-course" aria-labelledby="kyiv-course-title" hidden>
+          <article class="event-card--photo dynamics-story" data-place="totem" id="kyiv-course" aria-labelledby="kyiv-course-title" hidden>
             <header>
               <p class="place">Киев, Украина<span class="street">Totem Dance · ул. Куренёвская, 18</span></p>
               <h2 id="kyiv-course-title">Второй курс инструкторов AlfaGravity</h2>
@@ -1130,7 +1300,7 @@
               <button class="related-event" type="button" data-related-event="moscow-course" aria-controls="event-detail">← I курс · Москва, февраль 2016</button>
             </div>
           </article>
-          <article class="event-card--photo dynamics-story" id="odesa-course" data-note="III курс" aria-labelledby="odesa-course-title" hidden>
+          <article class="event-card--photo dynamics-story" data-place="odesa-inber" id="odesa-course" data-note="III курс" aria-labelledby="odesa-course-title" hidden>
             <header>
               <p class="place">Одесса, Украина<span class="street">ул. Веры Инбер, 5</span></p>
               <h2 id="odesa-course-title">Третий курс инструкторов AlfaGravity</h2>
@@ -1160,11 +1330,7 @@
               <button class="related-event" type="button" data-related-event="kyiv-course" aria-controls="event-detail">← Наталья Персиянова · II курс в Киеве</button>
             </div>
           </article>
-          <nav class="studio-nav" id="khmelnytskyi-nav" aria-label="Динамики Вадима Гаврилюка в Хмельницком" hidden>
-            <button type="button" aria-controls="khmelnytskyi-etagravi" aria-pressed="false">EtaGravi</button>
-            <button type="button" aria-controls="khmelnytskyi-iotagravi" aria-pressed="false">IotaGravi</button>
-          </nav>
-          <article class="event-card--photo dynamics-story" id="khmelnytskyi-etagravi" aria-labelledby="khmelnytskyi-etagravi-title" hidden>
+          <article class="event-card--photo dynamics-story" data-place="khmelnytskyi" id="khmelnytskyi-etagravi" aria-labelledby="khmelnytskyi-etagravi-title" hidden>
             <header>
               <p class="place">Хмельницкий, Украина · метка города</p>
               <h2 id="khmelnytskyi-etagravi-title">EtaGravi</h2>
@@ -1188,7 +1354,7 @@
               <button class="related-event" type="button" data-related-event="odesa-course" aria-controls="event-detail">← Вадим и Наталья на курсе в Одессе</button>
             </div>
           </article>
-          <article class="event-card--photo dynamics-story" id="khmelnytskyi-iotagravi" aria-labelledby="khmelnytskyi-iotagravi-title" hidden>
+          <article class="event-card--photo dynamics-story" data-place="khmelnytskyi" id="khmelnytskyi-iotagravi" aria-labelledby="khmelnytskyi-iotagravi-title" hidden>
             <header>
               <p class="place">Хмельницкий, Украина · метка города</p>
               <h2 id="khmelnytskyi-iotagravi-title">IotaGravi</h2>
@@ -1213,61 +1379,32 @@
         </aside>
       </div>
 
-      <footer class="actions" aria-label="События">
-        <button class="visit" type="button" id="visit-flight" aria-controls="event-detail" aria-expanded="false">
-          <span>2007</span>Первый полёт
-        </button>
-        <button class="visit" type="button" id="visit-device" aria-controls="event-detail" aria-expanded="false">
-          <span>2008</span>Устройство
-        </button>
-        <button class="visit" type="button" id="visit-lutsk" aria-controls="event-detail" aria-expanded="false">
-          <span>2011</span>Луцк
-        </button>
-        <button class="visit" type="button" id="visit-dolphin" aria-controls="event-detail" aria-expanded="false">
-          <span>Май 2013</span>Дельфин
-        </button>
-        <button class="visit" type="button" id="visit-lutsk-opening" aria-controls="event-detail" aria-expanded="false">
-          <span>2013</span>Інтер Атлетика
-        </button>
-        <button class="visit" type="button" id="visit-atmosfera" aria-controls="event-detail" aria-expanded="false">
-          <span>Дек. 2013</span>Атмосфера
-        </button>
-        <button class="visit" type="button" id="visit-octopus" aria-controls="event-detail" aria-expanded="false">
-          <span>2014</span>Octopus
-        </button>
-        <button class="visit" type="button" id="visit-uspenska" aria-controls="event-detail" aria-expanded="false">
-          <span>2014–2015</span>Успенская
-        </button>
-        <button class="visit" type="button" id="visit-bettagravi" aria-controls="event-detail" aria-expanded="false">
-          <span>Июнь 2015</span>BettaGravi
-        </button>
-        <button class="visit" type="button" id="visit-gammagravi" aria-controls="event-detail" aria-expanded="false">
-          <span>Окт. 2015</span>GammaGravi
-        </button>
-        <button class="visit" type="button" id="visit-deltagravi" aria-controls="event-detail" aria-expanded="false">
-          <span>Янв. 2016</span>DeltaGravi
-        </button>
-        <button class="visit" type="button" id="visit-epsilongravi" aria-controls="event-detail" aria-expanded="false">
-          <span>Фев. 2016</span>EpsilonGravi
-        </button>
-        <button class="visit" type="button" id="visit-moscow-course" aria-controls="event-detail" aria-expanded="false">
-          <span>Фев. 2016</span>I · Москва
-        </button>
-        <button class="visit" type="button" id="visit-kyiv-course" aria-controls="event-detail" aria-expanded="false">
-          <span>Март 2016</span>II · Киев
-        </button>
-        <button class="visit" type="button" id="visit-odesa-course" aria-controls="event-detail" aria-expanded="false">
-          <span>Апр. 2016</span>III · Одесса
-        </button>
-        <button class="visit" type="button" id="visit-etagravi" aria-controls="event-detail" aria-expanded="false">
-          <span>Май 2016</span>EtaGravi
-        </button>
-        <button class="visit" type="button" id="visit-iotagravi" aria-controls="event-detail" aria-expanded="false">
-          <span>Июнь 2016</span>IotaGravi
+      <footer class="timeline" aria-label="Шкала времени">
+        <button id="all-years" type="button" aria-pressed="true">Все годы</button>
+        <div id="year-browser">
+          <button type="button" id="earlier" aria-label="Показать годы раньше" hidden>‹</button>
+          <div id="year-scroll">
+            <div id="years" role="group" aria-label="Годы событий"></div>
+          </div>
+          <button type="button" id="later" aria-label="Показать годы позже" hidden>›</button>
+        </div>
+        <button type="button" id="show-events" aria-haspopup="dialog" aria-controls="event-index">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M2 4h.2M6 4h10M2 9h.2M6 9h10M2 14h.2M6 14h10"/>
+          </svg>
+          <span id="total" aria-live="polite"></span>
         </button>
       </footer>
     </main>
 
+    <dialog id="event-index" aria-labelledby="index-title">
+      <header>
+        <h2 id="index-title"></h2>
+        <p id="index-summary"></p>
+        <button class="close" type="button" aria-label="Закрыть список событий" autofocus>×</button>
+      </header>
+      <div id="index-body"></div>
+    </dialog>
     <dialog class="photo-dialog" id="photo-dialog" aria-label="Изображение события">
       <form method="dialog">
         <button class="close" type="submit" aria-label="Закрыть изображение" autofocus>×</button>
@@ -1293,34 +1430,282 @@
         // Координаты города по данным горсовета. Точный адрес не установлен.
         const khmelnytskyiCity = [27, 49 + 25 / 60];
         const worldCenter = [52, 53];
-        // Положение обзорных кружков. При выборе приближаем сами места событий.
+        const zaporizhzhiaArea = [35.13, 47.78];
+
+        // География задаётся один раз для каждого места. Даты и названия берутся из карточек.
         const countries = {
           ua: { name: "Украина", center: [30.4, 49.25] },
-          ru: { name: "Россия", center: [82, 60], labelPosition: "label-above" }
+          ru: { name: "Россия", center: [82, 60], position: "label-above" }
         };
-        const actions = document.querySelector(".actions");
-        const historyLines = [];
-        let activeCountry = null;
-        const zaporizhzhiaArea = [35.13, 47.78];
+        const areas = {
+          zaporizhzhia: { name: "Запорожская область", country: "ua", center: zaporizhzhiaArea, zoom: 7.5, maxZoom: 8.5, position: "label-above", css: "region-marker" },
+          lutsk: { name: "Луцк", country: "ua", center: lutskArea, zoom: 10.8, position: "label-above" },
+          odesa: { name: "Одесса", country: "ua", center: odesaArea, zoom: 10.8, position: "label-right", css: "odesa-marker" },
+          kyiv: { name: "Киев", country: "ua" },
+          khmelnytskyi: { name: "Хмельницкий", country: "ua" },
+          moscow: { name: "Москва", country: "ru" }
+        };
+        const places = {
+          lysogorka: { area: "zaporizhzhia", center: firstFlight, name: "Лысогорка", label: "Лысогорка · 2007" },
+          sunny: { area: "zaporizhzhia", center: stationaryDeviceLocation, name: "Солнечный", label: "Солнечный · 2008" },
+          kopernyka: { area: "lutsk", center: lutskCourtyard, name: "Коперника, 43", label: "Коперника · 2011" },
+          inter: { area: "lutsk", center: interAtletika, name: "Інтер Атлетика", label: "Інтер Атлетика · 2013" },
+          dolphin: { area: "odesa", center: odesaDolphin, name: "Дельфин", label: "Дельфин · 2013" },
+          atmosfera: { area: "odesa", center: odesaAtmosfera, name: "Атмосфера", label: "Атмосфера · 2013" },
+          octopus: { area: "odesa", center: odesaCity, name: "Octopus", label: "Octopus · 2014", position: "label-below", eventZoom: 12.2 },
+          uspenska: { area: "odesa", center: odesaUspenska, name: "Успенская, 66", position: "label-above" },
+          "odesa-inber": { area: "odesa", center: odesaInber, name: "Веры Инбер, 5", label: "Вера Инбер" },
+          khmelnytskyi: { area: "khmelnytskyi", center: khmelnytskyiCity, name: "Хмельницкий", eventZoom: 11, notesMinZoom: 9 },
+          totem: { area: "kyiv", center: kyivTotem, name: "Totem Dance", label: "Киев · II курс", position: "label-above", css: "kyiv-marker" },
+          dancepoint: { area: "moscow", center: moscowDancePoint, name: "Dance Point", label: "Москва · I курс" }
+        };
         const countryOverviewZoom = 3;
-        const zaporizhzhiaMarkersZoom = 7.5;
-        const lutskMarkersZoom = 10.8;
-        const odesaMarkersZoom = 10.8;
+        const notesLimit = 5;
+        const plural = new Intl.PluralRules("ru");
+        const noun = n => ({ one: "событие", few: "события", many: "событий" })[plural.select(n)];
+        const countLabel = n => n + " " + noun(n);
+        const all = { name: "Весь мир", items: [], parent: null };
+        const regions = Object.values(areas);
+        const points = Object.values(places);
+        const scopes = [all, ...Object.values(countries), ...regions, ...points];
+        function setupScope(nodes, kind, parent) {
+          for (const [id, node] of Object.entries(nodes)) {
+            node.id = id;
+            node.kind = kind;
+            node.items = [];
+            node.parent = parent(node);
+          }
+        }
+        setupScope(countries, "country", () => all);
+        setupScope(areas, "area", node => countries[node.country]);
+        setupScope(places, "place", node => areas[node.area]);
 
-        const mapElement = document.getElementById("atlas-map");
-        const status = document.getElementById("atlas-status");
-        const detail = document.getElementById("event-detail");
-        const close = document.getElementById("close-detail");
-        const world = document.getElementById("world-view");
-        const photo = document.getElementById("photo-dialog");
+        const byId = id => document.getElementById(id);
+        const mapElement = byId("atlas-map");
+        const status = byId("atlas-status");
+        const detail = byId("event-detail");
+        const close = byId("close-detail");
+        const world = byId("world-view");
+        const photo = byId("photo-dialog");
         const enlargedPhoto = photo.querySelector("img");
         const modes = Array.from(document.querySelectorAll("[data-projection]"));
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
+        const yearScroll = byId("year-scroll");
+        const years = byId("years");
+        const allYears = byId("all-years");
+        const index = byId("event-index");
+        const listButton = byId("show-events");
+        const placeNav = byId("place-nav");
+        const links = [];
         let map;
         let ready = false;
         let selectedEvent = null;
+        let openPlace = null;
+        let scope = all;
+        let year = null;
         let detailTrigger = null;
+
+        const events = new Map();
+        for (const card of detail.querySelectorAll("article")) {
+          const place = places[card.dataset.place];
+          const dates = Array.from(card.querySelectorAll(".date time"), time => time.dateTime);
+          const item = {
+            card, place, title: card.querySelector("h2").textContent,
+            date: card.querySelector(".date").textContent.trim().replace(/ года$/, ""),
+            start: dates[0], from: Number(dates[0].slice(0,4)), to: Number(dates.at(-1).slice(0,4)),
+            image: card.querySelector("video[poster]")?.poster || card.querySelector("img")?.src
+          };
+          events.set(card.id, item);
+          for (let node = place; node; node = node.parent) node.items.push(item);
+        }
+
+        // У события на стыке двух лет одна карточка. Она доступна по обоим годам.
+        for (const node of scopes) {
+          node.items.sort((a,b) => a.start.localeCompare(b.start));
+          node.buckets = new Map();
+          for (const item of node.items) {
+            for (let y = item.from; y <= item.to; y++) {
+              if (!node.buckets.has(y)) node.buckets.set(y, []);
+              node.buckets.get(y).push(item);
+            }
+          }
+        }
+        const entries = node => year === null ? node.items : node.buckets.get(year) ?? [];
+        const includesYear = item => year === null || (year >= item.from && year <= item.to);
+        const isPoint = node => node.kind === "place";
+        function ancestry(node) {
+          const path = [];
+          for (; node !== all; node = node.parent) path.unshift(node);
+          return path;
+        }
+
+        function button(text, onClick) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = text;
+          b.addEventListener("click", onClick);
+          return b;
+        }
+        function span(text, className) {
+          const el = document.createElement("span");
+          el.textContent = text;
+          if (className) el.className = className;
+          return el;
+        }
+        function thumbnail(item) {
+          if (!item.image) return span("◇", "no-photo");
+          const img = document.createElement("img");
+          img.alt = "";
+          img.loading = "lazy";
+          img.draggable = false;
+          img.src = item.image;
+          return img;
+        }
+        function renderTrail() {
+          const path = ancestry(scope).filter(node => node === scope || node.name !== scope.name);
+          const trail = byId("trail-path");
+          trail.replaceChildren();
+          path.forEach(node => {
+            const el = node === scope ? span("") : button("", () => navigate(node));
+            el.append(span(node.name, "place-name"));
+            if (node !== scope) el.title = "Вернуться · " + node.name;
+            trail.append(el);
+          });
+        }
+        const earlier = byId("earlier");
+        const later = byId("later");
+        function updateArrows() {
+          earlier.disabled = yearScroll.scrollLeft <= 1;
+          later.disabled = yearScroll.scrollLeft >= yearScroll.scrollWidth - yearScroll.clientWidth - 1;
+        }
+        yearScroll.addEventListener("scroll", updateArrows, {passive:true});
+        function pageYears(direction) {
+          yearScroll.scrollBy({left: direction * yearScroll.clientWidth, behavior: reducedMotion.matches ? "instant" : "smooth"});
+        }
+        earlier.addEventListener("click", () => pageYears(-1));
+        later.addEventListener("click", () => pageYears(1));
+        function centerYear() {
+          years.classList.remove("paged");
+          earlier.hidden = later.hidden = true;
+          if (yearScroll.scrollWidth > yearScroll.clientWidth) {
+            const width = years.firstElementChild.getBoundingClientRect().width;
+            earlier.hidden = later.hidden = false;
+            const slots = Math.max(1, Math.floor(yearScroll.clientWidth / width));
+            years.style.setProperty("--slots", slots);
+            years.classList.add("paged");
+          }
+          const active = years.querySelector('[aria-pressed="true"]') || years.querySelector('[aria-current="date"]');
+          yearScroll.scrollLeft = active ? active.offsetLeft - (yearScroll.clientWidth - active.clientWidth) / 2 : 0;
+          updateArrows();
+        }
+        function renderTimeline() {
+          const focusedYear = years.contains(document.activeElement) ? document.activeElement.dataset.year : null;
+          const bucketYears = [...scope.buckets.keys()];
+          const start = Math.min(...bucketYears);
+          const end = Math.max(...bucketYears);
+          const buttons = [];
+          for (let y = start; y <= end; y++) {
+            const n = scope.buckets.get(y)?.length ?? 0;
+            const b = button("", () => chooseYear(y));
+            b.dataset.year = y;
+            b.disabled = !n;
+            b.setAttribute("aria-pressed", String(y === year));
+            b.setAttribute("aria-label", y + " · " + (n ? countLabel(n) : "нет событий"));
+            if (selectedEvent && y >= selectedEvent.from && y <= selectedEvent.to) b.setAttribute("aria-current", "date");
+            b.append(span(y, "year-label"), span(n || "", "year-count"));
+            buttons.push(b);
+          }
+          years.replaceChildren(...buttons);
+          years.setAttribute("aria-label", "Годы событий · " + scope.name);
+          allYears.setAttribute("aria-pressed", String(year === null));
+          const count = entries(scope).length;
+          byId("total").replaceChildren(String(count), span(" " + noun(count), "noun"));
+          listButton.setAttribute("aria-label", "Список событий · " + scope.name + " · " + countLabel(count));
+          listButton.title = scope.name + " · " + countLabel(count);
+          if (focusedYear) buttons.find(b => b.dataset.year === focusedYear)?.focus({preventScroll:true});
+          centerYear();
+        }
+
+        // Год разворачивается по запросу. Большие подборки показываем порциями.
+        function populateYear(body, items, current) {
+          const pageSize = 24;
+          let first = Math.floor(Math.max(0, items.indexOf(current)) / pageSize) * pageSize;
+          let end = first;
+          const earlierRows = button("Предыдущие события", () => fill(-1));
+          const more = button("Показать ещё", () => fill(1));
+          earlierRows.className = more.className = "more";
+          function fill(direction) {
+            const fragment = document.createDocumentFragment();
+            const start = direction < 0 ? Math.max(0, first - pageSize) : end;
+            const stop = direction < 0 ? first : Math.min(items.length, end + pageSize);
+            for (const item of items.slice(start, stop)) {
+              const row = button("", () => {
+                index.close();
+                showEvent(item, listButton);
+                close.focus({preventScroll:true});
+              });
+              const text = span("");
+              const date = document.createElement("small");
+              const area = item.place.parent;
+              date.textContent = item.date + (isPoint(scope) || scope === area ? "" : " · " + area.name);
+              text.append(date, item.title);
+              row.append(thumbnail(item), text);
+              if (item === current) row.setAttribute("aria-current", "true");
+              fragment.append(row);
+            }
+            const focus = direction < 0 ? fragment.lastElementChild : fragment.firstElementChild;
+            earlierRows.remove();
+            more.remove();
+            if (direction < 0) body.prepend(fragment);
+            else body.append(fragment);
+            first = Math.min(first, start);
+            end = Math.max(end, stop);
+            if (first > 0) body.prepend(earlierRows);
+            if (end < items.length) body.append(more);
+            if (direction) focus.focus();
+          }
+          fill(0);
+        }
+        function openIndex(current = selectedEvent) {
+          const body = byId("index-body");
+          body.replaceChildren();
+          byId("index-title").textContent = scope === all ? "Атлас AlfaGravity" : scope.name;
+          const parent = scope.parent;
+          const city = isPoint(scope) && parent.name !== scope.name ? parent.name + " · " : "";
+          byId("index-summary").textContent = city + countLabel(entries(scope).length);
+          const groups = year === null ? [...scope.buckets] : [[year, entries(scope)]];
+          for (const [y, items] of groups) {
+            const section = document.createElement("details");
+            const heading = document.createElement("summary");
+            heading.append(String(y), span(countLabel(items.length)));
+            const rows = document.createElement("div");
+            section.append(heading, rows);
+            const load = () => {
+              if (section.open && !rows.childElementCount) populateYear(rows, items, current);
+            };
+            section.addEventListener("toggle", load);
+            section.open = groups.length === 1 || current?.from === y;
+            load();
+            body.append(section);
+          }
+          index.showModal();
+          index.scrollTop = 0;
+          const activeRow = body.querySelector("[aria-current]");
+          if (activeRow) {
+            activeRow.scrollIntoView({block:"center"});
+            activeRow.focus({preventScroll:true});
+          }
+        }
+        listButton.addEventListener("click", () => openIndex());
+        index.querySelector(".close").addEventListener("click", () => index.close());
+        index.addEventListener("click", e => {
+          if (e.target !== index) return;
+          const rect = index.getBoundingClientRect();
+          if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) index.close();
+        });
+        index.addEventListener("close", () => {
+          if (!index.open) byId("index-body").replaceChildren();
+        });
 
         function createMarker(label, accessibleName = label, labelPosition = "") {
           const button = document.createElement("button");
@@ -1339,148 +1724,47 @@
           return button;
         }
 
-        const zaporizhzhiaMarker = createMarker("Запорожская область · 2 события", undefined, "label-above");
-        zaporizhzhiaMarker.classList.add("region-marker");
-        const lutskMarker = createMarker("Луцк · 2 события", undefined, "label-above");
-        const odesaMarker = createMarker("Одесса · 9 событий", undefined, "label-right");
-        odesaMarker.classList.add("odesa-marker");
-        const kyivMarker = createMarker("Киев · II курс", "Киев · второй курс инструкторов AlfaGravity", "label-above");
-        kyivMarker.classList.add("kyiv-marker");
-        for (const marker of [kyivMarker, lutskMarker, zaporizhzhiaMarker, odesaMarker]) {
-          marker.classList.add("overview-city");
-          if (marker === kyivMarker) continue;
-          const label = marker.querySelector(".flight-label");
-          const [city, total] = label.textContent.split(" · ");
-          const suffix = document.createElement("span");
-          suffix.className = "summary-count";
-          suffix.textContent = " · " + total;
-          label.replaceChildren(city, suffix);
-        }
-        const studioNav = document.getElementById("inber-nav");
-        const studioMarker = createMarker("Вера Инбер", "Одесса · Веры Инбер, 5 · BettaGravi, GammaGravi, DeltaGravi, EpsilonGravi и третий курс инструкторов");
-        studioMarker.dataset.place = "odesa-inber";
-        const khmelnytskyiMarker = createMarker("Хмельницкий", "Хмельницкий · EtaGravi и IotaGravi Вадима Гаврилюка, метка города");
-        khmelnytskyiMarker.dataset.place = "khmelnytskyi";
-        const localities = [
-          { nav: studioNav, marker: studioMarker, country: "ua", location: odesaInber, markerMinZoom: odesaMarkersZoom },
-          { nav: document.getElementById("khmelnytskyi-nav"), marker: khmelnytskyiMarker,
-            country: "ua", location: khmelnytskyiCity, markerMinZoom: countryOverviewZoom, eventZoom: 11, notesMinZoom: 9 }
-        ];
-        const events = [
-          {
-            card: document.getElementById("first-flight"),
-            button: document.getElementById("visit-flight"),
-            marker: createMarker("Лысогорка · 2007", "Лысогорка · первый полёт AlfaGravity"),
-            country: "ua", location: firstFlight,
-            markerMinZoom: zaporizhzhiaMarkersZoom
-          },
-          {
-            card: document.getElementById("stationary-device"),
-            button: document.getElementById("visit-device"),
-            marker: createMarker("Солнечный · 2008", "Солнечный · первое стационарное устройство"),
-            country: "ua", location: stationaryDeviceLocation,
-            markerMinZoom: zaporizhzhiaMarkersZoom
-          },
-          {
-            card: document.getElementById("lutsk-device"),
-            button: document.getElementById("visit-lutsk"),
-            marker: createMarker("Коперника · 2011", "Луцк · устройство для полётов AlfaGravity на Коперника"),
-            country: "ua", location: lutskCourtyard,
-            markerMinZoom: lutskMarkersZoom
-          },
-          {
-            card: document.getElementById("odesa-dolphin"),
-            button: document.getElementById("visit-dolphin"),
-            marker: createMarker("Дельфин · 2013", "Одесса · открытые занятия на пляже «Дельфин»"),
-            country: "ua", location: odesaDolphin,
-            markerMinZoom: odesaMarkersZoom
-          },
-          {
-            card: document.getElementById("lutsk-opening"),
-            button: document.getElementById("visit-lutsk-opening"),
-            marker: createMarker("Інтер Атлетика · 2013", "Луцк · открытие AlfaGravity в «Інтер Атлетика»"),
-            country: "ua", location: interAtletika,
-            markerMinZoom: lutskMarkersZoom
-          },
-          {
-            card: document.getElementById("odesa-atmosfera"),
-            button: document.getElementById("visit-atmosfera"),
-            marker: createMarker("Атмосфера · 2013", "Одесса · студия «Атмосфера» на Гагарина, 25"),
-            country: "ua", location: odesaAtmosfera,
-            markerMinZoom: odesaMarkersZoom
-          },
-          {
-            card: document.getElementById("odesa-octopus"),
-            button: document.getElementById("visit-octopus"),
-            marker: createMarker("Octopus · 2014", "Одесса · Octopus for Alfa Gravity, метка города", "label-below"),
-            country: "ua", location: odesaCity,
-            markerMinZoom: odesaMarkersZoom,
-            eventZoom: 12.2
-          },
-          {
-            card: document.getElementById("odesa-uspenska"),
-            button: document.getElementById("visit-uspenska"),
-            marker: createMarker("Успенская, 66", "Одесса · студия AlfaGravity на Успенской, 66", "label-above"),
-            country: "ua", location: odesaUspenska,
-            markerMinZoom: odesaMarkersZoom
-          },
-          {
-            card: document.getElementById("moscow-course"),
-            button: document.getElementById("visit-moscow-course"),
-            marker: createMarker("Москва · I курс", "Москва · первый курс инструкторов AlfaGravity"),
-            country: "ru", location: moscowDancePoint,
-            markerMinZoom: countryOverviewZoom
-          },
-          {
-            card: document.getElementById("kyiv-course"),
-            button: document.getElementById("visit-kyiv-course"),
-            marker: kyivMarker,
-            country: "ua", location: kyivTotem,
-            markerMinZoom: countryOverviewZoom
-          },
-          ...localities.flatMap(({ nav, ...place }) => Array.from(nav.querySelectorAll("button"), tab => {
-            const card = document.getElementById(tab.getAttribute("aria-controls"));
-            return {
-              ...place, card, tab,
-              button: document.getElementById("visit-" + card.id) ?? document.getElementById(card.id.replace(/^[^-]+-/, "visit-"))
-            };
-          }))
-        ];
-
-        // Одна точка на карте может объединять несколько событий.
-        const places = new Map();
-        for (const event of events) {
-          if (!places.has(event.marker)) places.set(event.marker, []);
-          places.get(event.marker).push(event);
+        const markers = scopes.filter(node => node.center);
+        for (const node of markers) {
+          const marker = createMarker(node.label || node.name, node.name, node.position);
+          node.marker = marker;
+          if (node.css) marker.classList.add(node.css);
+          if (node.kind === "country") marker.classList.add("country-marker");
+          if (node.kind === "area" || node.css === "kyiv-marker") marker.classList.add("overview-city");
+          if (isPoint(node)) {
+            marker.dataset.place = node.id;
+            if (node.items.length > 1) {
+              const anchor = document.createElement("div");
+              anchor.className = "place-anchor";
+              const notes = document.createElement("div");
+              notes.id = "notes-" + node.id;
+              notes.className = "place-notes";
+              notes.hidden = true;
+              notes.setAttribute("role", "group");
+              notes.setAttribute("aria-label", node.name);
+              anchor.append(marker, notes);
+              node.anchor = anchor;
+              node.notes = notes;
+            }
+          }
+          marker.addEventListener("click", () => {
+            if (openPlace === node) leavePlace();
+            else if (node.kind === "country" && entries(node).length === 1) showEvent(entries(node)[0], marker);
+            else navigate(node);
+          });
         }
 
-        const groups = new Map();
-        let openGroup = null;
-
-        function makeGroup(marker, items) {
-          const anchor = document.createElement("div");
-          anchor.className = "place-anchor";
-          const notes = document.createElement("div");
-          notes.className = "place-notes";
-          if (items.length !== 3) notes.classList.add("place-notes--paired");
-          if (items.length === 5) notes.classList.add("place-notes--five");
-          const hash = "#" + (marker.dataset.place || "place-" + items[0].card.id);
-          notes.id = "notes-" + hash.slice(1);
-          notes.setAttribute("role", "group");
-          notes.setAttribute("aria-label", marker.querySelector(".flight-label").textContent);
-          notes.hidden = true;
-          anchor.append(marker, notes);
-          marker.setAttribute("aria-controls", notes.id);
-
+        function drawNotes(place, items) {
+          const notes = place.notes;
+          notes.replaceChildren();
+          notes.classList.toggle("place-notes--paired", items.length !== 3);
+          notes.classList.toggle("place-notes--five", items.length === 5);
           const svgNS = "http://www.w3.org/2000/svg";
           const lines = document.createElementNS(svgNS, "svg");
           lines.setAttribute("viewBox", "-100 -100 200 200");
           lines.setAttribute("preserveAspectRatio", "none");
           lines.setAttribute("aria-hidden", "true");
           notes.append(lines);
-          const group = { marker, items, anchor, notes, hash, minZoom: items[0].notesMinZoom ?? 14 };
-          groups.set(marker, group);
-
           const positions = {
             2: [[-1, -1], [1, -1]],
             3: [[0, -1], [-1, 1], [1, 1]],
@@ -1505,101 +1789,17 @@
             note.setAttribute("aria-controls", detail.id);
             note.setAttribute("aria-expanded", "false");
             item.note = note;
-            const image = item.card.querySelector("video[poster]")?.poster || item.card.querySelector("img")?.src;
-            if (image) {
-              const thumb = document.createElement("img");
-              thumb.src = image;
-              thumb.alt = "";
-              thumb.draggable = false;
-              note.append(thumb);
-            }
+            if (item.image) note.append(thumbnail(item));
             const text = document.createElement("span");
-            text.textContent = item.card.dataset.note || item.card.querySelector("h2").textContent;
+            text.textContent = item.card.dataset.note || item.title;
             const date = document.createElement("small");
-            date.textContent = item.card.querySelector(".date").textContent.trim().replace(/ года$/, "");
+            date.textContent = item.date;
             text.append(date);
             note.append(text);
             note.addEventListener("click", () => showEvent(item, note));
             notes.append(note);
           });
-          marker.addEventListener("click", () => {
-            if (openGroup === group) hideNotes();
-            else showNotes(group);
-          });
         }
-
-        function hideNotes() {
-          if (!openGroup) return;
-          const { marker, notes, anchor, hash } = openGroup;
-          openGroup = null;
-          notes.hidden = true;
-          anchor.classList.remove("is-open");
-          marker.setAttribute("aria-expanded", "false");
-          if (location.hash === hash) {
-            history.replaceState(history.state, "", location.href.split("#")[0]);
-          }
-        }
-
-        function showNotes(group, atlasEvent = null) {
-          const alreadyOpen = group === openGroup && !group.notes.hidden;
-          setDetail(atlasEvent, group);
-          if (!ready || alreadyOpen) return;
-          map.stop();
-          openGroup = group;
-          const { marker, items, notes, anchor } = group;
-          marker.setAttribute("aria-expanded", "true");
-          const reveal = () => {
-            if (openGroup !== group) return;
-            if (map.getZoom() < group.minZoom) return hideNotes();
-            anchor.classList.add("is-open");
-            notes.hidden = false;
-          };
-          const zoom = items[0].eventZoom ?? Math.max(map.getZoom(), 16.5);
-          if (map.getZoom() >= 16 && !items[0].eventZoom && map.getCenter().distanceTo(items[0].location) < 5000) map.jumpTo({ center: items[0].location, zoom });
-          else flyTo(items[0].location, zoom);
-          if (map.isMoving()) map.once("moveend", reveal);
-          else reveal();
-        }
-
-        function setDetail(atlasEvent, group = null) {
-          if (openGroup !== group) hideNotes();
-          const target = atlasEvent ?? group?.items[0];
-          if (target && activeCountry && activeCountry !== target.country) setCountry(target.country);
-          const hash = atlasEvent ? "#" + atlasEvent.card.id : (group?.hash ?? "");
-          if (location.hash !== hash && (hash || selectedEvent)) {
-            history.replaceState(history.state, "", hash || location.href.split("#")[0]);
-          }
-          const button = (atlasEvent ?? selectedEvent)?.button;
-          if (selectedEvent !== atlasEvent) selectedEvent?.card.querySelector("video")?.pause();
-          selectedEvent = atlasEvent;
-          for (const { nav, marker } of localities) nav.hidden = atlasEvent?.marker !== marker;
-          for (const event of events) {
-            const selected = event === atlasEvent;
-            event.card.hidden = !selected;
-            event.button.setAttribute("aria-expanded", String(selected));
-            event.tab?.setAttribute("aria-pressed", String(selected));
-            event.note?.setAttribute("aria-expanded", String(selected));
-          }
-          for (const marker of places.keys()) {
-            const expanded = groups.has(marker) ? marker === group?.marker : marker === atlasEvent?.marker;
-            marker.setAttribute("aria-expanded", String(expanded));
-            marker.classList.toggle("has-card", marker === atlasEvent?.marker);
-          }
-          detail.hidden = !atlasEvent;
-          detail.scrollTop = 0;
-          if (button) centerVisit(button);
-          if (ready) map.resize();
-        }
-
-        function centerVisit(button) {
-          const bar = button.parentElement;
-          if (bar.scrollWidth > bar.clientWidth) {
-            bar.scrollLeft = button.offsetLeft - (bar.clientWidth - button.offsetWidth) / 2;
-          }
-        }
-        window.addEventListener("resize", () => {
-          if (selectedEvent) centerVisit(selectedEvent.button);
-        });
 
         function worldZoom() {
           const visibleSize = Math.min(mapElement.clientWidth, mapElement.clientHeight);
@@ -1609,152 +1809,202 @@
         function flyTo(center, zoom) {
           if (!ready) return;
           const camera = { center, zoom, pitch: 0, bearing: 0 };
-          map.stop().flyTo({ ...camera, duration: reducedMotion.matches ? 0 : 1050 });
+          map.stop().flyTo({ ...camera, duration: reducedMotion.matches ? 0 : 1050 }, { atlasMove: true });
         }
 
-        function zoomToEvent(atlasEvent) {
-          flyTo(atlasEvent.location, atlasEvent.eventZoom ?? 16.5);
+        // Шкала и метки используют один и тот же выбор места и года.
+        function updateMarkers() {
+          const zoom = map.getZoom();
+          for (const node of markers) {
+            const visible = node.inView && zoom >= node.minZoom && zoom < node.hideAtZoom;
+            (node.anchor || node.marker).hidden = !visible;
+          }
         }
 
-        function viewRegion() {
-          flyTo(zaporizhzhiaArea, mapElement.clientHeight < 430 ? 7.9 : 8.5);
-        }
-
-        function setCountry(code) {
-          activeCountry = code;
-          for (const event of events) event.button.hidden = Boolean(code && event.country !== code);
-          actions.classList.toggle("single-event", countries[code]?.events.length === 1);
-          actions.setAttribute("aria-label", code ? "События · " + countries[code].name : "События");
-          actions.scrollLeft = 0;
-          for (const { id, country } of historyLines) {
-            map.setLayoutProperty(id, "visibility", !code || code === country ? "visible" : "none");
+        function refresh() {
+          renderTrail();
+          renderTimeline();
+          const area = isPoint(scope) ? scope.parent : scope;
+          const country = ancestry(scope)[0];
+          for (const node of markers) {
+            const { marker } = node;
+            const n = entries(node).length;
+            const point = isPoint(node);
+            node.minZoom = node.kind === "country" ? 0 : (point && node.parent.zoom) || countryOverviewZoom;
+            node.hideAtZoom = node.kind === "country" ? countryOverviewZoom : node.zoom ?? Infinity;
+            node.inView = n > 0 && (node.kind === "country" || scope === all ||
+              (country === ancestry(node)[0] && (area === country || (point ? node.parent : node) === area)));
+            marker.querySelector(".flight-dot").textContent = point && n < 2 ? "" : String(n);
+            const label = node.label || node.name;
+            marker.setAttribute("aria-label", label + " · " + (point && n === 1 ? entries(node)[0].title : countLabel(n)));
+            marker.setAttribute("aria-expanded", String(node === openPlace || node === selectedEvent?.place));
+            marker.classList.toggle("has-card", node === selectedEvent?.place);
+            if (node.notes) {
+              marker.setAttribute("aria-controls", n > notesLimit ? index.id : n > 1 ? node.notes.id : detail.id);
+              if (n > notesLimit) marker.setAttribute("aria-haspopup", "dialog");
+              else marker.removeAttribute("aria-haspopup");
+            }
+          }
+          if (!ready) return;
+          for (const {id, from, to} of links) {
+            const visible = from.place.inView && to.place.inView && includesYear(from) && includesYear(to);
+            map.setLayoutProperty(id, "visibility", visible ? "visible" : "none");
           }
           map.resize();
           updateMarkers();
         }
 
-        function viewCountry(code) {
+        function hideNotes() {
+          if (!openPlace) return;
+          openPlace.notes.hidden = true;
+          openPlace.anchor.classList.remove("is-open");
+          openPlace.marker.setAttribute("aria-expanded", String(selectedEvent?.place === openPlace));
+          openPlace = null;
+        }
+
+        function setDetail(item) {
+          if (selectedEvent && selectedEvent !== item) {
+            selectedEvent.card.querySelectorAll("video").forEach(video => video.pause());
+            selectedEvent.card.hidden = true;
+          }
+          selectedEvent = item;
+          detail.hidden = !item;
+          placeNav.replaceChildren();
+          placeNav.hidden = true;
+          if (item) {
+            item.card.hidden = false;
+            const items = entries(item.place);
+            if (items.length > 1 && items.length <= notesLimit) {
+              for (const other of items) {
+                const tab = button(other.card.dataset.note || other.title, () => showEvent(other, tab));
+                tab.setAttribute("aria-pressed", String(item === other));
+                tab.setAttribute("aria-controls", other.card.id);
+                placeNav.append(tab);
+              }
+              placeNav.hidden = false;
+            }
+            detail.scrollTop = 0;
+          }
+          if (openPlace) {
+            for (const other of entries(openPlace)) other.note.setAttribute("aria-expanded", String(item === other));
+          }
+          const id = item?.card.id || (isPoint(scope) && scope.items.length > 1 ? scope.id : "");
+          const hash = id ? "#" + id : "";
+          if (location.hash !== hash) history.replaceState(history.state, "", hash || location.href.split("#")[0]);
+        }
+
+        function centerNotes() {
+          if (!openPlace || openPlace.notes.hidden) return;
+          const point = map.project(openPlace.center);
+          if (Math.abs(point.x - mapElement.clientWidth / 2) > 1 ||
+              Math.abs(point.y - mapElement.clientHeight / 2) > 1) {
+            map.jumpTo({center: openPlace.center}, {atlasMove:true});
+          }
+        }
+
+        function focusMap() {
           if (!ready) return;
-          setDetail(null);
-          setCountry(code);
-          const items = countries[code].events;
-          if (items.length === 1) {
-            showEvent(items[0], items[0].button);
-            close.focus({ preventScroll: true });
+          map.stop();
+          if (scope === all) return flyTo(worldCenter, worldZoom());
+          if (isPoint(scope)) {
+            const place = scope;
+            flyTo(place.center, place.eventZoom ?? 16.5);
+            if (openPlace !== place) return;
+            const reveal = () => {
+              if (openPlace !== place || map.getZoom() < (place.notesMinZoom ?? 14)) return;
+              place.notes.hidden = false;
+              place.anchor.classList.add("is-open");
+              map.resize();
+              centerNotes();
+            };
+            if (map.isMoving()) map.once("moveend", reveal);
+            else reveal();
             return;
           }
           const bounds = new maplibregl.LngLatBounds();
-          for (const event of items) bounds.extend(event.location);
-          const availableSize = Math.min(mapElement.clientWidth, mapElement.clientHeight);
-          map.stop().fitBounds(bounds, {
-            padding: Math.min(80, Math.floor(availableSize * 0.23)),
-            maxZoom: 6.4,
-            bearing: 0,
-            pitch: 0,
-            duration: reducedMotion.matches ? 0 : 1050
+          const country = scope.kind === "country";
+          for (const place of points) {
+            if (place.inView) bounds.extend(country && place.parent.center ? place.parent.center : place.center);
+          }
+          const size = Math.min(mapElement.clientWidth, mapElement.clientHeight);
+          const camera = map.cameraForBounds(bounds, {
+            padding: Math.min(90, Math.floor(size * 0.22)),
+            maxZoom: country ? 6.4 : scope.maxZoom ?? 12.6,
+            bearing: 0
           });
+          if (camera) flyTo(camera.center, Math.max(scope.zoom ?? countryOverviewZoom, camera.zoom));
         }
 
-        function viewCity(...locations) {
-          if (!ready) return;
-          setDetail(null);
-          const bounds = new maplibregl.LngLatBounds();
-          for (const location of locations) bounds.extend(location);
-          map.stop().fitBounds(bounds, {
-            padding: { top: 55, right: 70, bottom: 55, left: 70 },
-            maxZoom: 12.6,
-            bearing: 0,
-            pitch: 0,
-            duration: reducedMotion.matches ? 0 : 1050
-          });
-        }
-
-        function updateMarkers() {
-          const zoom = map.getZoom();
-          const overview = zoom < countryOverviewZoom;
-          for (const { marker } of Object.values(countries)) marker.hidden = !overview;
-          const hideUkraine = overview || (activeCountry !== null && activeCountry !== "ua");
-          zaporizhzhiaMarker.hidden = hideUkraine || zoom >= zaporizhzhiaMarkersZoom;
-          lutskMarker.hidden = hideUkraine || zoom >= lutskMarkersZoom;
-          odesaMarker.hidden = hideUkraine || zoom >= odesaMarkersZoom;
-          for (const [event] of places.values()) {
-            const anchor = groups.get(event.marker)?.anchor ?? event.marker;
-            anchor.hidden = zoom < event.markerMinZoom || Boolean(activeCountry && activeCountry !== event.country);
+        function navigate(node, item = null, trigger = null) {
+          if (item && !includesYear(item)) year = item.from;
+          if (!entries(node).length) year = null;
+          const items = entries(node);
+          const point = isPoint(node);
+          const smallGroup = point && items.length > 1 && items.length <= notesLimit;
+          const previous = scope === node ? selectedEvent : null;
+          const reuse = smallGroup && openPlace === node && node.shown === items;
+          if (!reuse) hideNotes();
+          scope = node;
+          if (point && items.length === 1) item = items[0];
+          if (smallGroup && !reuse) {
+            openPlace = node;
+            node.shown = items;
+            drawNotes(node, items);
           }
-          if (openGroup && !openGroup.notes.hidden && zoom < openGroup.minZoom) hideNotes();
+          const tabFocused = trigger && placeNav.contains(trigger);
+          detailTrigger = trigger || node.marker;
+          setDetail(item);
+          refresh();
+          if (!reuse || node.notes.hidden) focusMap();
+          else centerNotes();
+          if (point && !smallGroup && !item) openIndex(previous && includesYear(previous) ? previous : null);
+          else if (tabFocused) placeNav.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+          else if (item && trigger?.matches(":focus-visible")) close.focus({preventScroll:true});
         }
 
-        function showEvent(atlasEvent, trigger) {
-          detailTrigger = trigger;
-          const group = groups.get(atlasEvent.marker);
-          if (group) showNotes(group, atlasEvent);
-          else {
-            setDetail(atlasEvent);
-            zoomToEvent(atlasEvent);
-          }
-          // A resize can hide a marker that just opened the card.
-          if (trigger && (trigger.hidden || trigger.matches(":focus-visible"))) {
-            close.focus({ preventScroll: true });
-          }
+        function showEvent(item, trigger) {
+          navigate(item.place, item, trigger);
         }
 
+        function chooseYear(next) {
+          if (year === next) return;
+          year = next;
+          navigate(scope, selectedEvent && includesYear(selectedEvent) ? selectedEvent : null);
+        }
+        function leavePlace() {
+          const area = scope.parent;
+          navigate(area.center ? area : area.parent);
+        }
         function closeDetail() {
-          if (openGroup && selectedEvent?.marker === openGroup.marker) {
-            const focusTarget = selectedEvent.note;
-            showNotes(openGroup);
-            focusTarget.focus({ preventScroll: true });
-            return;
-          }
-          const focusTarget = detailTrigger && !detailTrigger.closest("[hidden]") && !detail.contains(detailTrigger)
-            ? detailTrigger
-            : selectedEvent.button;
-          setDetail(null);
-          focusTarget.focus({ preventScroll: true });
+          const item = selectedEvent;
+          if (!item) return;
+          const trigger = detailTrigger;
+          if (entries(scope).length > 1) navigate(scope);
+          else leavePlace();
+          if (index.open) return;
+          const target = openPlace ? item.note : trigger?.isConnected && !trigger.closest("[hidden]") ? trigger : listButton;
+          target?.focus({preventScroll:true});
         }
+
+        allYears.addEventListener("click", () => chooseYear(null));
+        world.addEventListener("click", () => {
+          year = null;
+          navigate(all);
+        });
+        window.addEventListener("resize", () => {
+          centerYear();
+          if (!ready) return;
+          map.resize();
+          if (!map.isMoving()) centerNotes();
+        });
 
         function showFailure(message) {
           status.textContent = message;
           status.hidden = false;
         }
 
-        for (const event of events) {
-          event.button.addEventListener("click", () => showEvent(event, event.button));
-          event.tab?.addEventListener("click", () => showNotes(groups.get(event.marker), event));
-        }
-        for (const [marker, placeEvents] of places) {
-          const firstEvent = placeEvents[0];
-          const count = placeEvents.length;
-          marker.setAttribute("aria-expanded", "false");
-          if (count > 1) {
-            const form = new Intl.PluralRules("ru").select(count);
-            const noun = { one: "карточка", few: "карточки", many: "карточек" }[form];
-            const hint = count + " " + noun;
-            marker.querySelector(".flight-dot").textContent = String(count);
-            marker.title = hint;
-            marker.setAttribute("aria-label", hint + " · " + marker.getAttribute("aria-label"));
-            makeGroup(marker, placeEvents);
-            continue;
-          }
-          marker.setAttribute("aria-controls", detail.id);
-          marker.addEventListener("click", () => showEvent(firstEvent, marker));
-        }
-        for (const [code, country] of Object.entries(countries)) {
-          country.events = events.filter(event => event.country === code);
-          const count = country.events.length;
-          const form = new Intl.PluralRules("ru").select(count);
-          const noun = { one: "событие", few: "события", many: "событий" }[form];
-          const label = country.name + " · " + count + " " + noun;
-          const marker = createMarker(country.name, label, country.labelPosition);
-          marker.classList.add("country-marker");
-          marker.querySelector(".flight-dot").textContent = String(count);
-          marker.addEventListener("click", () => viewCountry(code));
-          country.marker = marker;
-        }
-        zaporizhzhiaMarker.addEventListener("click", viewRegion);
-        lutskMarker.addEventListener("click", () => viewCity(lutskCourtyard, interAtletika));
-        odesaMarker.addEventListener("click", () => viewCity(odesaCity, odesaDolphin, odesaAtmosfera, odesaUspenska, odesaInber));
         for (const trigger of detail.querySelectorAll("[data-related-event]")) {
-          const target = events.find((event) => event.card.id === trigger.dataset.relatedEvent);
+          const target = events.get(trigger.dataset.relatedEvent);
           trigger.addEventListener("click", () => {
             showEvent(target, trigger);
             const focus = document.getElementById(trigger.dataset.relatedFocus);
@@ -1774,19 +2024,12 @@
             photo.showModal();
           });
         }
+
         close.addEventListener("click", closeDetail);
-        document.addEventListener("keydown", (event) => {
-          if (event.key !== "Escape" || photo.open) return;
+        document.addEventListener("keydown", e => {
+          if (e.key !== "Escape" || photo.open || index.open) return;
           if (selectedEvent) closeDetail();
-          else if (openGroup) {
-            openGroup.marker.focus({ preventScroll: true });
-            hideNotes();
-          }
-        });
-        world.addEventListener("click", () => {
-          setDetail(null);
-          setCountry(null);
-          flyTo(worldCenter, worldZoom());
+          else if (isPoint(scope)) leavePlace();
         });
         for (const button of modes) {
           button.addEventListener("click", () => {
@@ -1794,16 +2037,12 @@
             for (const mode of modes) mode.setAttribute("aria-pressed", String(mode === button));
           });
         }
-
         function openLinkedEvent() {
-          const group = [...groups.values()].find(item => item.hash === location.hash);
-          if (group) {
-            showNotes(group);
-            return;
-          }
-          const event = events.find(item => "#" + item.card.id === location.hash);
-          if (event) showEvent(event, event.button);
-          else if (!location.hash) setDetail(null);
+          const id = location.hash.slice(1);
+          const item = events.get(id);
+          if (item) showEvent(item, listButton);
+          else if (Object.hasOwn(places, id)) navigate(places[id]);
+          else navigate(all);
         }
         window.addEventListener("hashchange", openLinkedEvent);
         openLinkedEvent();
@@ -1832,9 +2071,12 @@
           showFailure("Браузер не смог открыть карту. Попробуй открыть страницу в Chrome или Safari.");
           return;
         }
-
-        function addHistoryLine(country, id, coordinates, minzoom) {
-          historyLines.push({ country, id });
+        function addHistoryLine(id, fromId, toId) {
+          const from = events.get(fromId);
+          const to = events.get(toId);
+          const coordinates = [from.place.center, to.place.center];
+          const minzoom = from.place.parent.zoom;
+          links.push({ id, from, to });
           map.addSource(id, {
             type: "geojson",
             data: {
@@ -1852,52 +2094,52 @@
             paint: { "line-color": "#e0be7e", "line-width": 2, "line-dasharray": [2, 2] }
           });
         }
-
         map.once("style.load", () => map.setProjection({ type: "globe" }));
         map.on("error", () => {
           if (!ready) showFailure("Карта не загрузилась. Проверь подключение к интернету и обнови страницу.");
         });
         map.once("load", () => {
-          for (const { marker, center } of Object.values(countries)) {
-            new maplibregl.Marker({ element: marker, opacityWhenCovered: 0, subpixelPositioning: true })
-              .setLngLat(center)
-              .addTo(map);
-          }
-          new maplibregl.Marker({ element: zaporizhzhiaMarker, opacityWhenCovered: 0, subpixelPositioning: true })
-            .setLngLat(zaporizhzhiaArea)
-            .addTo(map);
-          new maplibregl.Marker({ element: lutskMarker, opacityWhenCovered: 0, subpixelPositioning: true })
-            .setLngLat(lutskArea)
-            .addTo(map);
-          new maplibregl.Marker({ element: odesaMarker, opacityWhenCovered: 0, subpixelPositioning: true })
-            .setLngLat(odesaArea)
-            .addTo(map);
-          addHistoryLine("ua", "lutsk-history", [lutskCourtyard, interAtletika], lutskMarkersZoom);
-          addHistoryLine("ua", "odesa-furman", [odesaDolphin, odesaCity], odesaMarkersZoom);
-          addHistoryLine("ua", "odesa-romasenko", [odesaDolphin, odesaAtmosfera], odesaMarkersZoom);
-          addHistoryLine("ua", "odesa-shyshko", [odesaDolphin, odesaUspenska], odesaMarkersZoom);
-          addHistoryLine("ua", "odesa-piratovskyi", [odesaUspenska, odesaInber], odesaMarkersZoom);
-          for (const [event] of places.values()) {
-            const element = groups.get(event.marker)?.anchor ?? event.marker;
+          for (const node of markers) {
+            const element = node.anchor || node.marker;
             new maplibregl.Marker({ element, opacityWhenCovered: 0, subpixelPositioning: true })
-              .setLngLat(event.location)
+              .setLngLat(node.center)
               .addTo(map);
           }
+          addHistoryLine("lutsk-history", "lutsk-device", "lutsk-opening");
+          addHistoryLine("odesa-furman", "odesa-dolphin", "odesa-octopus");
+          addHistoryLine("odesa-romasenko", "odesa-dolphin", "odesa-atmosfera");
+          addHistoryLine("odesa-shyshko", "odesa-dolphin", "odesa-uspenska");
+          addHistoryLine("odesa-piratovskyi", "odesa-uspenska", "odesa-epsilongravi");
           map.on("zoom", updateMarkers);
-          map.on("zoomend", () => {
-            if (activeCountry && map.getZoom() < countryOverviewZoom && !selectedEvent) setCountry(null);
+          map.on("resize", () => {
+            if (!map.isMoving()) centerNotes();
+          });
+          map.on("zoomend", e => {
+            if (e.atlasMove) return;
+            const zoom = map.getZoom();
+            let node = scope;
+            if (isPoint(node) && zoom < (node.notesMinZoom ?? Math.min(14, (node.eventZoom ?? 16.5) - 1))) {
+              node = node.parent.center ? node.parent : node.parent.parent;
+            }
+            if (node.kind === "area" && zoom < (node.zoom ?? countryOverviewZoom)) node = node.parent;
+            if (zoom < countryOverviewZoom) node = all;
+            if (node !== scope) {
+              scope = node;
+              hideNotes();
+              setDetail(null);
+              refresh();
+            }
           });
           map.on("click", e => {
-            if (openGroup && !openGroup.anchor.contains(e.originalEvent.target)) hideNotes();
+            if (openPlace && !openPlace.anchor.contains(e.originalEvent.target)) hideNotes();
           });
           map.on("dragstart", hideNotes);
-          updateMarkers();
           map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
           ready = true;
           status.hidden = true;
-          world.disabled = false;
           for (const mode of modes) mode.disabled = false;
-          openLinkedEvent();
+          refresh();
+          if (scope !== all) focusMap();
         });
       });
     </script>
