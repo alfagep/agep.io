@@ -112,6 +112,7 @@
 
       .actions {
         justify-content: center;
+        flex-wrap: wrap;
         border-top: 1px solid var(--line);
         padding-bottom: max(.75rem, env(safe-area-inset-bottom));
       }
@@ -273,6 +274,37 @@
       .photo-trigger img { display: block; width: 100%; height: auto; }
       .photo-trigger span { padding: .45rem .3rem; color: var(--muted); font-size: .83rem; }
 
+
+      .event-gallery {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .4rem;
+      }
+
+      .gallery-lead { grid-column: 1 / -1; }
+      .event-gallery button:not(.gallery-lead) img {
+        aspect-ratio: 1.5;
+        object-fit: cover;
+      }
+
+      .related-event {
+        min-height: 2.75rem;
+        margin-top: .65rem;
+        padding: .35rem 0;
+        border: 0;
+        border-radius: .1rem;
+        background: transparent;
+        color: var(--gold);
+        text-align: left;
+        text-decoration: underline;
+        text-underline-offset: .2em;
+        font-size: .87rem;
+        line-height: 1.35;
+      }
+
+      .related-event:hover { color: var(--text); }
+      .event-detail .archive-credit { margin-top: .6rem; color: var(--muted); font-size: .78rem; }
+
       .photo-dialog {
         width: min(58rem, calc(100% - 1.25rem));
         max-height: calc(100dvh - 1.25rem);
@@ -356,6 +388,8 @@
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
+
+        .actions #world-view { grid-column: 1 / -1; }
       }
 
       @media (max-width: 23rem) {
@@ -420,6 +454,7 @@
               </p>
               <h2 id="lutsk-device-title">Устройство для полётов в Луцке</h2>
               <p class="date"><time datetime="2011">2011 год</time></p>
+              <button class="related-event" type="button" data-related-event="lutsk-opening" aria-controls="event-detail">2013 · AlfaGravity в «Інтер Атлетика» →</button>
             </header>
             <p class="event-description">После переезда в Луцк Владимир Езерский установил устройство для полётов AlfaGravity во дворе дома, в котором жил.</p>
             <p class="coordinates"><span>50°44′47.95″N</span><span>25°20′23.63″E</span></p>
@@ -437,6 +472,33 @@
               </figcaption>
             </figure>
           </article>
+          <article class="event-card--photo" id="lutsk-opening" aria-labelledby="lutsk-opening-title" hidden>
+            <header>
+              <p class="place">
+                Луцк, Луцкий район, Волынская область, Украина
+                <span class="street">ул. Ершова, 11 · ныне вул. Назарія Яремчука, 11</span>
+              </p>
+              <h2 id="lutsk-opening-title">AlfaGravity в «Інтер Атлетика»</h2>
+              <p class="date"><time datetime="2013-10-27">27 октября 2013 года</time></p>
+              <button class="related-event" type="button" data-related-event="lutsk-device" aria-controls="event-detail">← 2011 · Двор на Коперника, 43</button>
+            </header>
+            <div class="event-gallery" role="group" aria-label="Архивные фото">
+              <button class="photo-trigger gallery-lead" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить коллаж с участниками">
+                <img src="assets/lutsk-opening-3.jpg" width="843" height="843" loading="lazy" alt="Участники пробуют AlfaGravity в зале «Інтер Атлетика»" />
+                <span>Увеличить коллаж</span>
+              </button>
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фото полёта">
+                <img src="assets/lutsk-opening-1.jpg" width="900" height="600" loading="lazy" alt="Участник в горизонтальном полёте на подвесах" />
+              </button>
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить коллаж с упражнениями">
+                <img src="assets/lutsk-opening-2.jpg" width="843" height="843" loading="lazy" alt="Три положения участника на подвесах в зале" />
+              </button>
+            </div>
+            <div>
+              <p class="event-description">В этом зале открыли занятия AlfaGravity для всех желающих. Владимир Езерский поблагодарил Ростислава Максимчука за распространение практики в Луцке.</p>
+              <p class="archive-credit">Фото из архива Владимира Езерского</p>
+            </div>
+          </article>
         </aside>
       </div>
 
@@ -450,6 +512,9 @@
         </button>
         <button class="visit" type="button" id="visit-lutsk" aria-controls="event-detail" aria-expanded="false">
           <span>2011</span>Луцк
+        </button>
+        <button class="visit" type="button" id="visit-lutsk-opening" aria-controls="event-detail" aria-expanded="false">
+          <span>2013</span>Інтер Атлетика
         </button>
       </footer>
     </main>
@@ -466,10 +531,13 @@
         const firstFlight = [35 + 6 / 60 + 24.95 / 3600, 47 + 39 / 60 + 27.59 / 3600];
         const stationaryDeviceLocation = [35.053225, 47.8926];
         const lutskCourtyard = [25 + 20 / 60 + 23.63 / 3600, 50 + 44 / 60 + 47.95 / 3600];
+        const interAtletika = [25.37181, 50.76931];
+        const lutskArea = [25.35585, 50.75798];
         const ukraineArea = [30.4, 49.25];
         const zaporizhzhiaArea = [35.13, 47.78];
         const countryOverviewZoom = 3;
         const zaporizhzhiaMarkersZoom = 7.5;
+        const lutskMarkersZoom = 10.8;
 
         const mapElement = document.getElementById("atlas-map");
         const status = document.getElementById("atlas-status");
@@ -502,8 +570,9 @@
           return button;
         }
 
-        const countryMarker = createMarker("Украина · 3 события");
+        const countryMarker = createMarker("Украина · 4 события");
         const zaporizhzhiaMarker = createMarker("Запорожская область · 2 события");
+        const lutskMarker = createMarker("Луцк · 2 события");
         const events = [
           {
             card: document.getElementById("first-flight"),
@@ -522,9 +591,16 @@
           {
             card: document.getElementById("lutsk-device"),
             button: document.getElementById("visit-lutsk"),
-            marker: createMarker("Луцк · 2011", "Луцк · устройство для полётов AlfaGravity"),
+            marker: createMarker("Коперника · 2011", "Луцк · устройство для полётов AlfaGravity на Коперника"),
             location: lutskCourtyard,
-            markerMinZoom: countryOverviewZoom
+            markerMinZoom: lutskMarkersZoom
+          },
+          {
+            card: document.getElementById("lutsk-opening"),
+            button: document.getElementById("visit-lutsk-opening"),
+            marker: createMarker("Інтер Атлетика · 2013", "Луцк · открытие AlfaGravity в «Інтер Атлетика»"),
+            location: interAtletika,
+            markerMinZoom: lutskMarkersZoom
           }
         ];
 
@@ -574,10 +650,24 @@
           });
         }
 
+        function viewLutsk() {
+          if (!ready) return;
+          setDetail(null);
+          const bounds = new maplibregl.LngLatBounds(lutskCourtyard, interAtletika);
+          map.stop().fitBounds(bounds, {
+            padding: { top: 30, right: 75, bottom: 55, left: 30 },
+            maxZoom: 12.6,
+            bearing: 0,
+            pitch: 0,
+            duration: reducedMotion.matches ? 0 : 1050
+          });
+        }
+
         function updateMarkers() {
           const zoom = map.getZoom();
           countryMarker.hidden = zoom >= countryOverviewZoom;
           zaporizhzhiaMarker.hidden = zoom < countryOverviewZoom || zoom >= zaporizhzhiaMarkersZoom;
+          lutskMarker.hidden = zoom < countryOverviewZoom || zoom >= lutskMarkersZoom;
           for (const event of events) event.marker.hidden = zoom < event.markerMinZoom;
         }
 
@@ -592,7 +682,9 @@
         }
 
         function closeDetail() {
-          const focusTarget = detailTrigger && !detailTrigger.hidden ? detailTrigger : selectedEvent.button;
+          const focusTarget = detailTrigger && !detailTrigger.closest("[hidden]") && !detail.contains(detailTrigger)
+            ? detailTrigger
+            : selectedEvent.button;
           setDetail(null);
           focusTarget.focus({ preventScroll: true });
         }
@@ -610,6 +702,14 @@
         }
         countryMarker.addEventListener("click", viewUkraine);
         zaporizhzhiaMarker.addEventListener("click", viewRegion);
+        lutskMarker.addEventListener("click", viewLutsk);
+        for (const trigger of detail.querySelectorAll("[data-related-event]")) {
+          const target = events.find((event) => event.card.id === trigger.dataset.relatedEvent);
+          trigger.addEventListener("click", () => {
+            showEvent(target, trigger);
+            close.focus({ preventScroll: true });
+          });
+        }
         for (const trigger of detail.querySelectorAll(".photo-trigger")) {
           trigger.addEventListener("click", () => {
             const thumbnail = trigger.querySelector("img");
@@ -669,6 +769,25 @@
           new maplibregl.Marker({ element: zaporizhzhiaMarker, opacityWhenCovered: 0, subpixelPositioning: true })
             .setLngLat(zaporizhzhiaArea)
             .addTo(map);
+          new maplibregl.Marker({ element: lutskMarker, opacityWhenCovered: 0, subpixelPositioning: true })
+            .setLngLat(lutskArea)
+            .addTo(map);
+          map.addSource("lutsk-history", {
+            type: "geojson",
+            data: {
+              type: "Feature",
+              properties: {},
+              geometry: { type: "LineString", coordinates: [lutskCourtyard, interAtletika] }
+            }
+          });
+          map.addLayer({
+            id: "lutsk-history",
+            type: "line",
+            source: "lutsk-history",
+            minzoom: lutskMarkersZoom,
+            layout: { "line-cap": "round" },
+            paint: { "line-color": "#e0be7e", "line-width": 2, "line-dasharray": [2, 2] }
+          });
           for (const event of events) {
             new maplibregl.Marker({ element: event.marker, opacityWhenCovered: 0, subpixelPositioning: true })
               .setLngLat(event.location)
