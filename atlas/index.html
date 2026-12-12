@@ -234,6 +234,29 @@
         top: auto;
         bottom: calc(100% + .1rem);
       }
+      @container (max-width: 40rem) {
+        .region-marker .flight-label {
+          width: 7.25rem;
+          font-size: .75rem;
+          line-height: 1.2;
+          white-space: normal;
+          padding-inline: .25rem;
+        }
+      }
+
+      /* Не закрываем линию из Хмельницкого к Одессе подписью города. */
+      .place-anchor:not(.is-open) [data-place="khmelnytskyi"] .flight-label {
+        left: auto;
+        right: 50%;
+        transform: none;
+      }
+      @container (max-width: 29rem) {
+        .place-anchor:not(.is-open) [data-place="khmelnytskyi"] .flight-label {
+          right: 0;
+          font-size: .74rem;
+          padding-inline: .25rem;
+        }
+      }
 
       /* Вся группа закреплена на одной географической точке. */
       .place-anchor { width: 2.75rem; height: 2.75rem; }
@@ -301,16 +324,16 @@
       .place-note img { display: none; }
       /* В верхних углах теперь две заметки. Оставляем кнопкам масштаба одну строку. */
       @container (max-height: 33rem) {
-        .map-pane:has(.place-notes--four:not([hidden])) .maplibregl-ctrl-top-right .maplibregl-ctrl-group {
+        .map-pane:has(.place-notes--paired:not([hidden])) .maplibregl-ctrl-top-right .maplibregl-ctrl-group {
           display: flex;
           margin-top: .45rem;
         }
-        .map-pane:has(.place-notes--four:not([hidden])) .maplibregl-ctrl-group button + button {
+        .map-pane:has(.place-notes--paired:not([hidden])) .maplibregl-ctrl-group button + button {
           border-top: 0;
           border-left: 1px solid var(--line);
         }
       }
-      .map-pane:has(.place-notes--four:not([hidden])) #world-view { top: .45rem; }
+      .map-pane:has(.place-notes--paired:not([hidden])) #world-view { top: .45rem; }
       @container (max-height: 22rem) {
         .place-notes { --dy: min(4.6rem, 22cqh); }
         .place-note { padding-block: .2rem; min-height: 2.9rem; }
@@ -456,6 +479,11 @@
 
       .photo-trigger:hover { border-color: var(--gold); }
       .photo-trigger img { display: block; width: 100%; height: auto; }
+      #khmelnytskyi-iotagravi .photo-trigger img {
+        max-height: 17rem;
+        object-fit: cover;
+        object-position: 50% 15%;
+      }
       .photo-trigger span { padding: .45rem .3rem; color: var(--muted); font-size: .83rem; }
 
 
@@ -506,6 +534,7 @@
       }
 
       .related-event:hover { color: var(--text); }
+      a.related-event { display: flex; align-items: center; }
       .related-event + .related-event { display: block; margin-top: 0; }
       .event-detail .archive-credit { margin-top: .6rem; color: var(--muted); font-size: .78rem; }
 
@@ -559,7 +588,20 @@
       #atlas-map .maplibregl-ctrl-attrib a { color: var(--text); }
       #atlas-map .maplibregl-ctrl-attrib-button { filter: invert(1); }
 
-      @media (min-width: 75rem) and (max-width: 85rem) {
+      @media (min-width: 42.01rem) and (max-width: 105rem) {
+        .actions {
+          display: grid;
+          grid-template-columns: repeat(7, minmax(0, 1fr));
+          gap: .35rem;
+          padding-inline: .75rem;
+        }
+        .actions .visit { padding-inline: .38rem; font-size: clamp(.78rem, 1.45vw, 1rem); white-space: normal; }
+      }
+      @media (min-width: 42.01rem) and (max-width: 57rem) {
+        .actions { display: flex; justify-content: start; flex-wrap: nowrap; overflow-x: auto; }
+        .actions .visit { flex: none; white-space: nowrap; }
+      }
+      @media (min-width: 105.01rem) and (max-width: 115rem) {
         .actions .visit { padding-inline: .38rem; }
         .actions { gap: .35rem; padding-inline: .75rem; }
       }
@@ -638,13 +680,18 @@
 
       @media (max-width: 42rem) and (max-height: 40rem) {
         .atlas:has(.place-anchor.is-open):has(.event-detail:not([hidden])) {
-          grid-template-rows: auto minmax(30rem, 1fr) auto;
+          grid-template-rows: auto minmax(27rem, 1fr) auto;
         }
         .atlas:has(.place-anchor.is-open) :is(.toolbar, .actions) {
           padding-block: .25rem;
         }
-        .stage:has(.place-anchor.is-open) .studio-nav:has(button:nth-child(4)) { display: none; }
-        .stage:has(.place-anchor.is-open) .studio-nav:has(button:nth-child(4)) ~ article .place { padding-right: 2.4rem; }
+        .stage:has(.place-anchor.is-open) .studio-nav:not([hidden]) { display: none; }
+        .stage:has(.place-anchor.is-open) .studio-nav:not([hidden]) ~ article .place { padding-right: 2.4rem; }
+      }
+      @media (max-width: 35.49rem) and (max-height: 40rem) {
+        .stage:has(.place-anchor.is-open [data-place="khmelnytskyi"]):has(.event-detail:not([hidden])) {
+          grid-template-rows: 17.5rem minmax(0, 1fr);
+        }
       }
 
       @media (min-width: 35.5rem) and (max-width: 42rem) and (max-height: 30rem) {
@@ -972,6 +1019,54 @@
               <button class="related-event" type="button" data-related-event="odesa-uspenska" aria-controls="event-detail">← Дмитрий Пиратовский на Успенской,&nbsp;66</button>
             </div>
           </article>
+          <nav class="studio-nav" id="khmelnytskyi-nav" aria-label="Динамики Вадима Гаврилюка в Хмельницком" hidden>
+            <button type="button" aria-controls="khmelnytskyi-etagravi" aria-pressed="false">EtaGravi</button>
+            <button type="button" aria-controls="khmelnytskyi-iotagravi" aria-pressed="false">IotaGravi</button>
+          </nav>
+          <article class="event-card--photo dynamics-story" id="khmelnytskyi-etagravi" aria-labelledby="khmelnytskyi-etagravi-title" hidden>
+            <header>
+              <p class="place">Хмельницкий, Украина · метка города</p>
+              <h2 id="khmelnytskyi-etagravi-title">EtaGravi</h2>
+              <p class="date"><time datetime="2016-05-07">7 мая 2016 года</time></p>
+              <p class="event-description event-intro">Автор динамики — Вадим Гаврилюк.</p>
+            </header>
+            <figure class="archive-photo gallery-lead archive-film">
+              <video controls playsinline muted preload="none" width="400" height="222"
+                src="assets/etagravi-2016-05-07.mp4" poster="assets/etagravi-2016-05-07.jpg"
+                aria-label="Полёт в EtaGravi, 30 секунд без звука">
+                <a href="assets/etagravi-2016-05-07.mp4">Открыть видео EtaGravi</a>
+              </video>
+              <figcaption>Полёт у окна. Фрагмент видео из публикации Владимира Езерского от <time datetime="2016-05-07">7 мая 2016 года</time>.</figcaption>
+            </figure>
+            <div class="gallery-lead">
+              <p class="event-description dynamics-question">А если точка подвеса полетит вместе с тобой?</p>
+              <p class="event-description">Летишь вперёд, а над тобой по направляющим скользят крепления тяг. Владимиру Езерскому этот полёт напомнил тарзанку.</p>
+              <p class="event-description">Вадим создал ЭтаГрави в Хмельницком. Владимир опробовал её в своей одесской студии.</p>
+              <a class="related-event" href="#odesa-inber">Одесса · ул. Веры Инбер, 5 →</a>
+              <button class="related-event" type="button" data-related-event="khmelnytskyi-iotagravi" aria-controls="event-detail">2 июня · следующая динамика Вадима, IotaGravi →</button>
+            </div>
+          </article>
+          <article class="event-card--photo dynamics-story" id="khmelnytskyi-iotagravi" aria-labelledby="khmelnytskyi-iotagravi-title" hidden>
+            <header>
+              <p class="place">Хмельницкий, Украина · метка города</p>
+              <h2 id="khmelnytskyi-iotagravi-title">IotaGravi</h2>
+              <p class="date"><time datetime="2016-06-02">2 июня 2016 года</time></p>
+              <p class="event-description event-intro">Автор динамики — Вадим Гаврилюк.</p>
+            </header>
+            <figure class="archive-photo gallery-lead">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Рассмотреть зал и крепления тяг IotaGravi">
+                <img src="assets/iotagravi-2016-10-15.jpg" width="720" height="960" loading="lazy" alt="Под потолком зала у широких окон видны перекладины и подвешенные к ним тяги." />
+              </button>
+              <figcaption>На снимке несколько динамик. В подписи Владимир Езерский отметил подвижные крепления тяг IotaGravi. <time datetime="2016-10-15">15 октября 2016 года</time>.</figcaption>
+            </figure>
+            <div class="gallery-lead">
+              <p class="event-description dynamics-question">А если у каждой точки подвеса своя дуга?</p>
+              <p class="event-description">В ЭтаГрави точки подвеса движутся по прямой. В ЙотаГрави Вадим закрепил тяги на концах двух коромысел. Коромысла поворачиваются, и каждая точка описывает дугу.</p>
+              <p class="event-description">Вадим создал ЙотаГрави в Хмельницком. Владимир Езерский опробовал её в своей студии на Веры Инбер.</p>
+              <a class="related-event" href="#odesa-inber">Одесса · ул. Веры Инбер, 5 →</a>
+              <button class="related-event" type="button" data-related-event="khmelnytskyi-etagravi" aria-controls="event-detail">← 7 мая · EtaGravi Вадима Гаврилюка</button>
+            </div>
+          </article>
         </aside>
       </div>
 
@@ -1012,6 +1107,12 @@
         <button class="visit" type="button" id="visit-epsilongravi" aria-controls="event-detail" aria-expanded="false">
           <span>Фев. 2016</span>EpsilonGravi
         </button>
+        <button class="visit" type="button" id="visit-etagravi" aria-controls="event-detail" aria-expanded="false">
+          <span>Май 2016</span>EtaGravi
+        </button>
+        <button class="visit" type="button" id="visit-iotagravi" aria-controls="event-detail" aria-expanded="false">
+          <span>Июнь 2016</span>IotaGravi
+        </button>
       </footer>
     </main>
 
@@ -1035,6 +1136,8 @@
         const odesaUspenska = [30.732313, 46.476499];
         const odesaInber = [30.7583, 46.47238];
         const odesaArea = [30.74951, 46.46122];
+        // Координаты города по данным горсовета. Точный адрес не установлен.
+        const khmelnytskyiCity = [27, 49 + 25 / 60];
         const ukraineArea = [30.4, 49.25];
         const zaporizhzhiaArea = [35.13, 47.78];
         const countryOverviewZoom = 3;
@@ -1074,13 +1177,21 @@
           return button;
         }
 
-        const countryMarker = createMarker("Украина · 12 событий");
-        const zaporizhzhiaMarker = createMarker("Запорожская область · 2 события");
-        const lutskMarker = createMarker("Луцк · 2 события");
+        const countryMarker = createMarker("Украина · 14 событий");
+        const zaporizhzhiaMarker = createMarker("Запорожская область · 2 события", undefined, "label-above");
+        zaporizhzhiaMarker.classList.add("region-marker");
+        const lutskMarker = createMarker("Луцк · 2 события", undefined, "label-above");
         const odesaMarker = createMarker("Одесса · 8 событий");
         const studioNav = document.getElementById("inber-nav");
         const studioMarker = createMarker("Вера Инбер", "Одесса · Веры Инбер, 5 · BettaGravi, GammaGravi, DeltaGravi и EpsilonGravi");
         studioMarker.dataset.place = "odesa-inber";
+        const khmelnytskyiMarker = createMarker("Хмельницкий", "Хмельницкий · EtaGravi и IotaGravi Вадима Гаврилюка, метка города");
+        khmelnytskyiMarker.dataset.place = "khmelnytskyi";
+        const localities = [
+          { nav: studioNav, marker: studioMarker, location: odesaInber, markerMinZoom: odesaMarkersZoom },
+          { nav: document.getElementById("khmelnytskyi-nav"), marker: khmelnytskyiMarker,
+            location: khmelnytskyiCity, markerMinZoom: countryOverviewZoom, eventZoom: 11, notesMinZoom: 9 }
+        ];
         const events = [
           {
             card: document.getElementById("first-flight"),
@@ -1139,16 +1250,13 @@
             location: odesaUspenska,
             markerMinZoom: odesaMarkersZoom
           },
-          ...Array.from(studioNav.querySelectorAll("button"), tab => {
+          ...localities.flatMap(({ nav, ...place }) => Array.from(nav.querySelectorAll("button"), tab => {
             const card = document.getElementById(tab.getAttribute("aria-controls"));
             return {
-              card, tab,
-              button: document.getElementById(card.id.replace("odesa-", "visit-")),
-              marker: studioMarker,
-              location: odesaInber,
-              markerMinZoom: odesaMarkersZoom
+              ...place, card, tab,
+              button: document.getElementById(card.id.replace(/^[^-]+-/, "visit-"))
             };
-          })
+          }))
         ];
 
         // Одна точка на карте может объединять несколько событий.
@@ -1166,7 +1274,7 @@
           anchor.className = "place-anchor";
           const notes = document.createElement("div");
           notes.className = "place-notes";
-          if (items.length === 4) notes.classList.add("place-notes--four");
+          if (items.length === 4 || items.length === 2) notes.classList.add("place-notes--paired");
           const hash = "#" + (marker.dataset.place || "place-" + items[0].card.id);
           notes.id = "notes-" + hash.slice(1);
           notes.setAttribute("role", "group");
@@ -1181,15 +1289,16 @@
           lines.setAttribute("preserveAspectRatio", "none");
           lines.setAttribute("aria-hidden", "true");
           notes.append(lines);
-          const group = { marker, items, anchor, notes, hash };
+          const group = { marker, items, anchor, notes, hash, minZoom: items[0].notesMinZoom ?? 14 };
           groups.set(marker, group);
 
           const positions = {
+            2: [[-1, -1], [1, -1]],
             3: [[0, -1], [-1, 1], [1, 1]],
             4: [[-1, -1], [1, -1], [-1, 1], [1, 1]]
           }[items.length];
           items.forEach((item, i) => {
-            const angle = (items.length === 2 ? .5 : 0) * Math.PI + i * 2 * Math.PI / items.length;
+            const angle = i * 2 * Math.PI / items.length;
             const [x, y] = positions?.[i] ?? [-Math.sin(angle), -Math.cos(angle)];
             // Нижние ветви огибают название места под меткой.
             const line = document.createElementNS(svgNS, "path");
@@ -1251,12 +1360,12 @@
           marker.setAttribute("aria-expanded", "true");
           const reveal = () => {
             if (openGroup !== group) return;
-            if (map.getZoom() < 14) return hideNotes();
+            if (map.getZoom() < group.minZoom) return hideNotes();
             anchor.classList.add("is-open");
             notes.hidden = false;
           };
-          const zoom = Math.max(map.getZoom(), items[0].eventZoom ?? 16.5);
-          if (map.getZoom() >= 16) map.jumpTo({ center: items[0].location, zoom });
+          const zoom = items[0].eventZoom ?? Math.max(map.getZoom(), 16.5);
+          if (map.getZoom() >= 16 && !items[0].eventZoom) map.jumpTo({ center: items[0].location, zoom });
           else flyTo(items[0].location, zoom);
           if (map.isMoving()) map.once("moveend", reveal);
           else reveal();
@@ -1271,7 +1380,7 @@
           const button = (atlasEvent ?? selectedEvent)?.button;
           if (selectedEvent !== atlasEvent) selectedEvent?.card.querySelector("video")?.pause();
           selectedEvent = atlasEvent;
-          studioNav.hidden = atlasEvent?.marker !== studioMarker;
+          for (const { nav, marker } of localities) nav.hidden = atlasEvent?.marker !== marker;
           for (const event of events) {
             const selected = event === atlasEvent;
             event.card.hidden = !selected;
@@ -1321,7 +1430,7 @@
           const availableSize = Math.min(mapElement.clientWidth, mapElement.clientHeight);
           map.stop().fitBounds(bounds, {
             padding: Math.min(70, Math.floor(availableSize * 0.22)),
-            maxZoom: 5.2,
+            maxZoom: 6.4,
             bearing: 0,
             pitch: 0,
             duration: reducedMotion.matches ? 0 : 1050
@@ -1352,7 +1461,7 @@
             const anchor = groups.get(event.marker)?.anchor ?? event.marker;
             anchor.hidden = zoom < event.markerMinZoom;
           }
-          if (openGroup && !openGroup.notes.hidden && zoom < 14) hideNotes();
+          if (openGroup && !openGroup.notes.hidden && zoom < openGroup.minZoom) hideNotes();
         }
 
         function showEvent(atlasEvent, trigger) {
@@ -1492,7 +1601,7 @@
           return;
         }
 
-        function addHistoryLine(id, coordinates, minzoom) {
+        function addHistoryLine(id, coordinates, minzoom, maxzoom = 24) {
           map.addSource(id, {
             type: "geojson",
             data: {
@@ -1506,6 +1615,7 @@
             type: "line",
             source: id,
             minzoom,
+            maxzoom,
             layout: { "line-cap": "round" },
             paint: { "line-color": "#e0be7e", "line-width": 2, "line-dasharray": [2, 2] }
           });
@@ -1533,6 +1643,7 @@
           addHistoryLine("odesa-romasenko", [odesaDolphin, odesaAtmosfera], odesaMarkersZoom);
           addHistoryLine("odesa-shyshko", [odesaDolphin, odesaUspenska], odesaMarkersZoom);
           addHistoryLine("odesa-piratovskyi", [odesaUspenska, odesaInber], odesaMarkersZoom);
+          addHistoryLine("havryliuk", [khmelnytskyiCity, odesaInber], countryOverviewZoom, odesaMarkersZoom);
           for (const [event] of places.values()) {
             const element = groups.get(event.marker)?.anchor ?? event.marker;
             new maplibregl.Marker({ element, opacityWhenCovered: 0, subpixelPositioning: true })
