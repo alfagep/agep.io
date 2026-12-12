@@ -438,6 +438,9 @@
       }
 
       .archive-film figcaption { line-height: 1.4; }
+      .course-team { margin-top: .8rem; font-size: .9rem; line-height: 1.5; }
+      .course-team summary { padding: .65rem 0; cursor: pointer; color: var(--gold); }
+      .course-team ul { list-style: none; margin: 0 0 .45rem; padding: 0 0 0 1rem; }
       .dynamics-story .event-description + .event-description { margin-top: .6rem; }
       .event-detail .dynamics-question {
         font: 500 1.3rem/1.24 Georgia, "Times New Roman", serif;
@@ -591,13 +594,13 @@
       @media (min-width: 42.01rem) and (max-width: 105rem) {
         .actions {
           display: grid;
-          grid-template-columns: repeat(7, minmax(0, 1fr));
+          grid-template-columns: repeat(8, minmax(0, 1fr));
           gap: .35rem;
           padding-inline: .75rem;
         }
         .actions .visit { padding-inline: .38rem; font-size: clamp(.78rem, 1.45vw, 1rem); white-space: normal; }
       }
-      @media (min-width: 42.01rem) and (max-width: 57rem) {
+      @media (min-width: 42.01rem) and (max-width: 63rem) {
         .actions { display: flex; justify-content: start; flex-wrap: nowrap; overflow-x: auto; }
         .actions .visit { flex: none; white-space: nowrap; }
       }
@@ -665,7 +668,7 @@
         .actions .visit { padding-inline: .35rem; font-size: .8rem; }
       }
 
-      @media (max-width: 42rem) and (max-height: 47rem) {
+      @media (max-width: 42rem) {
         .actions {
           display: grid;
           grid-template-columns: none;
@@ -1019,6 +1022,36 @@
               <button class="related-event" type="button" data-related-event="odesa-uspenska" aria-controls="event-detail">← Дмитрий Пиратовский на Успенской,&nbsp;66</button>
             </div>
           </article>
+          <article class="event-card--photo dynamics-story" id="moscow-course" aria-labelledby="moscow-course-title" hidden>
+            <header>
+              <p class="place">Москва, Россия<span class="street">Dance Point · ул. Нагатинская, 29, корп. 4</span></p>
+              <h2 id="moscow-course-title">Первый курс инструкторов AlfaGravity</h2>
+              <p class="date"><time datetime="2016-02-22">22</time>-<time datetime="2016-02-28">28 февраля 2016 года</time></p>
+            </header>
+            <figure class="archive-photo gallery-lead archive-film">
+              <video controls playsinline muted preload="none" width="400" height="222"
+                src="assets/moscow-course-days-3-5.mp4" poster="assets/moscow-course-flight-2016-02.jpg"
+                aria-label="Полёт на третий день и участник у доски на пятый. 22 секунды без звука">
+                <a href="assets/moscow-course-days-3-5.mp4">Открыть видео первого курса в Москве</a>
+              </video>
+              <figcaption>Из видеоархива Владимира Езерского.</figcaption>
+            </figure>
+            <div class="gallery-lead">
+              <p class="event-description">На первый курс Владимира Езерского собрались пятеро из Москвы, Екатеринбурга и Чебоксар. Семь дней они вместе разбирались, как устроен полёт и как научить летать другого человека.</p>
+              <p class="event-description">После курса трое из пятерых открыли студии AlfaGravity. Ольга Протасова — в Чебоксарах, Светлана Верёвочкина — в Екатеринбурге, Степан Силин — в Москве.</p>
+              <p class="event-description">Ольга Бардина стала преподавать AlfaGravity у себя дома.</p>
+              <details class="course-team">
+                <summary>Команда «Интерстеллар»</summary>
+                <ul>
+                  <li>Тамара Андреевская</li>
+                  <li>Ольга Бардина</li>
+                  <li>Ольга Протасова</li>
+                  <li>Светлана Верёвочкина</li>
+                  <li>Степан Силин</li>
+                </ul>
+              </details>
+            </div>
+          </article>
           <nav class="studio-nav" id="khmelnytskyi-nav" aria-label="Динамики Вадима Гаврилюка в Хмельницком" hidden>
             <button type="button" aria-controls="khmelnytskyi-etagravi" aria-pressed="false">EtaGravi</button>
             <button type="button" aria-controls="khmelnytskyi-iotagravi" aria-pressed="false">IotaGravi</button>
@@ -1107,6 +1140,9 @@
         <button class="visit" type="button" id="visit-epsilongravi" aria-controls="event-detail" aria-expanded="false">
           <span>Фев. 2016</span>EpsilonGravi
         </button>
+        <button class="visit" type="button" id="visit-moscow-course" aria-controls="event-detail" aria-expanded="false">
+          <span>Фев. 2016</span>I · Москва
+        </button>
         <button class="visit" type="button" id="visit-etagravi" aria-controls="event-detail" aria-expanded="false">
           <span>Май 2016</span>EtaGravi
         </button>
@@ -1136,6 +1172,7 @@
         const odesaUspenska = [30.732313, 46.476499];
         const odesaInber = [30.7583, 46.47238];
         const odesaArea = [30.74951, 46.46122];
+        const moscowDancePoint = [37.65801454, 55.67916457];
         // Координаты города по данным горсовета. Точный адрес не установлен.
         const khmelnytskyiCity = [27, 49 + 25 / 60];
         const ukraineArea = [30.4, 49.25];
@@ -1177,7 +1214,7 @@
           return button;
         }
 
-        const countryMarker = createMarker("Украина · 14 событий");
+        const countryMarker = createMarker("Атлас · 15 событий");
         const zaporizhzhiaMarker = createMarker("Запорожская область · 2 события", undefined, "label-above");
         zaporizhzhiaMarker.classList.add("region-marker");
         const lutskMarker = createMarker("Луцк · 2 события", undefined, "label-above");
@@ -1249,6 +1286,13 @@
             marker: createMarker("Успенская, 66", "Одесса · студия AlfaGravity на Успенской, 66", "label-above"),
             location: odesaUspenska,
             markerMinZoom: odesaMarkersZoom
+          },
+          {
+            card: document.getElementById("moscow-course"),
+            button: document.getElementById("visit-moscow-course"),
+            marker: createMarker("Москва · I курс", "Москва · первый курс инструкторов AlfaGravity"),
+            location: moscowDancePoint,
+            markerMinZoom: countryOverviewZoom
           },
           ...localities.flatMap(({ nav, ...place }) => Array.from(nav.querySelectorAll("button"), tab => {
             const card = document.getElementById(tab.getAttribute("aria-controls"));
@@ -1365,7 +1409,7 @@
             notes.hidden = false;
           };
           const zoom = items[0].eventZoom ?? Math.max(map.getZoom(), 16.5);
-          if (map.getZoom() >= 16 && !items[0].eventZoom) map.jumpTo({ center: items[0].location, zoom });
+          if (map.getZoom() >= 16 && !items[0].eventZoom && map.getCenter().distanceTo(items[0].location) < 5000) map.jumpTo({ center: items[0].location, zoom });
           else flyTo(items[0].location, zoom);
           if (map.isMoving()) map.once("moveend", reveal);
           else reveal();
@@ -1395,14 +1439,19 @@
           }
           detail.hidden = !atlasEvent;
           detail.scrollTop = 0;
-          if (button) {
-            const bar = button.parentElement;
-            if (bar.scrollWidth > bar.clientWidth) {
-              bar.scrollLeft = button.offsetLeft - (bar.clientWidth - button.offsetWidth) / 2;
-            }
-          }
+          if (button) centerVisit(button);
           if (ready) map.resize();
         }
+
+        function centerVisit(button) {
+          const bar = button.parentElement;
+          if (bar.scrollWidth > bar.clientWidth) {
+            bar.scrollLeft = button.offsetLeft - (bar.clientWidth - button.offsetWidth) / 2;
+          }
+        }
+        window.addEventListener("resize", () => {
+          if (selectedEvent) centerVisit(selectedEvent.button);
+        });
 
         function worldZoom() {
           const visibleSize = Math.min(mapElement.clientWidth, mapElement.clientHeight);
@@ -1423,13 +1472,13 @@
           flyTo(zaporizhzhiaArea, mapElement.clientHeight < 430 ? 7.9 : 8.5);
         }
 
-        function viewUkraine() {
+        function viewAllEvents() {
           if (!ready) return;
           const bounds = new maplibregl.LngLatBounds();
           for (const [event] of places.values()) bounds.extend(event.location);
           const availableSize = Math.min(mapElement.clientWidth, mapElement.clientHeight);
           map.stop().fitBounds(bounds, {
-            padding: Math.min(70, Math.floor(availableSize * 0.22)),
+            padding: Math.min(80, Math.floor(availableSize * 0.23)),
             maxZoom: 6.4,
             bearing: 0,
             pitch: 0,
@@ -1518,7 +1567,7 @@
           marker.setAttribute("aria-controls", detail.id);
           marker.addEventListener("click", () => showEvent(firstEvent, marker));
         }
-        countryMarker.addEventListener("click", viewUkraine);
+        countryMarker.addEventListener("click", viewAllEvents);
         zaporizhzhiaMarker.addEventListener("click", viewRegion);
         lutskMarker.addEventListener("click", () => viewCity(lutskCourtyard, interAtletika));
         odesaMarker.addEventListener("click", () => viewCity(odesaCity, odesaDolphin, odesaAtmosfera, odesaUspenska, odesaInber));
