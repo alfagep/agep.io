@@ -349,6 +349,24 @@
       }
       .place-note[aria-expanded="true"] small { color: inherit; }
       .place-note img { display: none; }
+      .place-notes--five { --dx: min(31cqw, 15rem); }
+      .place-notes--five .place-note { width: min(34cqw, 13.25rem); }
+      @container (max-width: 40rem) {
+        .place-notes--five .place-note img { display: none; }
+        .place-notes--five .place-note {
+          padding-inline: .1rem;
+          text-align: center;
+          justify-content: center;
+          font-size: clamp(.75rem, 3.9cqw, .95rem);
+        }
+        .place-notes--five small { font-size: clamp(.63rem, 3.2cqw, .78rem); }
+        .place-anchor.is-open [data-place="odesa-inber"] .flight-label {
+          font-size: .7rem;
+          line-height: 1.1;
+          padding: .1rem .26rem;
+          top: calc(100% - .2rem);
+        }
+      }
       /* В верхних углах теперь две заметки. Оставляем кнопкам масштаба одну строку. */
       @container (max-height: 33rem) {
         .map-pane:has(.place-notes--paired:not([hidden])) .maplibregl-ctrl-top-right .maplibregl-ctrl-group {
@@ -446,6 +464,9 @@
       .studio-nav button[aria-pressed="true"] { color: var(--gold); border-color: currentColor; }
       .event-detail:has(.studio-nav:not([hidden])) { container-type: inline-size; }
       .studio-nav:has(button:nth-child(4)) button { font-size: .78rem; }
+      #inber-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 .3rem; }
+      #inber-nav button { font-size: clamp(.67rem, 3.65cqw, .8rem); }
+      #inber-nav button:last-child { color: var(--gold); }
       @container (max-width: 21rem) {
         .studio-nav:has(button:nth-child(4)) {
           display: grid;
@@ -618,20 +639,20 @@
       #atlas-map .maplibregl-ctrl-attrib a { color: var(--text); }
       #atlas-map .maplibregl-ctrl-attrib-button { filter: invert(1); }
 
-      @media (min-width: 42.01rem) and (max-width: 105rem) {
+      @media (min-width: 42.01rem) and (max-width: 120rem) {
         .actions {
           display: grid;
-          grid-template-columns: repeat(8, minmax(0, 1fr));
+          grid-template-columns: repeat(9, minmax(0, 1fr));
           gap: .35rem;
           padding-inline: .75rem;
         }
         .actions .visit { padding-inline: .38rem; font-size: clamp(.78rem, 1.45vw, 1rem); white-space: normal; }
       }
-      @media (min-width: 42.01rem) and (max-width: 63rem) {
+      @media (min-width: 42.01rem) and (max-width: 69rem) {
         .actions { display: flex; justify-content: start; flex-wrap: nowrap; overflow-x: auto; }
         .actions .visit { flex: none; white-space: nowrap; }
       }
-      @media (min-width: 105.01rem) and (max-width: 115rem) {
+      @media (min-width: 120.01rem) and (max-width: 135rem) {
         .actions .visit { padding-inline: .38rem; }
         .actions { gap: .35rem; padding-inline: .75rem; }
       }
@@ -715,7 +736,7 @@
         .atlas:has(.place-anchor.is-open) :is(.toolbar, .actions) {
           padding-block: .25rem;
         }
-        .stage:has(.place-anchor.is-open) .studio-nav:not([hidden]) { display: none; }
+        .stage:has(.place-anchor.is-open) .studio-nav:not([hidden]) { display: none !important; }
         .stage:has(.place-anchor.is-open) .studio-nav:not([hidden]) ~ article .place { padding-right: 2.4rem; }
       }
       @media (max-width: 35.49rem) and (max-height: 40rem) {
@@ -736,14 +757,14 @@
       }
 
       @media (max-width: 42rem) {
-        .atlas:has(.event-detail:not([hidden])) .actions {
+        .atlas:has(.place-anchor.is-open) .actions, .atlas:has(.event-detail:not([hidden])) .actions {
           display: flex;
           justify-content: flex-start;
           flex-wrap: nowrap;
           overflow-x: auto;
           scroll-padding-inline: .75rem;
         }
-        .atlas:has(.event-detail:not([hidden])) .visit {
+        .atlas:has(.place-anchor.is-open) .visit, .atlas:has(.event-detail:not([hidden])) .visit {
           flex: 0 0 auto;
           white-space: nowrap;
         }
@@ -961,11 +982,12 @@
               <figcaption>Из архива Владимира Езерского. <time datetime="2015-10-07">7 октября 2015 года</time>. AG-полёт на Успенской.</figcaption>
             </figure>
           </article>
-          <nav class="studio-nav" id="inber-nav" aria-label="Динамики на улице Веры Инбер, 5" hidden>
+          <nav class="studio-nav" id="inber-nav" aria-label="События на улице Веры Инбер, 5" hidden>
             <button type="button" aria-controls="odesa-bettagravi" aria-pressed="false">BettaGravi</button>
             <button type="button" aria-controls="odesa-gammagravi" aria-pressed="false">GammaGravi</button>
             <button type="button" aria-controls="odesa-deltagravi" aria-pressed="false">DeltaGravi</button>
             <button type="button" aria-controls="odesa-epsilongravi" aria-pressed="false">EpsilonGravi</button>
+            <button type="button" aria-controls="odesa-course" aria-pressed="false">III курс</button>
           </nav>
           <article class="event-card--photo dynamics-story" id="odesa-bettagravi" aria-labelledby="odesa-bettagravi-title" hidden>
             <header>
@@ -1104,7 +1126,32 @@
             <div class="gallery-lead">
               <p class="event-description">Лариса Неймеровец приехала на курс из Чернигова. С апреля 2015 года она самостоятельно вела там студию «МудРа». По воспоминаниям Ларисы, студию открыл Вячеслав Кедровский. Позже он открыл студию и в Сочи.</p>
               <p class="event-description">В этой же команде была Наталья Персиянова из Хмельницкого. Через три недели она приехала на третий курс в Одессу вместе с мужем Вадимом Гаврилюком.</p>
+              <button class="related-event" type="button" data-related-event="odesa-course" aria-controls="event-detail">Наталья и Вадим · III курс в Одессе →</button>
               <button class="related-event" type="button" data-related-event="moscow-course" aria-controls="event-detail">← I курс · Москва, февраль 2016</button>
+            </div>
+          </article>
+          <article class="event-card--photo dynamics-story" id="odesa-course" data-note="III курс" aria-labelledby="odesa-course-title" hidden>
+            <header>
+              <p class="place">Одесса, Украина<span class="street">ул. Веры Инбер, 5</span></p>
+              <h2 id="odesa-course-title">Третий курс инструкторов AlfaGravity</h2>
+              <p class="date"><time datetime="2016-04-18">18</time>–<time datetime="2016-04-24">24 апреля 2016 года</time></p>
+              <p class="event-description dynamics-question">Представь, что тебе полгода. Ты уже можешь сидеть, ползать, стоять. Ходить ещё не умеешь.</p>
+              <p class="event-description event-intro">В первый день курса Владимир Езерский предложил участникам передвигаться по студии именно так. Вопрос этого дня был «Кто?»</p>
+            </header>
+            <figure class="archive-photo gallery-lead">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фотографию одесского курса">
+                <img src="assets/odesa-course-2016-04-23.jpg" width="800" height="600" loading="lazy" alt="Участники сидят по кругу, соединив руки и ноги тягами." />
+              </button>
+              <figcaption>Знакомство с PsiGravi на шестой день курса. Из архива Владимира Езерского, 23 апреля 2016 года.</figcaption>
+            </figure>
+            <div class="gallery-lead">
+              <p class="event-description">На следующий день, 24 апреля, Владимир опубликовал видео экзамена с подписью «Команда — единый организм».</p>
+              <p class="event-description">Из Хмельницкого на курс приехали Наталья Персиянова и Вадим Гаврилюк. Наталья за три недели до этого закончила курс в Киеве. Для Вадима одесский курс был первым.</p>
+              <p class="event-description dynamics-question">Через тринадцать дней после экзамена Вадим создал в Хмельницком новую динамику — EtaGravi.</p>
+              <p class="event-description">А 2 июня родилась ещё одна — IotaGravi. Обе динамики Владимир опробовал здесь, в одесской студии на Веры Инбер.</p>
+              <button class="related-event" type="button" data-related-event="khmelnytskyi-etagravi" aria-controls="event-detail">7 мая · EtaGravi Вадима Гаврилюка →</button>
+              <button class="related-event" type="button" data-related-event="khmelnytskyi-iotagravi" aria-controls="event-detail">2 июня · IotaGravi Вадима Гаврилюка →</button>
+              <button class="related-event" type="button" data-related-event="kyiv-course" aria-controls="event-detail">← Наталья Персиянова · II курс в Киеве</button>
             </div>
           </article>
           <nav class="studio-nav" id="khmelnytskyi-nav" aria-label="Динамики Вадима Гаврилюка в Хмельницком" hidden>
@@ -1132,6 +1179,7 @@
               <p class="event-description">Вадим создал ЭтаГрави в Хмельницком. Владимир опробовал её в своей одесской студии.</p>
               <a class="related-event" href="#odesa-inber">Одесса · ул. Веры Инбер, 5 →</a>
               <button class="related-event" type="button" data-related-event="khmelnytskyi-iotagravi" aria-controls="event-detail">2 июня · следующая динамика Вадима, IotaGravi →</button>
+              <button class="related-event" type="button" data-related-event="odesa-course" aria-controls="event-detail">← Вадим и Наталья на курсе в Одессе</button>
             </div>
           </article>
           <article class="event-card--photo dynamics-story" id="khmelnytskyi-iotagravi" aria-labelledby="khmelnytskyi-iotagravi-title" hidden>
@@ -1153,6 +1201,7 @@
               <p class="event-description">Вадим создал ЙотаГрави в Хмельницком. Владимир Езерский опробовал её в своей студии на Веры Инбер.</p>
               <a class="related-event" href="#odesa-inber">Одесса · ул. Веры Инбер, 5 →</a>
               <button class="related-event" type="button" data-related-event="khmelnytskyi-etagravi" aria-controls="event-detail">← 7 мая · EtaGravi Вадима Гаврилюка</button>
+              <button class="related-event" type="button" data-related-event="odesa-course" aria-controls="event-detail">← Вадим и Наталья на курсе в Одессе</button>
             </div>
           </article>
         </aside>
@@ -1200,6 +1249,9 @@
         </button>
         <button class="visit" type="button" id="visit-kyiv-course" aria-controls="event-detail" aria-expanded="false">
           <span>Март 2016</span>II · Киев
+        </button>
+        <button class="visit" type="button" id="visit-odesa-course" aria-controls="event-detail" aria-expanded="false">
+          <span>Апр. 2016</span>III · Одесса
         </button>
         <button class="visit" type="button" id="visit-etagravi" aria-controls="event-detail" aria-expanded="false">
           <span>Май 2016</span>EtaGravi
@@ -1284,7 +1336,7 @@
         const zaporizhzhiaMarker = createMarker("Запорожская область · 2 события", undefined, "label-above");
         zaporizhzhiaMarker.classList.add("region-marker");
         const lutskMarker = createMarker("Луцк · 2 события", undefined, "label-above");
-        const odesaMarker = createMarker("Одесса · 8 событий", undefined, "label-right");
+        const odesaMarker = createMarker("Одесса · 9 событий", undefined, "label-right");
         odesaMarker.classList.add("odesa-marker");
         const kyivMarker = createMarker("Киев · II курс", "Киев · второй курс инструкторов AlfaGravity", "label-above");
         kyivMarker.classList.add("kyiv-marker");
@@ -1299,7 +1351,7 @@
           label.replaceChildren(city, suffix);
         }
         const studioNav = document.getElementById("inber-nav");
-        const studioMarker = createMarker("Вера Инбер", "Одесса · Веры Инбер, 5 · BettaGravi, GammaGravi, DeltaGravi и EpsilonGravi");
+        const studioMarker = createMarker("Вера Инбер", "Одесса · Веры Инбер, 5 · BettaGravi, GammaGravi, DeltaGravi, EpsilonGravi и третий курс инструкторов");
         studioMarker.dataset.place = "odesa-inber";
         const khmelnytskyiMarker = createMarker("Хмельницкий", "Хмельницкий · EtaGravi и IotaGravi Вадима Гаврилюка, метка города");
         khmelnytskyiMarker.dataset.place = "khmelnytskyi";
@@ -1384,7 +1436,7 @@
             const card = document.getElementById(tab.getAttribute("aria-controls"));
             return {
               ...place, card, tab,
-              button: document.getElementById(card.id.replace(/^[^-]+-/, "visit-"))
+              button: document.getElementById("visit-" + card.id) ?? document.getElementById(card.id.replace(/^[^-]+-/, "visit-"))
             };
           }))
         ];
@@ -1404,7 +1456,8 @@
           anchor.className = "place-anchor";
           const notes = document.createElement("div");
           notes.className = "place-notes";
-          if (items.length === 4 || items.length === 2) notes.classList.add("place-notes--paired");
+          if (items.length !== 3) notes.classList.add("place-notes--paired");
+          if (items.length === 5) notes.classList.add("place-notes--five");
           const hash = "#" + (marker.dataset.place || "place-" + items[0].card.id);
           notes.id = "notes-" + hash.slice(1);
           notes.setAttribute("role", "group");
@@ -1425,7 +1478,8 @@
           const positions = {
             2: [[-1, -1], [1, -1]],
             3: [[0, -1], [-1, 1], [1, 1]],
-            4: [[-1, -1], [1, -1], [-1, 1], [1, 1]]
+            4: [[-1, -1], [1, -1], [-1, 1], [1, 1]],
+            5: [[-1, -1], [1, -1], [-1, 0], [1, 0], [0, 1]]
           }[items.length];
           items.forEach((item, i) => {
             const angle = i * 2 * Math.PI / items.length;
@@ -1454,7 +1508,7 @@
               note.append(thumb);
             }
             const text = document.createElement("span");
-            text.textContent = item.card.querySelector("h2").textContent;
+            text.textContent = item.card.dataset.note || item.card.querySelector("h2").textContent;
             const date = document.createElement("small");
             date.textContent = item.card.querySelector(".date").textContent.trim().replace(/ года$/, "");
             text.append(date);
