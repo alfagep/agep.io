@@ -1,0 +1,121 @@
+.consult-page {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(90deg, #061015ed, #08161bd9 34%, #08161bb5 59%, transparent 85%),
+    linear-gradient(0deg, #0710149e, transparent 55%),
+    url("../assets/hero-threshold.png") 75% center / cover no-repeat;
+}
+
+.consult-header {
+  position: static;
+  flex-direction: row;
+  align-items: center;
+  padding-block: 13px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--quiet);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.back-link:hover,
+.back-link:focus-visible {
+  color: #94ffec;
+}
+
+.consult-intro {
+  margin-block: auto;
+  padding: clamp(48px, 7svh, 110px) max(7vw, (100% - 1200px) / 2);
+}
+
+.consult-copy {
+  width: min(61vw, 780px);
+}
+
+.consult-copy h1 {
+  margin: 0 0 clamp(28px, 4.5svh, 52px);
+  font: 500 clamp(40px, 5vw, 72px)/1.06 Georgia, "Times New Roman", serif;
+  letter-spacing: -.028em;
+}
+
+.consult-copy h1 span,
+.consult-copy h1 em {
+  display: block;
+}
+
+.consult-copy h1 em {
+  color: #a2f3e7;
+}
+
+.consult-copy p {
+  margin: 0;
+  max-width: 35em;
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 600;
+  line-height: 1.54;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.consult-copy p + p {
+  margin-top: 1.1em;
+}
+
+.consult-copy .consult-choice {
+  margin-top: 1.6em;
+  padding-left: 1em;
+  border-left: 2px solid #77ffea;
+  color: #b6f6ed;
+}
+
+@media (max-width: 960px) {
+  .consult-page {
+    background:
+      linear-gradient(155deg, #071115dc 6%, #071319ac 30%, #071319ed 70%),
+      url("../assets/hero-threshold.png") 78% center / cover no-repeat;
+  }
+
+  .consult-intro {
+    padding: clamp(32px, 6svh, 68px) 6vw;
+  }
+
+  .consult-copy {
+    width: min(100%, 660px);
+    margin: auto;
+  }
+
+  .consult-copy h1 {
+    font-size: min(8.35vw, 58px);
+  }
+}
+
+@media (max-width: 580px) {
+  .consult-header {
+    padding: 8px 6vw;
+  }
+
+  .consult-intro {
+    padding-block: clamp(32px, 4.8svh, 46px);
+  }
+
+  .consult-copy h1 {
+    margin-bottom: 28px;
+    line-height: 1.11;
+  }
+
+  .consult-copy p {
+    font-size: clamp(16px, 4.5vw, 18px);
+    line-height: 1.5;
+  }
+
+  .consult-copy .consult-choice {
+    padding-left: .85em;
+  }
+}
