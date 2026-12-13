@@ -271,6 +271,10 @@ summary.ann-person:hover strong, details[open] .ann-person strong { color:var(--
 .ann-avatar img {display:block; width:100%; height:100%; object-fit:cover; object-position:50% 25%;}
 /* В кадре оставляем лицо и плечи, заголовок снимка остаётся за краем круга. */
 .ann-avatar img[src$="/kosenko.jpg"] { transform:scale(2.15) translateY(9%); }
+.ann-avatar img[src$="/ogiy.jpg"] { transform:scale(4) translate(8%, 34.5%); filter:brightness(1.85) contrast(.84) saturate(.8); }
+.ann-avatar img[src$="/sidlyarevich.jpg"] { transform:scale(1.78) translate(17%, -4%); }
+.ann-avatar img[src$="/izmaylova.jpg"] { transform:scale(1.92) translate(3%, 23%); }
+.ann-avatar img[src$="/bardina.png"] { transform:scale(1.46) translateY(10%); }
 #online-story blockquote {
   margin: 1.25rem 0;
   padding-left: 1rem;

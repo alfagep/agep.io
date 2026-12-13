@@ -20,6 +20,26 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         { name: "Норвегия", count: 1, center: [10, 62], side: "above" }
       ],
       related: ["khmelnytskyi-etagravi", "Хмельницкий · ЭтаГрави, 2016"]
+    },
+    {
+      id: "ag11", year: 2018, date: "С 24 октября 2018", format: "11 вечеров · Skype",
+      title: "11 секретов AlfaGravity",
+      question: "Чем сложность отличается от сложенности?",
+      image: "Афиша «11 лет, 11 часов, 11 ключей, 11 человек»", posted: "22 октября 2018",
+      text: [
+        "На третий вечер Владимир Езерский предложил разобраться, почему он называет AlfaGravity «сложенной практикой». А начал с простоты.",
+        "13 октября AlfaGravity исполнилось одиннадцать лет. В праздничном приглашении — одиннадцать мест на одиннадцать вечеров в Skype. Время выбрали вместе — с десяти до одиннадцати по Киеву. Один вечер — один секрет.",
+        "Второй вечер Владимир отвёл сандалиям AlfaGravity. Четвёртый — плавности. А пятый — незнанию. Как среди множества чужих вопросов услышать свой?",
+        "На афише от 22 октября — пять имён. Вместе с этими пятью участницами курс осваивала Тиша Когай-Езерская. А когда две встречи уже прошли, к группе присоединился Артур Хоффманн из Германии. Владимир прислал ему записи первых двух вечеров."
+      ],
+      quote: "«Уделяя много внимания одному делу, начинаешь различать нюансы, которые не различить при первых встречах».",
+      credit: "Владимир Езерский, 17 октября 2018 года",
+      end: "Десятый секрет назывался «Боль». На месте одиннадцатого в приглашении стояло только [11/12].",
+      countries: [
+        { name: "Украина", count: 4, center: [30.4, 49.25], side: "below" },
+        { name: "Россия", count: 2, center: [58, 57], side: "right" },
+        { name: "Германия", count: 1, center: [10.4, 51.1], side: "left" }
+      ]
     }
   ];
 
@@ -79,7 +99,18 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
       "tisha": {
         "name": "Тиша Когай-Езерская",
         "avatar": "../consultations/tisha/portrait.jpg",
-        "links": []
+        "links": [
+          {
+            "anchor": "ag10",
+            "year": "2017",
+            "title": "AG10 · OmegaGravity"
+          },
+          {
+            "anchor": "ag11",
+            "year": "2018",
+            "title": "AG11 · 11 секретов AlfaGravity"
+          }
+        ]
       },
       "havryliuk": {
         "name": "Вадим Гаврилюк",
@@ -120,12 +151,34 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
       "tovkach": {
         "name": "Виктория Товкач",
         "avatar": "assets/portraits/tovkach.png",
-        "links": []
+        "links": [
+          {
+            "anchor": "ag10",
+            "year": "2017",
+            "title": "AG10 · OmegaGravity"
+          },
+          {
+            "anchor": "ag11",
+            "year": "2018",
+            "title": "AG11 · 11 секретов AlfaGravity"
+          }
+        ]
       },
       "ogiy": {
         "name": "Наталья Огий",
-        "avatar": "assets/portraits/ogiy.png",
-        "links": []
+        "avatar": "assets/portraits/ogiy.jpg",
+        "links": [
+          {
+            "anchor": "ag10",
+            "year": "2017",
+            "title": "AG10 · OmegaGravity"
+          },
+          {
+            "anchor": "ag11",
+            "year": "2018",
+            "title": "AG11 · 11 секретов AlfaGravity"
+          }
+        ]
       },
       "kosenko": {
         "name": "Оля Косенко",
@@ -140,6 +193,37 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
       "johansen": {
         "name": "Marina Johansen",
         "avatar": "assets/portraits/johansen.png",
+        "links": []
+      },
+      "sidlyarevich": {
+        "name": "Ирина Сидляревич",
+        "avatar": "assets/portraits/sidlyarevich.jpg",
+        "links": []
+      },
+      "izmaylova": {
+        "name": "Мария Измайлова",
+        "avatar": "assets/portraits/izmaylova.jpg",
+        "links": []
+      },
+      "bardina": {
+        "name": "Ольга Бардина",
+        "avatar": "assets/portraits/bardina.png",
+        "links": [
+          {
+            "anchor": "moscow-course",
+            "year": "2016",
+            "title": "Первый курс инструкторов AlfaGravity в Москве"
+          },
+          {
+            "anchor": "ag11",
+            "year": "2018",
+            "title": "AG11 · 11 секретов AlfaGravity"
+          }
+        ]
+      },
+      "hoffmann": {
+        "name": "Артур Хоффманн",
+        "avatar": "assets/portraits/hoffmann.png",
         "links": []
       }
     },
@@ -182,6 +266,39 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           {
             "id": "johansen",
             "country": "NO"
+          }
+        ]
+      },
+      "ag11": {
+        "complete": true,
+        "members": [
+          {
+            "id": "tisha",
+            "country": "UA"
+          },
+          {
+            "id": "tovkach",
+            "country": "UA"
+          },
+          {
+            "id": "ogiy",
+            "country": "UA"
+          },
+          {
+            "id": "sidlyarevich",
+            "country": "UA"
+          },
+          {
+            "id": "izmaylova",
+            "country": "RU"
+          },
+          {
+            "id": "bardina",
+            "country": "RU"
+          },
+          {
+            "id": "hoffmann",
+            "country": "DE"
           }
         ]
       }
@@ -280,6 +397,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
       quote.append(element("cite", entry.credit));
       story.append(quote);
     }
+    if (entry.end) story.append(element("p", entry.end));
     if (entry.countries || entry.geography) {
       const geo = element("section", "", "ann-geo");
       if (entry.countries) {
