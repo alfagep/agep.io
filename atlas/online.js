@@ -29,16 +29,34 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
       text: [
         "На третий вечер Владимир Езерский предложил разобраться, почему он называет AlfaGravity «сложенной практикой». А начал с простоты.",
         "13 октября AlfaGravity исполнилось одиннадцать лет. В праздничном приглашении — одиннадцать мест на одиннадцать вечеров в Skype. Время выбрали вместе — с десяти до одиннадцати по Киеву. Один вечер — один секрет.",
-        "Второй вечер Владимир отвёл сандалиям AlfaGravity. Четвёртый — плавности. А пятый — незнанию. Как среди множества чужих вопросов услышать свой?",
-        "На афише от 22 октября — пять имён. Вместе с этими пятью участницами курс осваивала Тиша Когай-Езерская. А когда две встречи уже прошли, к группе присоединился Артур Хоффманн из Германии. Владимир прислал ему записи первых двух вечеров."
+        "Второй вечер Владимир отвёл сандалиям AlfaGravity. Четвёртый — плавности. А пятый — незнанию. Как среди множества чужих вопросов услышать свой?"
       ],
       quote: "«Уделяя много внимания одному делу, начинаешь различать нюансы, которые не различить при первых встречах».",
       credit: "Владимир Езерский, 17 октября 2018 года",
-      end: "Десятый секрет назывался «Боль». На месте одиннадцатого в приглашении стояло только [11/12].",
       countries: [
         { name: "Украина", count: 4, center: [30.4, 49.25], side: "below" },
         { name: "Россия", count: 2, center: [58, 57], side: "right" },
         { name: "Германия", count: 1, center: [10.4, 51.1], side: "left" }
+      ]
+    },
+    {
+      id: "ag12", year: 2019, date: "13–24 октября 2019", format: "Skype",
+      title: "5-ти мерное общение",
+      question: "Где у времени ноги?",
+      image: "Полёт в подвесах AlfaGravity из приглашения к двенадцатилетию", posted: "11 октября 2019",
+      text: [
+        "С таким заданием закончилась первая встреча на курсе Владимира Езерского.",
+        "В приглашении в графе «Место» стояло «3-я Планета от Солнца». 13 октября, в двенадцатый день рождения AlfaGravity, в Skype собрались семеро. У каждого было пять минут на рассказ о себе. Кто ты? С чем хочешь выйти из этих двенадцати дней?",
+        "На третий день Владимир предложил читать слова в обе стороны. Попробуй со словом «сон». Буквы те же. А что ты теперь видишь?",
+        "Через восемь дней после первой встречи Владимир вернулся к вопросу о времени."
+      ],
+      quote: "«От чего зависит то, сколько у человека времени своего?»",
+      credit: "Владимир Езерский, 21 октября 2019 года",
+      end: "Всего в курсе участвовали восемь человек. 24 октября они поделились впечатлениями. Через три дня в группе появилось ещё одно задание. На него Владимир отвёл вдвое больше времени, чем длился сам курс, — 24 дня.",
+      countries: [
+        { name: "Украина", count: 4, center: [33.3, 50.25], side: "right" },
+        { name: "Молдова", count: 3, center: [28.5, 46.65], side: "below" },
+        { name: "Австрия", count: 1, center: [14.5, 47.5], side: "left" }
       ]
     }
   ];
@@ -109,6 +127,11 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             "anchor": "ag11",
             "year": "2018",
             "title": "AG11 · 11 секретов AlfaGravity"
+          },
+          {
+            "anchor": "ag12",
+            "year": "2019",
+            "title": "AG12 · 5-ти мерное общение"
           }
         ]
       },
@@ -161,6 +184,11 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             "anchor": "ag11",
             "year": "2018",
             "title": "AG11 · 11 секретов AlfaGravity"
+          },
+          {
+            "anchor": "ag12",
+            "year": "2019",
+            "title": "AG12 · 5-ти мерное общение"
           }
         ]
       },
@@ -177,6 +205,11 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             "anchor": "ag11",
             "year": "2018",
             "title": "AG11 · 11 секретов AlfaGravity"
+          },
+          {
+            "anchor": "ag12",
+            "year": "2019",
+            "title": "AG12 · 5-ти мерное общение"
           }
         ]
       },
@@ -225,6 +258,61 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         "name": "Артур Хоффманн",
         "avatar": "assets/portraits/hoffmann.png",
         "links": []
+      },
+      "poshtar": {
+        "name": "Дмитрий Поштар",
+        "avatar": "assets/portraits/poshtar.png",
+        "links": [
+          {
+            "anchor": "ag12",
+            "year": "2019",
+            "title": "AG12 · 5-ти мерное общение"
+          }
+        ]
+      },
+      "stryapko": {
+        "name": "Александр Стряпко",
+        "avatar": "assets/portraits/stryapko.png",
+        "links": [
+          {
+            "anchor": "ag12",
+            "year": "2019",
+            "title": "AG12 · 5-ти мерное общение"
+          }
+        ]
+      },
+      "weltseele": {
+        "name": "Милана Дек",
+        "avatar": "assets/portraits/weltseele.png",
+        "links": [
+          {
+            "anchor": "ag12",
+            "year": "2019",
+            "title": "AG12 · 5-ти мерное общение"
+          }
+        ]
+      },
+      "usova": {
+        "name": "Наталия Усова",
+        "avatar": "assets/portraits/usova.png",
+        "links": [
+          {
+            "anchor": "ag12",
+            "year": "2019",
+            "title": "AG12 · 5-ти мерное общение"
+          }
+        ]
+      },
+      "filippova-poshtar": {
+        "name": "Светлана Филиппова-Поштар",
+        "avatar": "assets/portraits/filippova-poshtar.png",
+        "links": [
+          {
+            "anchor": "ag12",
+            "year": "2019",
+            "title": "AG12 · 5-ти мерное общение"
+          }
+        ]
       }
     },
     "courses": {
@@ -299,6 +387,43 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           {
             "id": "hoffmann",
             "country": "DE"
+          }
+        ]
+      },
+      "ag12": {
+        "complete": true,
+        "members": [
+          {
+            "id": "tisha",
+            "country": "UA"
+          },
+          {
+            "id": "poshtar",
+            "country": "MD"
+          },
+          {
+            "id": "tovkach",
+            "country": "UA"
+          },
+          {
+            "id": "stryapko",
+            "country": "MD"
+          },
+          {
+            "id": "weltseele",
+            "country": "AT"
+          },
+          {
+            "id": "usova",
+            "country": "UA"
+          },
+          {
+            "id": "filippova-poshtar",
+            "country": "MD"
+          },
+          {
+            "id": "ogiy",
+            "country": "UA"
           }
         ]
       }

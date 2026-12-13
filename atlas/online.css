@@ -275,6 +275,11 @@ summary.ann-person:hover strong, details[open] .ann-person strong { color:var(--
 .ann-avatar img[src$="/sidlyarevich.jpg"] { transform:scale(1.78) translate(17%, -4%); }
 .ann-avatar img[src$="/izmaylova.jpg"] { transform:scale(1.92) translate(3%, 23%); }
 .ann-avatar img[src$="/bardina.png"] { transform:scale(1.46) translateY(10%); }
+.ann-avatar img[src$="/stryapko.png"] { transform:scale(1.2) translate(-1%, 3%); }
+.ann-avatar img[src$="/poshtar.png"] { transform:scale(1.15) translate(3%, 2%); }
+.ann-avatar img[src$="/filippova-poshtar.png"] { transform:scale(1.24) translate(1%, 8.5%); }
+.ann-avatar img[src$="/usova.png"] { transform:scale(1.24) translate(-2.5%, 2%); }
+.ann-avatar img[src$="/weltseele.png"] { object-position: 50% 0; }
 #online-story blockquote {
   margin: 1.25rem 0;
   padding-left: 1rem;
