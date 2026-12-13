@@ -88,6 +88,29 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         { name: "Норвегия", count: 1, center: [10, 62], side: "above" }
       ],
       partial: true
+    },
+    {
+      id: "ag14", year: 2021,
+      title: "Магия искусства движения тела в условиях онлайна",
+      question: "Как за 36 дней передать другому то, что сам осваивал 14 лет?",
+      invitation: "К 14-летию AlfaGravity Владимир Езерский запланировал курс для 4 участников.",
+      format: "Формат: 36-суточный когнитивный апгрейд",
+      image: "Полёт из приглашения к четырнадцатилетию AlfaGravity", posted: "6 октября 2021",
+      text: [
+        "Как во время сна очутиться в вечности и прожить 40 раз, 40 лет своей жизни???",
+        "это и не только на 14-летие #AlfaGravity",
+        { questions: [
+          "Как уйти от КПД Мозга в жалкие 5 процентов?",
+          "Как во время сна на паровозе объездить весь мир — не вылезая из сна?"
+        ] },
+        "Это легко делает ваш алгорифм познания / когнитивная режиссура реальности.",
+        "Люди создают роботов, которыми делают людей био-работами",
+        { questions: [
+          "Автоматы — люди нужны и важны, но вы хотите ими быть?",
+          "Быть может вы желаете это своим детям?"
+        ] }
+      ],
+      last: "Практики Езерского очень опасный когнитивный меч."
     }
   ];
 
@@ -595,9 +618,9 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
     prev.hidden = next.hidden = editions.length === 1;
     prev.disabled = current === 0;
     next.disabled = current === editions.length - 1;
-    const title = element("h2", entry.title);
+    const title = element("h2", entry.invitation ? "«" + entry.title + "»." : entry.title);
     title.id = "online-title";
-    const meta = element("p", entry.date + "  ·  " + entry.format, "ann-date");
+    const question = element("p", entry.question, "ann-question");
     const cover = anniversaryCover(Number(entry.id.slice(2)));
     const actions = element("div", "", "ann-actions");
     const archive = element("button", "Из архива", "ann-archive");
@@ -616,8 +639,21 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
     shortcut.type = "button";
     shortcut.hidden = true;
     actions.append(archive, shortcut);
-    story.replaceChildren(cover, title, meta, actions, element("p", entry.question, "ann-question"));
-    for (const paragraph of entry.text) story.append(element("p", paragraph));
+    story.replaceChildren(cover);
+    if (entry.invitation) {
+      story.append(question, element("p", entry.invitation), element("p", entry.format, "ann-format"), title);
+    } else {
+      story.append(title, element("p", entry.date + "  ·  " + entry.format, "ann-date"), actions, question);
+    }
+    for (const block of entry.text) {
+      if (typeof block === "string") {
+        story.append(element("p", block));
+      } else if (block.questions) {
+        const list = element("ul", "", "ann-questions");
+        for (const item of block.questions) list.append(element("li", item));
+        story.append(list);
+      }
+    }
     if (entry.quote) {
       const quote = element("blockquote", entry.quote);
       quote.append(element("cite", entry.credit));
@@ -631,6 +667,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
       program.append(element("summary", "Программа всех " + entry.program.length + " дней"), titles);
       story.append(program);
     }
+    if (entry.last) story.append(element("p", entry.last, "ann-question"));
     if (entry.countries || entry.geography) {
       const geo = element("section", "", "ann-geo");
       if (entry.countries) {
@@ -657,11 +694,18 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
     }
     showParticipants(entry, story, shortcut);
     const following = editions[current + 1];
-    const link = element("a", "", "ann-follow");
+    const link = element("a");
+    const label = following ? following.id.toUpperCase() + " · " + following.year + " →" : "К началу · 13 октября 2007 →";
     link.href = following ? "#" + following.id : "#first-flight";
-    link.append(element("span", following ? following.id.toUpperCase() + " · " + following.year + " →" : "К началу · 13 октября 2007 →"),
-      element("strong", following ? following.question : "Первый полёт AlfaGravity"));
-    story.append(link);
+    if (entry.invitation) {
+      link.textContent = label;
+      actions.append(link);
+      story.append(actions);
+    } else {
+      link.className = "ann-follow";
+      link.append(element("span", label), element("strong", following ? following.question : "Первый полёт AlfaGravity"));
+      story.append(link);
+    }
     story.scrollTop = 0;
   }
 

@@ -185,6 +185,14 @@
 #online-story p { margin: 0 0 .85rem; }
 #online-story .ann-date { margin-bottom: .48rem; color: var(--muted); font-size: .87rem; }
 #online-title { font-size: clamp(1.65rem, 2.65vw, 2.18rem); text-wrap: balance; }
+#online-story .ann-format { margin: 1.1rem 0 .5rem; color: var(--muted); font-size: .92rem; }
+.ann-format + #online-title {
+  font-size: clamp(1.42rem, 2.1vw, 1.7rem);
+  line-height: 1.16;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1.1rem;
+}
 #online-story .ann-question { font: 1.31rem/1.28 Georgia,serif; color: #f4d59d; margin: .85rem 0 1.15rem; text-wrap: pretty; }
 /* Та же обложка в Атласе и на листе серии. */
 .ann-cover {
@@ -233,6 +241,11 @@
   margin-top:.46rem;
 }
 .ann-credit { text-align:center; margin: .65rem 0 0; }
+.ann-questions { margin: 1.1rem 0; padding-inline-start: 1.15em; }
+.ann-questions li { padding-inline-start: .2em; text-wrap: pretty; }
+.ann-questions li::marker { color: var(--gold); }
+.ann-questions li + li { margin-top: .55rem; }
+.ann-actions a { padding: .7rem 0; font-size: .89rem; }
 .photo-dialog:has(.ann-credit) img { max-height:calc(100dvh - 9rem); }
 .ann-members {
   border-top: 1px solid var(--line);
