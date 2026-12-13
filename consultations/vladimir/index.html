@@ -6,7 +6,9 @@
     <title>Владимир Борисович Езерский — Онлайн консультации AlfaGravity</title>
     <meta name="description" content="Создатель AlfaGravity. Реализация потенциала сознания. Осознанность, авторство жизни, образование, предпринимательство." />
     <link rel="stylesheet" href="../../styles.css?v=consultations-1" />
-    <link rel="stylesheet" href="../consultations.css?v=portraits-1" />
+    <link rel="stylesheet" href="../consultations.css?v=atlas-1" />
+    <link rel="stylesheet" href="../booking.css?v=1" />
+    <script defer src="../booking.js?v=1"></script>
   </head>
   <body class="consult-page">
     <header class="site-header consult-header">
@@ -27,9 +29,25 @@
       <div>
         <p class="consult-label">Онлайн консультации AlfaGravity</p>
         <h1>Владимир Борисович Езерский</h1>
-        <p class="person-role">Создатель AlfaGravity</p>
+        <p class="person-role">
+          <a class="atlas-link" href="../../atlas/" aria-label="Создатель AlfaGravity — открыть Атлас AlfaGravity" title="Открыть Атлас AlfaGravity">
+            Создатель AlfaGravity
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" />
+              <ellipse cx="12" cy="12" rx="4.2" ry="9.5" />
+              <path d="M2.5 12h19" />
+            </svg>
+          </a>
+        </p>
         <p>Реализация потенциала сознания</p>
         <p>Осознанность, авторство жизни, образование, предпринимательство.</p>
+        <button class="consult-link" type="button" id="book" data-consultant="vladimir" aria-haspopup="dialog" aria-controls="booking" hidden>
+          Записаться на консультацию
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M2 10h16m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <noscript><a class="consult-link" href="https://t.me/A_A_T_K_E">Записаться через Telegram</a></noscript>
       </div>
     </main>
   </body>
