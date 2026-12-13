@@ -962,9 +962,1327 @@
         #years button::after { top: calc(50% + .66rem); }
       }
     </style>
-    <link rel="stylesheet" href="./online.css?v=ag14-1" />
-    <script defer src="./covers.js?v=series-2"></script>
-    <script defer src="./online.js?v=ag14-1"></script>
+    <!-- atlas-online: begin (tools/build_atlas_online.py) -->
+    <style data-source="online.css">
+/* Маршрут по годовщинам. Обычные карточки и их выбранный год остаются на месте. */
+.atlas.is-online {
+  grid-template-rows: auto minmax(0, 1fr) !important;
+}
+.is-online :is(#trail, #event-detail, .timeline, .maplibregl-ctrl-top-right,
+    .place-anchor, .flight-marker, #atlas-status) { display: none !important; }
+.is-online .stage {
+  grid-template-rows: minmax(0, 1fr) !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+}
+.is-online .map-pane {
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at center, #1a3442, #0c1a22 52%, #081015 80%);
+}
+.is-online .map-pane::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .47;
+  background-image: radial-gradient(circle at 31% 15%, #becfd2 0.6px, transparent 1px),
+    radial-gradient(circle at 62% 54%, #e0be7e 0.7px, transparent 1.2px),
+    radial-gradient(circle at 25% 90%, #8eafbf 0.5px, transparent 1px);
+  background-size: 153px 203px, 263px 173px, 113px 131px;
+}
+.is-online .maplibregl-ctrl-bottom-right { z-index: 3; }
+#anniversaries {
+  --size: min(75cqw, 66cqh, 44rem);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+}
+#anniversaries h2, .orbit-caption {
+  position: absolute;
+  text-align: center;
+  text-wrap: balance;
+}
+#anniversaries h2 { top: max(1rem, 4cqh); font-size: clamp(1.4rem, 4cqw, 2.2rem); }
+.orbit-caption { bottom: max(2.3rem, 7cqh); color: var(--gold); font: italic 1.15rem Georgia, serif; }
+#orbit {
+  width: var(--size);
+  height: var(--size);
+  position: relative;
+  border-radius: 50%;
+  border: 1px solid #d3b57791;
+  box-shadow: inset 0 0 4rem #6fa4bd1c, 0 0 32px #c8eef210;
+}
+#orbit::before {
+  content: "";
+  position: absolute;
+  inset: 2.4%;
+  border-radius: 50%;
+  border: 1px dashed #ddc39038;
+}
+.anniversary {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: .15rem;
+  width: clamp(3.6rem, 11cqw, 5.25rem);
+  min-height: clamp(2.85rem, 8cqw, 3.8rem);
+  padding: .28rem .38rem;
+  border-radius: .9rem;
+  border: 1px solid #968158;
+  background: #101e23;
+  box-shadow: 0 3px 16px #0006;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.anniversary b { font-size: clamp(.9rem, 2.4cqw, 1.16rem); line-height: 1.1; }
+.anniversary span { color: var(--gold); font-size: .8rem; }
+.anniversary:enabled:hover { border-color: #ffe0aa; background: #263639; }
+.anniversary:disabled {
+  opacity: 1;
+  color: #acbdc5;
+  border: 1px dashed #80949c;
+  background: #0d1b23;
+  box-shadow: none;
+}
+.anniversary:disabled span { color: #9baeb6; }
+.orbit-key {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  display: flex;
+  align-items: center;
+  gap: .4em;
+  font-size: .83rem;
+  color: #acbdc5;
+}
+.orbit-key::before {
+  content: "";
+  width: 1.25em;
+  height: .92em;
+  border: 1px dashed #80949c;
+  border-radius: .3em;
+}
+#orbit:not(:has(:disabled)) + .orbit-key { display: none; }
+.anniversary[aria-pressed="true"] {
+  background: #efd090;
+  color: #211a0b;
+  border-color: #ffe4b0;
+  box-shadow: 0 0 0 .32rem #e0be7e28, 0 0 32px #e0be7e4d;
+}
+.anniversary[aria-pressed="true"] span { color: #493513; }
+/* Когда внешний стиль недоступен, встречи и архив остаются доступны. */
+.is-online:not(.earth-ready) #atlas-status {
+  display: block !important;
+  margin: 0;
+  width: min(31cqw, 35cqh);
+  font-size: clamp(.68rem, 2.8cqw, .97rem);
+  line-height: 1.28;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.is-online:not(.earth-ready) #atlas-status.is-error { font-size: 0; }
+.is-online:not(.earth-ready) #atlas-status.is-error::after {
+  content: "Карта недоступна";
+  font-size: clamp(.68rem, 2.8cqw, .97rem);
+}
+.ann-place {
+  width: .65rem;
+  height: .65rem;
+  background: #ffeac0;
+  border: 2px solid #785426;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px #e0be7e50;
+  pointer-events: none;
+}
+.ann-place > span {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  translate: -50%;
+  padding: .28rem .4rem;
+  border-radius: .35rem;
+  font: 600 .84rem system-ui, sans-serif;
+  color: #ffeac0;
+  background: #0b161df0;
+}
+.ann-place[data-side="right"] > span { top: 50%; left: 1.1rem; translate: 0 -50%; }
+.ann-place[data-side="left"] > span { top: 50%; left: -.48rem; translate: -100% -35%; }
+.ann-place[data-side="above"] > span { top: -.45rem; translate: -50% -100%; }
+#online-panel {
+  min-height: 0;
+  width: clamp(21rem, 35vw, 28rem);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+}
+#online-panel > header {
+  display: flex;
+  align-items: center;
+  padding: .4rem 1rem .4rem 1.35rem;
+  gap: .34rem;
+  border-bottom: 1px solid var(--line);
+}
+#edition { margin-right: auto; font-weight: 700; font-size: 1rem; color: var(--gold); letter-spacing: .04em; }
+#online-panel header button {
+  background: #1a282d;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+#online-panel header button:disabled { opacity: .32; }
+#online-panel header button:enabled:hover { color: var(--gold); border-color: var(--gold); }
+#online-story {
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  padding: 1.25rem 1.35rem max(1.5rem, env(safe-area-inset-bottom));
+  line-height: 1.52;
+  scrollbar-color: #526162 transparent;
+  outline-offset: -2px;
+}
+#online-story p { margin: 0 0 .85rem; }
+#online-story .ann-date { margin-bottom: .48rem; color: var(--muted); font-size: .87rem; }
+#online-title { font-size: clamp(1.65rem, 2.65vw, 2.18rem); text-wrap: balance; }
+#online-story .ann-format { margin: 1.1rem 0 .5rem; color: var(--muted); font-size: .92rem; }
+.ann-format + #online-title {
+  font-size: clamp(1.42rem, 2.1vw, 1.7rem);
+  line-height: 1.16;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1.1rem;
+}
+#online-story .ann-question { font: 1.31rem/1.28 Georgia,serif; color: #f4d59d; margin: .85rem 0 1.15rem; text-wrap: pretty; }
+/* Та же обложка в Атласе и на листе серии. */
+.ann-cover {
+  display: block;
+  border: 1px solid #bba67a55;
+  border-radius: .68rem;
+  overflow: hidden;
+  background: #09161f;
+}
+.ann-cover svg { width: 100%; display: block; }
+#online-story .ann-cover { margin-bottom: 1rem; }
+#online-story .ann-date { margin-top: .4rem; margin-bottom: .15rem; }
+.ann-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 .75rem;
+  border-bottom: 1px solid var(--line);
+}
+.ann-actions button {
+  display: inline-flex;
+  align-items:center;
+  gap:.48rem;
+  min-height: 44px;
+  padding: 0;
+  font-size: .89rem;
+  color: var(--gold);
+  border: none;
+  background: transparent;
+}
+.ann-actions button:hover { text-decoration: underline; text-underline-offset: .2em; }
+.ann-archive::before {
+  content:"";
+  width:.84rem;
+  height:.65rem;
+  border:1px solid currentColor;
+  border-radius:2px;
+  box-shadow: -3px 3px 0 -1px var(--panel), -3px 3px;
+}
+.ann-actions .ann-archive { margin-left: .25rem; }
+#online-story cite, .ann-credit {
+  display:block;
+  color:#b5c0bc;
+  font: normal .77rem/1.42 system-ui, sans-serif;
+  margin-top:.46rem;
+}
+.ann-credit { text-align:center; margin: .65rem 0 0; }
+.ann-questions { margin: 1.1rem 0; padding-inline-start: 1.15em; }
+.ann-questions li { padding-inline-start: .2em; text-wrap: pretty; }
+.ann-questions li::marker { color: var(--gold); }
+.ann-questions li + li { margin-top: .55rem; }
+.ann-actions a { padding: .7rem 0; font-size: .89rem; }
+.photo-dialog:has(.ann-credit) img { max-height:calc(100dvh - 9rem); }
+.ann-members {
+  border-top: 1px solid var(--line);
+  margin-top: 1.25rem;
+  scroll-margin-top: 1rem;
+}
+.ann-members h3 { margin:1rem 0 .55rem; font: 500 1.65rem/1.16 Georgia,serif; }
+.ann-members:focus { outline: none; }
+.ann-members:focus-visible { outline:1px solid var(--gold); outline-offset:4px; }
+.ann-partial { font-size:.88rem; color:var(--muted); }
+.ann-program { margin: .4rem 0 1rem; border-top: 1px solid var(--line); }
+.ann-program summary { cursor: pointer; color: var(--gold); font-weight: 600; padding: .8rem 0; }
+.ann-program ol { padding-left: 2rem; margin: 0 0 .9rem; }
+.ann-program li { padding: .18rem 0 .18rem .25rem; }
+.ann-program li::marker { color: var(--gold); font-variant-numeric: tabular-nums; }
+.ann-members ul {list-style:none; margin:0; padding:0;}
+.ann-members li + li {border-top:1px solid #37444788;}
+.ann-person { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:.8rem; padding:.63rem .12rem; }
+summary.ann-person { list-style:none; cursor:pointer; }
+summary.ann-person::-webkit-details-marker {display:none;}
+summary.ann-person::after {content:""; border:solid var(--gold); border-width:0 1.5px 1.5px 0; width:.46rem; height:.46rem; margin-right:.48rem; transform:rotate(45deg);}
+details[open] summary.ann-person::after {transform:rotate(225deg);}
+summary.ann-person:hover strong, details[open] .ann-person strong { color:var(--gold); }
+.ann-person strong {font-size:.97rem; font-weight:590;}
+.ann-person small { display:block; color:var(--muted); font-size:.85rem; }
+.ann-person-links { display:grid; padding:0 0 .55rem 3.75rem; font-size:.89rem; }
+.ann-person-links strong { font-size:.79rem; color:var(--muted); font-weight:500;}
+.ann-person-links a { display:flex; align-items:center; min-height:44px; padding:.45rem .2rem .45rem 0; }
+.ann-avatar {
+  width:2.75rem;
+  height:2.75rem;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(ellipse at top left, #33515a, #1a2d35);
+  border:1px solid #516168;
+  border-radius:50%;
+  overflow:hidden;
+  color:#ffe5b2;
+  font:500 .86rem/1 system-ui, sans-serif;
+}
+.ann-avatar img {display:block; width:100%; height:100%; object-fit:cover; object-position:50% 25%;}
+/* В кадре оставляем лицо и плечи, заголовок снимка остаётся за краем круга. */
+.ann-avatar img[src$="/kosenko.jpg"] { transform:scale(2.15) translateY(9%); }
+.ann-avatar img[src$="/ogiy.jpg"] { transform:scale(4) translate(8%, 34.5%); filter:brightness(1.85) contrast(.84) saturate(.8); }
+.ann-avatar img[src$="/sidlyarevich.jpg"] { transform:scale(1.78) translate(17%, -4%); }
+.ann-avatar img[src$="/izmaylova.jpg"] { transform:scale(1.92) translate(3%, 23%); }
+.ann-avatar img[src$="/bardina.png"] { transform:scale(1.46) translateY(10%); }
+.ann-avatar img[src$="/stryapko.png"] { transform:scale(1.2) translate(-1%, 3%); }
+.ann-avatar img[src$="/poshtar.png"] { transform:scale(1.15) translate(3%, 2%); }
+.ann-avatar img[src$="/filippova-poshtar.png"] { transform:scale(1.24) translate(1%, 8.5%); }
+.ann-avatar img[src$="/usova.png"] { transform:scale(1.24) translate(-2.5%, 2%); }
+.ann-avatar img[src$="/weltseele.png"] { object-position: 50% 0; }
+.ann-avatar img[src$="/potapova.png"] { transform:scale(1.28) translate(8%, 7%); }
+#online-story blockquote {
+  margin: 1.25rem 0;
+  padding-left: 1rem;
+  border-left: 2px solid #b89a65;
+  font: 1.13rem/1.36 Georgia, serif;
+  color: #fae3bc;
+}
+#online-story dl { display: grid; grid-template-columns: auto 1fr; gap: .45rem 1rem; font-size: .91rem; }
+#online-story dt { color: var(--gold); }
+#online-story dd { margin: 0; }
+#online-story a { color: var(--gold); text-underline-offset: .22rem; }
+.ann-geo, .ann-note { padding-top: .95rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
+.ann-geo h3 { color: var(--text); margin: 0 0 .36rem; font-size: 1rem; }
+#online-story .ann-countries {
+  grid-template-columns: 1fr auto;
+  gap: .35rem 1rem;
+  margin: .65rem 0 .95rem;
+}
+#online-story .ann-countries dt { color: var(--muted); }
+#online-story .ann-countries dd { color: var(--gold); font-variant-numeric: tabular-nums; }
+.ann-follow { margin-top: 1.05rem; display: grid; gap: .38rem; text-decoration: none; padding: .84rem 1rem; border: 1px solid #857458; border-radius: .65rem; }
+.ann-follow:hover { background: #263639; }
+.ann-follow span { font-size: .87rem; font-weight: 640; }
+.ann-follow strong { color: var(--text); font: 1.1rem/1.32 Georgia, serif; }
+@container (max-height: 36rem) or (max-width: 40rem) {
+  .is-online #atlas-map .maplibregl-ctrl-attrib { margin: 0 .2rem .2rem; font-size: 10px; line-height: 14px; }
+  .orbit-key { top: .45rem; bottom: auto; left: .6rem; font-size: .7rem; }
+  #anniversaries h2 { top: 2.1rem; }
+}
+@container (max-height: 36rem) or (max-width: 25rem) {
+  #anniversaries { --size: min(calc(100cqw - 5rem), calc(100cqh - 6.25rem)); }
+  #orbit { top: -16px; }
+  .is-online #atlas-map .maplibregl-canvas-container { position: relative; top: -16px; }
+  .anniversary { width: 3.5rem; border-radius: .65rem; min-height: 2.8rem; gap: .1rem; }
+  .anniversary b { font-size: .9rem; }
+  .anniversary span { font-size: .72rem; }
+  #anniversaries h2, .orbit-caption { display: none; }
+  .ann-place > span { font-size: .69rem; padding: .15rem .28rem; top: .8rem; }
+  .ann-place[data-side] { width: 7px; height: 7px; border-width: 1px; box-shadow: 0 0 0 2px #e0be7e50; }
+}
+@container (max-height: 27rem) or (max-width: 27rem) {
+  .ann-place[data-side] > span { display: none; }
+}
+@media (max-width: 55rem) and (orientation: portrait), (max-width: 34rem) {
+  .is-online .stage { grid-template-columns: minmax(0, 1fr) !important; }
+  .is-online .stage:has(#online-panel:not([hidden])) {
+    grid-template-rows: clamp(17.75rem, 40dvh, 25rem) minmax(0, 1fr) !important;
+  }
+  #online-panel { width: 100%; border-left: 0; border-top: 1px solid var(--line); }
+  #online-story .ann-cover { max-width:23rem; margin:0 auto .8rem; }
+  #online-panel > header { padding: .25rem .75rem .25rem 1rem; }
+  #online-story { padding: .85rem 1rem max(1.25rem, env(safe-area-inset-bottom)); font-size: .96rem; }
+  #online-story .ann-question { font-size: 1.21rem; margin: .66rem 0 .84rem; }
+}
+@media (max-width: 50rem) and (orientation: landscape) and (min-width: 34.01rem) {
+  #online-panel { width: min(48vw, 21rem); }
+  #online-panel > header { padding: .2rem .55rem; }
+  #online-story { padding: .8rem; }
+}
+@media (max-width: 30rem) {
+  .toolbar { padding: .46rem .7rem; }
+  .toolbar h1 { font-size: clamp(1.07rem, 4.8vw, 1.25rem); }
+  .modes button { font-size: .83rem; padding-inline: .43rem; }
+}
+@media (max-width: 22.5rem) {
+  .toolbar { padding-inline: .5rem; }
+  .modes { padding: .1rem; gap: 0; }
+  .modes button { font-size: .79rem; padding-inline: .32rem; }
+}
+
+@container (min-height: 32.01rem) and (max-width: 25rem) {
+  #anniversaries h2, .orbit-caption { display: block; }
+  #anniversaries h2 { font-size: 1.33rem; padding-inline: .4rem; }
+}
+@container (max-height: 19.5rem) or (max-width: 18rem) {
+  .anniversary { width: 3rem; min-height: 2.6rem; padding: .1rem; }
+  .anniversary b { font-size: .82rem; }
+  .anniversary span { font-size: .68rem; }
+}
+@container (max-height: 17rem) {
+  #anniversaries { --size: min(calc(100cqw - 4rem), calc(100cqh - 5.5rem)); }
+  .anniversary { width: 2.75rem; min-height: 2.35rem; }
+  .anniversary b { font-size: .78rem; }
+}
+@media (max-height: 31rem) {
+  .toolbar { padding-block: .24rem; }
+}
+@media (max-height: 28rem) and (max-width: 34rem) {
+  .is-online .stage:has(#online-panel:not([hidden])) {
+    grid-template-rows: minmax(0,1fr) !important;
+  }
+  .is-online .stage:has(#online-panel:not([hidden])) .map-pane { display: none; }
+}
+</style>
+    <script data-source="covers.js">
+// Десять годовщин. Каждая линия — один год AlfaGravity.
+function anniversaryCover(number) {
+  const cover = document.createElement('div');
+  cover.className = 'ann-cover';
+  const year = 2007 + number;
+  cover.setAttribute('role', 'img');
+  cover.setAttribute('aria-label', 'AlfaGravity · AG' + number + ' · ' + year);
+  // Наклон, размах, отношение полуосей, глубина волны, цвет света.
+  const editions = [
+    [-28, 104, .47, 24, '#72c8ca'], [-54, 154, .46, 8, '#8cafe4'],
+    [-11,  72, .61, 45, '#92ccb3'], [-32, 180, .32, 0, '#acace4'],
+    [ 31,  98, .48, 33, '#d9a382'], [-36, 122, .55, 18, '#5fcdd3'],
+    [-73, 164, .43, 11, '#96b1e9'], [ 19,  81, .58, 34, '#b0c9a2'],
+    [-58, 120, .33, 27, '#da9d8a'], [-20, 180, .60, 0, '#e1ba78']
+  ];
+  const [tilt, arc, ratio, drift, tone] = editions[number-10];
+  const ns = 'http://www.w3.org/2000/svg';
+  function add(parent, tag, attrs) {
+    const item = document.createElementNS(ns,tag);
+    for (const [k,v] of Object.entries(attrs)) item.setAttribute(k,v);
+    parent.append(item);
+    return item;
+  }
+  const svg = add(cover,'svg',{viewBox:'0 0 720 312',fill:'none','aria-hidden':'true'});
+  const defs = add(svg,'defs',{});
+  function gradient(id,colors,linear=false) {
+    const g = add(defs,linear?'linearGradient':'radialGradient',
+      {id:id+number,...(linear?{x1:0,y1:0,x2:1,y2:1}:{})});
+    colors.forEach(([offset,color,alpha])=>add(g,'stop',{offset,'stop-color':color,'stop-opacity':alpha}));
+    return 'url(#'+id+number+')';
+  }
+  const glow = gradient('air',[[0,tone,.36],[.52,tone,.12],[1,tone,0]]);
+  const gold = gradient('gold',[[0,'#fffdf5',1],[.25,'#ffcc7a',.55],[1,'#eda554',0]]);
+  const thread = gradient('thread',[[0,'#ffdb94',.96],[.36,'#fff0cf',.9],[.62,tone,.48],[1,tone,1]],true);
+  add(svg,'rect',{width:720,height:312,fill:'#09161f'});
+  add(svg,'circle',{cx:529,cy:158,r:332,fill:glow});
+  add(svg,'circle',{cx:45,cy:358,r:364,fill:glow,opacity:.44});
+  const sky = add(svg,'g',{fill:'#fff2cc'});
+  for(let i=1;i<124;i++) {
+    const x=(i*283.5 + Math.cos(i)*71+720)%720;
+    if(x<300 && i%4)continue;
+    add(sky,'circle',{cx:x,cy:(i*77+Math.sin(i*17)*35+312)%312,r:i%7?.85:1.5,opacity:.2+(i%6)*.095});
+  }
+  const center = add(svg,'g',{transform:'translate(524 156)'});
+  for(const r of [140,181,216])add(center,'circle',{r,stroke:'#ebd6a9','stroke-opacity':.23,'stroke-width':1,'stroke-dasharray':r===181?'3 7':'none'});
+  const curves = add(center,'g',{transform:'rotate('+tilt+')'});
+  for(let i=0;i<number;i++) {
+    const t=i/(number-1)-.5;
+    const angle=(arc===180 ? arc*(number-1)/number : arc)*t;
+    add(curves,'ellipse',{transform:'rotate('+angle+')',cx:drift*Math.sin(t*Math.PI),cy:0,
+      rx:166-Math.cos(t*2*Math.PI)*9,ry:ratio*154+9*Math.cos(2*Math.PI*t),
+      stroke:thread,'stroke-width':i===0||i===number-1?2.6:1.55});
+  }
+  const orbit=add(center,'g',{transform:'rotate(-19)'});
+  add(orbit,'ellipse',{rx:308,ry:87,stroke:'#ffe5ab','stroke-width':1.2,'stroke-opacity':.52});
+  const offset=(number-10)*Math.PI*2/10;
+  for(let i=0;i<10;i++){
+    const a=i*Math.PI*2/10-Math.PI/2;
+    add(center,'circle',{cx:140*Math.cos(a),cy:140*Math.sin(a),r:2.6,fill:'#fde4ae',opacity:.78});
+  }
+  const lights = [[0,0,34,5],[140*Math.sin(offset),-140*Math.cos(offset),16,5]];
+  for(const [cx,cy,r,dot] of lights){
+    add(center,'circle',{cx,cy,r,fill:gold});
+    add(center,'circle',{cx,cy,r:dot,fill:'#fff6d6'});
+  }
+  add(center,'path',{d:'M-47 0L0 -1.6L47 0L0 1.6ZM0 -47L1.6 0L0 47L-1.6 0Z',fill:'#ffedc2'});
+  const type = add(svg,'g',{transform:'translate(39 0)',fill:'#edd3a0','font-family':'system-ui,sans-serif'});
+  add(type,'text',{y:68,'font-size':18,'font-weight':600,'letter-spacing':4.5}).textContent='ALFAGRAVITY';
+  add(type,'text',{x:-4,y:188,fill:'#fff1d5','font-family':'Georgia,serif','font-size':109,'letter-spacing':-5}).textContent='AG'+number;
+  add(type,'line',{x1:2,y1:240,x2:63,y2:240,stroke:'#eac584','stroke-width':1.8});
+  add(type,'text',{x:82,y:249,'font-size':26,'letter-spacing':5,'font-weight':500}).textContent=year;
+  return cover;
+}
+</script>
+    <script data-source="online.js">
+function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMotion, getMap, getPlaceId, onReturn }) {
+  const editions = [
+    {
+      id: "ag10", year: 2017, date: "17 октября — 9 ноября 2017", format: "Skype",
+      title: "OmegaGravity",
+      question: "Что останется от AlfaGravity, если убрать верёвки?",
+      image: "Приглашение на юбилейный курс OmegaGravity за 10 евро", posted: "13 октября 2017",
+      text: [
+        "13 октября AlfaGravity исполнилось десять лет. Владимир Езерский предложил десяти людям пройти курс за 10 евро каждому. Было ещё одно условие — рассказать историю своего знакомства с AlfaGravity.",
+        "Приглашением воспользовались восемь человек. Вместе с ними курс осваивала Тиша Когай-Езерская. Она же помогала Владимиру его проводить.",
+        "Первую встречу назначили на 17 октября, на шесть утра. Участникам предстояло услышать собственную речь. Где я делаю паузу? Когда начинаю додумывать за собеседника то, чего он не сказал?",
+        "Три дня в Skype и ещё 21 день практики. Утром — задание. Вечером — рассказ о том, что получилось. 9 ноября уже обсуждали результаты экзамена."
+      ],
+      quote: "«AlfaGravity — ориентация тела в гравитационном поле. OmegaGravity — ориентация внимания в вербальном поле».",
+      credit: "Владимир Езерский, 15 ноября 2017 года",
+      // Координаты служат для подписей стран на глобусе.
+      countries: [
+        { name: "Украина", count: 7, center: [30.4, 49.25], side: "right" },
+        { name: "Италия", count: 1, center: [12.5, 42.5], side: "left" },
+        { name: "Норвегия", count: 1, center: [10, 62], side: "above" }
+      ],
+      related: ["khmelnytskyi-etagravi", "Хмельницкий · ЭтаГрави, 2016"]
+    },
+    {
+      id: "ag11", year: 2018, date: "С 24 октября 2018", format: "11 вечеров · Skype",
+      title: "11 секретов AlfaGravity",
+      question: "Чем сложность отличается от сложенности?",
+      image: "Афиша «11 лет, 11 часов, 11 ключей, 11 человек»", posted: "22 октября 2018",
+      text: [
+        "На третий вечер Владимир Езерский предложил разобраться, почему он называет AlfaGravity «сложенной практикой». А начал с простоты.",
+        "13 октября AlfaGravity исполнилось одиннадцать лет. В праздничном приглашении — одиннадцать мест на одиннадцать вечеров в Skype. Время выбрали вместе — с десяти до одиннадцати по Киеву. Один вечер — один секрет.",
+        "Второй вечер Владимир отвёл сандалиям AlfaGravity. Четвёртый — плавности. А пятый — незнанию. Как среди множества чужих вопросов услышать свой?"
+      ],
+      quote: "«Уделяя много внимания одному делу, начинаешь различать нюансы, которые не различить при первых встречах».",
+      credit: "Владимир Езерский, 17 октября 2018 года",
+      countries: [
+        { name: "Украина", count: 4, center: [30.4, 49.25], side: "below" },
+        { name: "Россия", count: 2, center: [58, 57], side: "right" },
+        { name: "Германия", count: 1, center: [10.4, 51.1], side: "left" }
+      ]
+    },
+    {
+      id: "ag12", year: 2019, date: "13–24 октября 2019", format: "Skype",
+      title: "5-ти мерное общение",
+      question: "Где у времени ноги?",
+      image: "Полёт в подвесах AlfaGravity из приглашения к двенадцатилетию", posted: "11 октября 2019",
+      text: [
+        "С таким заданием закончилась первая встреча на курсе Владимира Езерского.",
+        "В приглашении в графе «Место» стояло «3-я Планета от Солнца». 13 октября, в двенадцатый день рождения AlfaGravity, в Skype собрались семеро. У каждого было пять минут на рассказ о себе. Кто ты? С чем хочешь выйти из этих двенадцати дней?",
+        "На третий день Владимир предложил читать слова в обе стороны. Попробуй со словом «сон». Буквы те же. А что ты теперь видишь?",
+        "Через восемь дней после первой встречи Владимир вернулся к вопросу о времени."
+      ],
+      quote: "«От чего зависит то, сколько у человека времени своего?»",
+      credit: "Владимир Езерский, 21 октября 2019 года",
+      end: "Всего в курсе участвовали восемь человек. 24 октября они поделились впечатлениями. Через три дня в группе появилось ещё одно задание. На него Владимир отвёл вдвое больше времени, чем длился сам курс, — 24 дня.",
+      countries: [
+        { name: "Украина", count: 4, center: [33.3, 50.25], side: "right" },
+        { name: "Молдова", count: 3, center: [28.5, 46.65], side: "below" },
+        { name: "Австрия", count: 1, center: [14.5, 47.5], side: "left" }
+      ]
+    },
+    {
+      id: "ag13", year: 2020, date: "С 13 октября 2020", format: "13 дней · Zoom",
+      title: "Предельные смыслы AG",
+      question: "«Он говорит». А что именно он делает?",
+      image: "Афиша «Предельные смыслы #AG» к тринадцатилетию AlfaGravity", posted: "13 сентября 2020",
+      archiveFile: "ag13-poster.jpg",
+      text: [
+        "Попробуй пересказать вчерашний разговор, ни разу не произнеся «он говорит». Он просил? Обещал? Предупреждал? А может, впервые решился признаться?",
+        "В первый день курса Владимир Езерский предложил участникам заметить, сколько разных действий в общении мы называем одним словом.",
+        "А что происходит после полёта? Ты снимаешь сандалии, встаёшь на пол. Друг спрашивает, как тебе. Ты отвечаешь «здорово». А что именно ты сейчас чувствуешь?",
+        "В основу курса легла книга Владимира «Предназначение человека». Утром группа встречалась онлайн. Каждый получал «тотем» — задание на день. Вечером под записью встречи можно было рассказать, что удалось заметить."
+      ],
+      quote: "«Как мне это развидеть?»",
+      credit: "Вопрос четвёртого утра, 16 октября 2020 года",
+      end: "Владимир предложил сменить точку обзора. Подняться выше или погрузиться глубже. Что ты видишь теперь?",
+      program: [
+        "Терра инкогнито", "Ход конём", "Юпитер, ты сердишься!", "Жребий брошен",
+        "С открытым забралом", "И опыт, сын ошибок трудных", "Совершенствую совершенное",
+        "Используй то, что под рукою, и не ищи себе другое",
+        "Мастерство – это когда «что» и «как» приходят одновременно",
+        "Выигрыш – выигрыш – выигрыш – выигрыш", "Так проходит слава",
+        "Всё невидимое и видимое", "Единство четырёх"
+      ],
+      countries: [
+        { name: "Украина", count: 3, center: [33.3, 50.25], side: "right" },
+        { name: "Молдова", count: 2, center: [28.5, 46.65], side: "below" },
+        { name: "Норвегия", count: 1, center: [10, 62], side: "above" }
+      ],
+      partial: true
+    },
+    {
+      id: "ag14", year: 2021,
+      title: "Магия искусства движения тела в условиях онлайна",
+      question: "Как за 36 дней передать другому то, что сам осваивал 14 лет?",
+      invitation: "К 14-летию AlfaGravity Владимир Езерский запланировал курс для 4 участников.",
+      format: "Формат: 36-суточный когнитивный апгрейд",
+      image: "Полёт из приглашения к четырнадцатилетию AlfaGravity", posted: "6 октября 2021",
+      text: [
+        "Как во время сна очутиться в вечности и прожить 40 раз, 40 лет своей жизни???",
+        "это и не только на 14-летие #AlfaGravity",
+        { questions: [
+          "Как уйти от КПД Мозга в жалкие 5 процентов?",
+          "Как во время сна на паровозе объездить весь мир — не вылезая из сна?"
+        ] },
+        "Это легко делает ваш алгорифм познания / когнитивная режиссура реальности.",
+        "Люди создают роботов, которыми делают людей био-работами",
+        { questions: [
+          "Автоматы — люди нужны и важны, но вы хотите ими быть?",
+          "Быть может вы желаете это своим детям?"
+        ] }
+      ],
+      last: "Практики Езерского очень опасный когнитивный меч."
+    }
+  ];
+
+  const byId = id => document.getElementById(id);
+  const atlas = mapElement.closest(".atlas");
+  const toggle = byId("online-mode");
+  const scene = byId("anniversaries");
+  const orbit = byId("orbit");
+  const panel = byId("online-panel");
+  const story = byId("online-story");
+  const prev = byId("online-prev");
+  const next = byId("online-next");
+  const close = byId("online-close");
+  let current = -1;
+  let saved = null;
+  const pins = [];
+  let size = 0;
+  const active = () => saved !== null;
+  const hashFor = i => "#" + (editions[i]?.id ?? "online");
+  const replaceHash = hash => history.replaceState(history.state, "", location.pathname + location.search + hash);
+
+  function element(tag, value, cls) {
+    const el = document.createElement(tag);
+    if (value) el.textContent = value;
+    if (cls) el.className = cls;
+    return el;
+  }
+
+  // Положение задаёт номер годовщины. Новая карточка займёт своё место без сдвига остальных.
+  const first = 10, last = 19;
+  const points = [];
+  for (let number = first; number <= last; number++) {
+    const id = "ag" + number;
+    const i = editions.findIndex(entry => entry.id === id);
+    const entry = editions[i];
+    const year = entry?.year ?? 2007 + number;
+    const point = element("button", "", "anniversary");
+    point.type = "button";
+    if (entry) {
+      points[i] = point;
+      point.setAttribute("aria-controls", "online-panel");
+      point.addEventListener("click", () => show(i));
+    } else {
+      point.disabled = true;
+      point.title = "Карточка готовится";
+    }
+    point.setAttribute("aria-label", id.toUpperCase() + " · " + year + " · " + (entry?.title ?? point.title));
+    point.append(element("b", id.toUpperCase()), element("span", year));
+    const angle = 2 * Math.PI * (number - first) / (last - first + 1) - Math.PI / 2;
+    point.style.left = (50 + Math.cos(angle) * 50) + "%";
+    point.style.top = (50 + Math.sin(angle) * 50) + "%";
+    orbit.append(point);
+  }
+
+  const roster = {
+    "people": {
+      "tisha": {
+        "name": "Тиша Когай-Езерская",
+        "avatar": "../consultations/tisha/portrait.jpg",
+        "links": [
+          {
+            "anchor": "ag10",
+            "year": "2017",
+            "title": "AG10 · OmegaGravity"
+          },
+          {
+            "anchor": "ag11",
+            "year": "2018",
+            "title": "AG11 · 11 секретов AlfaGravity"
+          },
+          {
+            "anchor": "ag12",
+            "year": "2019",
+            "title": "AG12 · 5-ти мерное общение"
+          },
+          {
+            "anchor": "ag13",
+            "year": "2020",
+            "title": "AG13 · Предельные смыслы AG"
+          }
+        ]
+      },
+      "havryliuk": {
+        "name": "Вадим Гаврилюк",
+        "avatar": "assets/portraits/havryliuk.png",
+        "links": [
+          {
+            "anchor": "odesa-course",
+            "year": "2016",
+            "title": "Третий курс инструкторов AlfaGravity в Одессе"
+          },
+          {
+            "anchor": "khmelnytskyi-etagravi",
+            "year": "2016",
+            "title": "Рождение EtaGravi"
+          },
+          {
+            "anchor": "odesa-ristalishche",
+            "year": "2016",
+            "title": "Четвёртый курс инструкторов AlfaGravity. «Ристалище»"
+          },
+          {
+            "anchor": "khmelnytskyi-iotagravi",
+            "year": "2016",
+            "title": "Рождение IotaGravi"
+          }
+        ]
+      },
+      "homeniuk": {
+        "name": "Алёна Гоменюк",
+        "avatar": "assets/portraits/homeniuk.png",
+        "links": []
+      },
+      "velko": {
+        "name": "Екатерина Велько",
+        "avatar": "assets/portraits/velko.png",
+        "links": []
+      },
+      "tovkach": {
+        "name": "Виктория Товкач",
+        "avatar": "assets/portraits/tovkach.png",
+        "links": [
+          {
+            "anchor": "ag10",
+            "year": "2017",
+            "title": "AG10 · OmegaGravity"
+          },
+          {
+            "anchor": "ag11",
+            "year": "2018",
+            "title": "AG11 · 11 секретов AlfaGravity"
+          },
+          {
+            "anchor": "ag12",
+            "year": "2019",
+            "title": "AG12 · 5-ти мерное общение"
+          },
+          {
+            "anchor": "ag13",
+            "year": "2020",
+            "title": "AG13 · Предельные смыслы AG"
+          }
+        ]
+      },
+      "ogiy": {
+        "name": "Наталья Огий",
+        "avatar": "assets/portraits/ogiy.jpg",
+        "links": [
+          {
+            "anchor": "ag10",
+            "year": "2017",
+            "title": "AG10 · OmegaGravity"
+          },
+          {
+            "anchor": "ag11",
+            "year": "2018",
+            "title": "AG11 · 11 секретов AlfaGravity"
+          },
+          {
+            "anchor": "ag12",
+            "year": "2019",
+            "title": "AG12 · 5-ти мерное общение"
+          }
+        ]
+      },
+      "kosenko": {
+        "name": "Оля Косенко",
+        "avatar": "assets/portraits/kosenko.jpg",
+        "links": []
+      },
+      "bes": {
+        "name": "Evgeniia Bes",
+        "avatar": "assets/portraits/bes.png",
+        "links": []
+      },
+      "johansen": {
+        "name": "Marina Johansen",
+        "avatar": "assets/portraits/johansen.png",
+        "links": [
+          {
+            "anchor": "ag10",
+            "year": "2017",
+            "title": "AG10 · OmegaGravity"
+          },
+          {
+            "anchor": "ag13",
+            "year": "2020",
+            "title": "AG13 · Предельные смыслы AG"
+          }
+        ]
+      },
+      "sidlyarevich": {
+        "name": "Ирина Сидляревич",
+        "avatar": "assets/portraits/sidlyarevich.jpg",
+        "links": []
+      },
+      "izmaylova": {
+        "name": "Мария Измайлова",
+        "avatar": "assets/portraits/izmaylova.jpg",
+        "links": []
+      },
+      "bardina": {
+        "name": "Ольга Бардина",
+        "avatar": "assets/portraits/bardina.png",
+        "links": [
+          {
+            "anchor": "moscow-course",
+            "year": "2016",
+            "title": "Первый курс инструкторов AlfaGravity в Москве"
+          },
+          {
+            "anchor": "ag11",
+            "year": "2018",
+            "title": "AG11 · 11 секретов AlfaGravity"
+          }
+        ]
+      },
+      "hoffmann": {
+        "name": "Артур Хоффманн",
+        "avatar": "assets/portraits/hoffmann.png",
+        "links": []
+      },
+      "poshtar": {
+        "name": "Дмитрий Поштар",
+        "avatar": "assets/portraits/poshtar.png",
+        "links": [
+          {
+            "anchor": "ag12",
+            "year": "2019",
+            "title": "AG12 · 5-ти мерное общение"
+          },
+          {
+            "anchor": "ag13",
+            "year": "2020",
+            "title": "AG13 · Предельные смыслы AG"
+          }
+        ]
+      },
+      "stryapko": {
+        "name": "Александр Стряпко",
+        "avatar": "assets/portraits/stryapko.png",
+        "links": [
+          {
+            "anchor": "ag12",
+            "year": "2019",
+            "title": "AG12 · 5-ти мерное общение"
+          }
+        ]
+      },
+      "weltseele": {
+        "name": "Милана Дек",
+        "avatar": "assets/portraits/weltseele.png",
+        "links": [
+          {
+            "anchor": "ag12",
+            "year": "2019",
+            "title": "AG12 · 5-ти мерное общение"
+          }
+        ]
+      },
+      "usova": {
+        "name": "Наталия Усова",
+        "avatar": "assets/portraits/usova.png",
+        "links": [
+          {
+            "anchor": "ag12",
+            "year": "2019",
+            "title": "AG12 · 5-ти мерное общение"
+          }
+        ]
+      },
+      "filippova-poshtar": {
+        "name": "Светлана Филиппова-Поштар",
+        "avatar": "assets/portraits/filippova-poshtar.png",
+        "links": [
+          {
+            "anchor": "ag12",
+            "year": "2019",
+            "title": "AG12 · 5-ти мерное общение"
+          },
+          {
+            "anchor": "ag13",
+            "year": "2020",
+            "title": "AG13 · Предельные смыслы AG"
+          }
+        ]
+      },
+      "potapova": {
+        "name": "Марина Потапова",
+        "avatar": "assets/portraits/potapova.png",
+        "links": [
+          {
+            "anchor": "ag13",
+            "year": "2020",
+            "title": "AG13 · Предельные смыслы AG"
+          }
+        ]
+      }
+    },
+    "courses": {
+      "ag10": {
+        "complete": true,
+        "members": [
+          {
+            "id": "tisha",
+            "country": "UA"
+          },
+          {
+            "id": "havryliuk",
+            "country": "UA"
+          },
+          {
+            "id": "homeniuk",
+            "country": "UA"
+          },
+          {
+            "id": "velko",
+            "country": "UA"
+          },
+          {
+            "id": "tovkach",
+            "country": "UA"
+          },
+          {
+            "id": "ogiy",
+            "country": "UA"
+          },
+          {
+            "id": "kosenko",
+            "country": "UA"
+          },
+          {
+            "id": "bes",
+            "country": "IT"
+          },
+          {
+            "id": "johansen",
+            "country": "NO"
+          }
+        ]
+      },
+      "ag11": {
+        "complete": true,
+        "members": [
+          {
+            "id": "tisha",
+            "country": "UA"
+          },
+          {
+            "id": "tovkach",
+            "country": "UA"
+          },
+          {
+            "id": "ogiy",
+            "country": "UA"
+          },
+          {
+            "id": "sidlyarevich",
+            "country": "UA"
+          },
+          {
+            "id": "izmaylova",
+            "country": "RU"
+          },
+          {
+            "id": "bardina",
+            "country": "RU"
+          },
+          {
+            "id": "hoffmann",
+            "country": "DE"
+          }
+        ]
+      },
+      "ag12": {
+        "complete": true,
+        "members": [
+          {
+            "id": "tisha",
+            "country": "UA"
+          },
+          {
+            "id": "poshtar",
+            "country": "MD"
+          },
+          {
+            "id": "tovkach",
+            "country": "UA"
+          },
+          {
+            "id": "stryapko",
+            "country": "MD"
+          },
+          {
+            "id": "weltseele",
+            "country": "AT"
+          },
+          {
+            "id": "usova",
+            "country": "UA"
+          },
+          {
+            "id": "filippova-poshtar",
+            "country": "MD"
+          },
+          {
+            "id": "ogiy",
+            "country": "UA"
+          }
+        ]
+      },
+      "ag13": {
+        "complete": false,
+        "members": [
+          {
+            "id": "tisha",
+            "country": "UA"
+          },
+          {
+            "id": "potapova",
+            "country": "UA"
+          },
+          {
+            "id": "tovkach",
+            "country": "UA"
+          },
+          {
+            "id": "johansen",
+            "country": "NO"
+          },
+          {
+            "id": "poshtar",
+            "country": "MD"
+          },
+          {
+            "id": "filippova-poshtar",
+            "country": "MD"
+          }
+        ]
+      }
+    }
+  };
+  const countryNames = new Intl.DisplayNames('ru', {type:'region'});
+
+  function participant(member, person, currentId) {
+    const row = element("li");
+    const links = person.links.filter(link => link.anchor !== currentId &&
+      (editions.some(item => item.id === link.anchor) || byId(link.anchor)));
+    const details = links.length ? element("details") : null;
+    const head = element(details ? "summary" : "div", "", "ann-person");
+    const initials = person.name.split(/\s+/).slice(0, 2).map(word => word[0]).join("");
+    const avatar = element("span", initials, "ann-avatar");
+    avatar.setAttribute("aria-hidden", "true");
+    if (person.avatar) {
+      const img = element("img");
+      img.alt = "";
+      img.addEventListener("load", () => avatar.replaceChildren(img), {once: true});
+      img.src = person.avatar;
+    }
+    const label = element("span");
+    label.append(element("strong", person.name));
+    if (member.country) label.append(element("small", countryNames.of(member.country)));
+    head.append(avatar, label);
+    if (details) {
+      head.title = "Другие события";
+      const more = element("div", "", "ann-person-links");
+      more.append(element("strong", "Другие события"));
+      for (const link of links) {
+        const target = element("a", link.year + " · " + link.title);
+        target.href = "#" + link.anchor;
+        more.append(target);
+      }
+      details.append(head, more);
+      row.append(details);
+    } else row.append(head);
+    return row;
+  }
+
+  function showParticipants(entry, destination, shortcut) {
+    const group = roster.courses[entry.id];
+    if (!group?.members.length || !destination.isConnected) return;
+    const block = element("section", "", "ann-members");
+    block.tabIndex = -1;
+    block.setAttribute("aria-label", "Участники");
+    const participantHeading = group.complete ? "Участники · " + group.members.length : "Участники";
+    block.append(element("h3", participantHeading));
+    if (!group.complete) {
+      block.append(element("p", "Список может быть неполным.", "ann-partial"));
+    }
+    const list = element("ul");
+    for (const member of group.members) {
+      list.append(participant(member, roster.people[member.id], entry.id));
+    }
+    block.append(list);
+    destination.append(block);
+    shortcut.hidden = false;
+    shortcut.addEventListener("click", () => {
+      block.focus({preventScroll:true});
+      block.scrollIntoView({block:"start", behavior:reducedMotion.matches ? "instant" : "smooth"});
+    });
+  }
+
+  function renderStory(entry) {
+    byId("edition").textContent = entry.id.toUpperCase() + "  ·  " + entry.year;
+    prev.hidden = next.hidden = editions.length === 1;
+    prev.disabled = current === 0;
+    next.disabled = current === editions.length - 1;
+    const title = element("h2", entry.invitation ? "«" + entry.title + "»." : entry.title);
+    title.id = "online-title";
+    const question = element("p", entry.question, "ann-question");
+    const cover = anniversaryCover(Number(entry.id.slice(2)));
+    const actions = element("div", "", "ann-actions");
+    const archive = element("button", "Из архива", "ann-archive");
+    archive.type = "button";
+    archive.title = entry.image + " · " + entry.posted;
+    archive.setAttribute("aria-haspopup", "dialog");
+    archive.addEventListener("click", () => {
+      enlargedPhoto.src = "assets/online/" + (entry.archiveFile ?? entry.id + ".jpg");
+      enlargedPhoto.alt = entry.image;
+      const credit = element("p", "Из архива Владимира Езерского · " + entry.posted, "ann-credit");
+      photo.append(credit);
+      photo.addEventListener("close", () => credit.remove(), {once:true});
+      photo.showModal();
+    });
+    const shortcut = element("button", "Участники ↓", "ann-skip");
+    shortcut.type = "button";
+    shortcut.hidden = true;
+    actions.append(archive, shortcut);
+    story.replaceChildren(cover);
+    if (entry.invitation) {
+      story.append(question, element("p", entry.invitation), element("p", entry.format, "ann-format"), title);
+    } else {
+      story.append(title, element("p", entry.date + "  ·  " + entry.format, "ann-date"), actions, question);
+    }
+    for (const block of entry.text) {
+      if (typeof block === "string") {
+        story.append(element("p", block));
+      } else if (block.questions) {
+        const list = element("ul", "", "ann-questions");
+        for (const item of block.questions) list.append(element("li", item));
+        story.append(list);
+      }
+    }
+    if (entry.quote) {
+      const quote = element("blockquote", entry.quote);
+      quote.append(element("cite", entry.credit));
+      story.append(quote);
+    }
+    if (entry.end) story.append(element("p", entry.end));
+    if (entry.program) {
+      const program = element("details", "", "ann-program");
+      const titles = element("ol");
+      for (const topic of entry.program) titles.append(element("li", topic));
+      program.append(element("summary", "Программа всех " + entry.program.length + " дней"), titles);
+      story.append(program);
+    }
+    if (entry.last) story.append(element("p", entry.last, "ann-question"));
+    if (entry.countries || entry.geography) {
+      const geo = element("section", "", "ann-geo");
+      if (entry.countries) {
+        const total = entry.countries.reduce((sum, country) => sum + country.count, 0);
+        const list = element("dl", "", "ann-countries");
+        for (const country of entry.countries) {
+          list.append(element("dt", country.name), element("dd", country.count));
+        }
+        const plural = new Intl.PluralRules("ru");
+        const people = {one: "участник", few: "участника", many: "участников"};
+        const n = entry.countries.length;
+        const heading = total + " " + people[plural.select(total)] + " из " + n +
+          (plural.select(n) === "one" ? " страны" : " стран");
+        geo.append(element("h3", entry.partial ? "В рабочем списке · " + total + " имён из " + n + " стран" : heading), list);
+      } else {
+        geo.append(element("h3", "География участников"), element("p", entry.geography));
+      }
+      if (entry.related) {
+        const link = element("a", entry.related[1] + " ↗");
+        link.href = "#" + entry.related[0];
+        geo.append(link);
+      }
+      story.append(geo);
+    }
+    showParticipants(entry, story, shortcut);
+    const following = editions[current + 1];
+    const link = element("a");
+    const label = following ? following.id.toUpperCase() + " · " + following.year + " →" : "К началу · 13 октября 2007 →";
+    link.href = following ? "#" + following.id : "#first-flight";
+    if (entry.invitation) {
+      link.textContent = label;
+      actions.append(link);
+      story.append(actions);
+    } else {
+      link.className = "ann-follow";
+      link.append(element("span", label), element("strong", following ? following.question : "Первый полёт AlfaGravity"));
+      story.append(link);
+    }
+    story.scrollTop = 0;
+  }
+
+  function clearPins() {
+    for (const pin of pins) pin.remove();
+    pins.length = 0;
+  }
+
+  function locate() {
+    clearPins();
+    const entry = editions[current];
+    const map = getMap();
+    if (!entry || !map) return;
+    for (const place of entry.countries ?? (entry.city ? [entry.city] : [])) {
+      const mark = element("span", "", "ann-place");
+      if (place.side) mark.dataset.side = place.side;
+      mark.title = place.country ? place.name + ", " + place.country : place.name + " · " + place.count;
+      mark.setAttribute("role", "img");
+      mark.setAttribute("aria-label", mark.title);
+      mark.append(element("span", place.name));
+      pins.push(new maplibregl.Marker({element: mark, subpixelPositioning: true, opacityWhenCovered: 0})
+        .setLngLat(place.center).addTo(map));
+    }
+  }
+
+  // Один глобус для обоих режимов. На орбите меняется размер Земли, а не координаты событий.
+  function fit(animate = false) {
+    if (!active()) return;
+    const map = getMap();
+    if (!map || !saved.camera) return;
+    const diameter = Math.max(72, orbit.clientWidth - Math.round(points[0].getBoundingClientRect().width) - 20);
+    map.resize();
+    if (diameter === size && !animate) return;
+    size = diameter;
+    const options = {
+      center: animate ? [28, 32] : map.getCenter(), bearing: 0, pitch: 0,
+      zoom: Math.log2(diameter / 172),
+      duration: animate && !reducedMotion.matches ? 740 : 0
+    };
+    map.stop().easeTo(options, {atlasMove: true});
+  }
+
+  function mapReady() {
+    const map = getMap();
+    if (!active() || !map || saved.camera) return;
+    map.stop();
+    saved.camera = {center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing()};
+    saved.minZoom = map.getMinZoom();
+    saved.handlers = [map.scrollZoom, map.boxZoom, map.keyboard, map.doubleClickZoom,
+      map.touchZoomRotate, map.touchPitch, map.dragRotate].filter(h => h?.isEnabled());
+    for (const h of saved.handlers) h.disable();
+    atlas.classList.add("earth-ready");
+    map.setProjection({type:"globe"});
+    map.setMinZoom(-2);
+    fit(true);
+    locate();
+  }
+
+  function show(i) {
+    const entering = !active();
+    if (entering) {
+      const projection = modes.find(b => b.getAttribute("aria-pressed") === "true").dataset.projection;
+      const placeId = getPlaceId();
+      saved = {projection, hash: placeId ? "#" + placeId : ""};
+      document.querySelectorAll("#event-detail video").forEach(v => v.pause());
+      atlas.classList.add("is-online");
+      scene.hidden = false;
+      toggle.setAttribute("aria-pressed", "true");
+      for (const b of modes) {
+        b.setAttribute("aria-pressed", "false");
+        b.disabled = false;
+      }
+    }
+    const previous = current;
+    current = i;
+    points.forEach((p, j) => p.setAttribute("aria-pressed", String(j === i)));
+    panel.hidden = !editions[i];
+    if (editions[i]) {
+      const focusStory = story.contains(document.activeElement);
+      renderStory(editions[i]);
+      if (focusStory || (document.activeElement === next && next.disabled) || (document.activeElement === prev && prev.disabled)) story.focus({preventScroll:true});
+    } else {
+      points[previous]?.focus({preventScroll:true});
+    }
+    if (location.hash !== hashFor(i)) replaceHash(hashFor(i));
+    if (entering) mapReady();
+    else {
+      fit();
+      locate();
+    }
+  }
+
+  function exit(projection = saved.projection, restoreHash = true) {
+    const map = getMap();
+    clearPins();
+    scene.hidden = panel.hidden = true;
+    atlas.classList.remove("is-online", "earth-ready");
+    toggle.setAttribute("aria-pressed", "false");
+    for (const b of modes) {
+      b.disabled = !map;
+      b.setAttribute("aria-pressed", String(b.dataset.projection === projection));
+    }
+    if (map && saved.camera) {
+      map.stop().resize().setProjection({type:projection});
+      map.jumpTo(saved.camera, {atlasMove:true});
+      map.setMinZoom(saved.minZoom);
+      for (const h of saved.handlers) h.enable();
+    }
+    if (restoreHash) replaceHash(saved.hash);
+    saved = null;
+    current = -1;
+    size = 0;
+    onReturn();
+  }
+
+  function isOnlineHash(hash) {
+    return hash === "#online" || editions.some(entry => "#" + entry.id === hash);
+  }
+  function route(hash) {
+    if (isOnlineHash(hash)) {
+      show(editions.findIndex(entry => "#" + entry.id === hash));
+      return true;
+    }
+    if (active()) exit(saved.projection, false);
+    return false;
+  }
+
+  new ResizeObserver(() => fit()).observe(orbit);
+  toggle.addEventListener("click", () => { if (!active()) show(0); });
+  close.addEventListener("click", () => show(-1));
+  prev.addEventListener("click", () => show(current - 1));
+  next.addEventListener("click", () => show(current + 1));
+  return {
+    get active() { return active(); },
+    back: () => current >= 0 ? show(-1) : exit(),
+    route, exit, mapReady
+  };
+}
+</script>
+    <!-- atlas-online: end -->
   </head>
   <body>
     <main class="atlas">
