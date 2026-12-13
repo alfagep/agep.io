@@ -243,6 +243,11 @@
 .ann-members:focus { outline: none; }
 .ann-members:focus-visible { outline:1px solid var(--gold); outline-offset:4px; }
 .ann-partial { font-size:.88rem; color:var(--muted); }
+.ann-program { margin: .4rem 0 1rem; border-top: 1px solid var(--line); }
+.ann-program summary { cursor: pointer; color: var(--gold); font-weight: 600; padding: .8rem 0; }
+.ann-program ol { padding-left: 2rem; margin: 0 0 .9rem; }
+.ann-program li { padding: .18rem 0 .18rem .25rem; }
+.ann-program li::marker { color: var(--gold); font-variant-numeric: tabular-nums; }
 .ann-members ul {list-style:none; margin:0; padding:0;}
 .ann-members li + li {border-top:1px solid #37444788;}
 .ann-person { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:.8rem; padding:.63rem .12rem; }
@@ -280,6 +285,7 @@ summary.ann-person:hover strong, details[open] .ann-person strong { color:var(--
 .ann-avatar img[src$="/filippova-poshtar.png"] { transform:scale(1.24) translate(1%, 8.5%); }
 .ann-avatar img[src$="/usova.png"] { transform:scale(1.24) translate(-2.5%, 2%); }
 .ann-avatar img[src$="/weltseele.png"] { object-position: 50% 0; }
+.ann-avatar img[src$="/potapova.png"] { transform:scale(1.28) translate(8%, 7%); }
 #online-story blockquote {
   margin: 1.25rem 0;
   padding-left: 1rem;

@@ -58,6 +58,36 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         { name: "Молдова", count: 3, center: [28.5, 46.65], side: "below" },
         { name: "Австрия", count: 1, center: [14.5, 47.5], side: "left" }
       ]
+    },
+    {
+      id: "ag13", year: 2020, date: "С 13 октября 2020", format: "13 дней · Zoom",
+      title: "Предельные смыслы AG",
+      question: "«Он говорит». А что именно он делает?",
+      image: "Афиша «Предельные смыслы #AG» к тринадцатилетию AlfaGravity", posted: "13 сентября 2020",
+      archiveFile: "ag13-poster.jpg",
+      text: [
+        "Попробуй пересказать вчерашний разговор, ни разу не произнеся «он говорит». Он просил? Обещал? Предупреждал? А может, впервые решился признаться?",
+        "В первый день курса Владимир Езерский предложил участникам заметить, сколько разных действий в общении мы называем одним словом.",
+        "А что происходит после полёта? Ты снимаешь сандалии, встаёшь на пол. Друг спрашивает, как тебе. Ты отвечаешь «здорово». А что именно ты сейчас чувствуешь?",
+        "В основу курса легла книга Владимира «Предназначение человека». Утром группа встречалась онлайн. Каждый получал «тотем» — задание на день. Вечером под записью встречи можно было рассказать, что удалось заметить."
+      ],
+      quote: "«Как мне это развидеть?»",
+      credit: "Вопрос четвёртого утра, 16 октября 2020 года",
+      end: "Владимир предложил сменить точку обзора. Подняться выше или погрузиться глубже. Что ты видишь теперь?",
+      program: [
+        "Терра инкогнито", "Ход конём", "Юпитер, ты сердишься!", "Жребий брошен",
+        "С открытым забралом", "И опыт, сын ошибок трудных", "Совершенствую совершенное",
+        "Используй то, что под рукою, и не ищи себе другое",
+        "Мастерство – это когда «что» и «как» приходят одновременно",
+        "Выигрыш – выигрыш – выигрыш – выигрыш", "Так проходит слава",
+        "Всё невидимое и видимое", "Единство четырёх"
+      ],
+      countries: [
+        { name: "Украина", count: 3, center: [33.3, 50.25], side: "right" },
+        { name: "Молдова", count: 2, center: [28.5, 46.65], side: "below" },
+        { name: "Норвегия", count: 1, center: [10, 62], side: "above" }
+      ],
+      partial: true
     }
   ];
 
@@ -132,6 +162,11 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             "anchor": "ag12",
             "year": "2019",
             "title": "AG12 · 5-ти мерное общение"
+          },
+          {
+            "anchor": "ag13",
+            "year": "2020",
+            "title": "AG13 · Предельные смыслы AG"
           }
         ]
       },
@@ -189,6 +224,11 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             "anchor": "ag12",
             "year": "2019",
             "title": "AG12 · 5-ти мерное общение"
+          },
+          {
+            "anchor": "ag13",
+            "year": "2020",
+            "title": "AG13 · Предельные смыслы AG"
           }
         ]
       },
@@ -226,7 +266,18 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
       "johansen": {
         "name": "Marina Johansen",
         "avatar": "assets/portraits/johansen.png",
-        "links": []
+        "links": [
+          {
+            "anchor": "ag10",
+            "year": "2017",
+            "title": "AG10 · OmegaGravity"
+          },
+          {
+            "anchor": "ag13",
+            "year": "2020",
+            "title": "AG13 · Предельные смыслы AG"
+          }
+        ]
       },
       "sidlyarevich": {
         "name": "Ирина Сидляревич",
@@ -267,6 +318,11 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             "anchor": "ag12",
             "year": "2019",
             "title": "AG12 · 5-ти мерное общение"
+          },
+          {
+            "anchor": "ag13",
+            "year": "2020",
+            "title": "AG13 · Предельные смыслы AG"
           }
         ]
       },
@@ -311,6 +367,22 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             "anchor": "ag12",
             "year": "2019",
             "title": "AG12 · 5-ти мерное общение"
+          },
+          {
+            "anchor": "ag13",
+            "year": "2020",
+            "title": "AG13 · Предельные смыслы AG"
+          }
+        ]
+      },
+      "potapova": {
+        "name": "Марина Потапова",
+        "avatar": "assets/portraits/potapova.png",
+        "links": [
+          {
+            "anchor": "ag13",
+            "year": "2020",
+            "title": "AG13 · Предельные смыслы AG"
           }
         ]
       }
@@ -426,6 +498,35 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             "country": "UA"
           }
         ]
+      },
+      "ag13": {
+        "complete": false,
+        "members": [
+          {
+            "id": "tisha",
+            "country": "UA"
+          },
+          {
+            "id": "potapova",
+            "country": "UA"
+          },
+          {
+            "id": "tovkach",
+            "country": "UA"
+          },
+          {
+            "id": "johansen",
+            "country": "NO"
+          },
+          {
+            "id": "poshtar",
+            "country": "MD"
+          },
+          {
+            "id": "filippova-poshtar",
+            "country": "MD"
+          }
+        ]
       }
     }
   };
@@ -474,7 +575,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
     const participantHeading = group.complete ? "Участники · " + group.members.length : "Участники";
     block.append(element("h3", participantHeading));
     if (!group.complete) {
-      block.append(element("p", "Список неполный. Остальные имена и страны уточняются.", "ann-partial"));
+      block.append(element("p", "Список может быть неполным.", "ann-partial"));
     }
     const list = element("ul");
     for (const member of group.members) {
@@ -504,7 +605,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
     archive.title = entry.image + " · " + entry.posted;
     archive.setAttribute("aria-haspopup", "dialog");
     archive.addEventListener("click", () => {
-      enlargedPhoto.src = "assets/online/" + entry.id + ".jpg";
+      enlargedPhoto.src = "assets/online/" + (entry.archiveFile ?? entry.id + ".jpg");
       enlargedPhoto.alt = entry.image;
       const credit = element("p", "Из архива Владимира Езерского · " + entry.posted, "ann-credit");
       photo.append(credit);
@@ -523,6 +624,13 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
       story.append(quote);
     }
     if (entry.end) story.append(element("p", entry.end));
+    if (entry.program) {
+      const program = element("details", "", "ann-program");
+      const titles = element("ol");
+      for (const topic of entry.program) titles.append(element("li", topic));
+      program.append(element("summary", "Программа всех " + entry.program.length + " дней"), titles);
+      story.append(program);
+    }
     if (entry.countries || entry.geography) {
       const geo = element("section", "", "ann-geo");
       if (entry.countries) {
@@ -536,7 +644,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         const n = entry.countries.length;
         const heading = total + " " + people[plural.select(total)] + " из " + n +
           (plural.select(n) === "one" ? " страны" : " стран");
-        geo.append(element("h3", heading), list);
+        geo.append(element("h3", entry.partial ? "В рабочем списке · " + total + " имён из " + n + " стран" : heading), list);
       } else {
         geo.append(element("h3", "География участников"), element("p", entry.geography));
       }
