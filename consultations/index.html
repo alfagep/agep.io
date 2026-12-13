@@ -7,7 +7,7 @@
     <meta name="description" content="От искусства движения к искусству построения собственной жизни. Приглашаем тебя к индивидуальному взаимодействию с создателем и идеологом AlfaGravity." />
     <link rel="preload" as="image" href="../assets/hero-threshold.png" />
     <link rel="stylesheet" href="../styles.css?v=consultations-1" />
-    <link rel="stylesheet" href="./consultations.css" />
+    <link rel="stylesheet" href="./consultations.css?v=portraits-1" />
   </head>
   <body class="consult-page">
     <header class="site-header consult-header">
@@ -23,17 +23,53 @@
       </a>
     </header>
 
-    <main class="consult-intro">
-      <div class="consult-copy">
-        <h1>
-          <span>От искусства движения</span>
-          <span>к искусству построения</span>
-          <em>собственной жизни.</em>
-        </h1>
-        <p>AlfaGravity открывает возможности не&nbsp;только для&nbsp;совершенствования движения тела, но&nbsp;и&nbsp;для развития человеческого сознания, реализации своего потенциала и&nbsp;организации собственной жизни как&nbsp;авторского проекта.</p>
-        <p>Приглашаем тебя к&nbsp;индивидуальному взаимодействию с&nbsp;создателем и&nbsp;идеологом AlfaGravity.</p>
-        <p class="consult-choice">Выбери направление, соответствующее твоим интересам, стремлениям и&nbsp;жизненным задачам.</p>
-      </div>
+    <main>
+      <section class="consult-intro" aria-labelledby="intro-title">
+        <div class="consult-copy">
+          <h1 id="intro-title">
+            <span>От искусства движения</span>
+            <span>к искусству построения</span>
+            <em>собственной жизни.</em>
+          </h1>
+          <p>AlfaGravity открывает возможности не&nbsp;только для&nbsp;совершенствования движения тела, но&nbsp;и&nbsp;для развития человеческого сознания, реализации своего потенциала и&nbsp;организации собственной жизни как&nbsp;авторского проекта.</p>
+          <p>Приглашаем тебя к&nbsp;индивидуальному взаимодействию с&nbsp;создателем и&nbsp;идеологом AlfaGravity.</p>
+          <p class="consult-choice">
+            <a href="#directions">
+              Выбери направление, соответствующее твоим интересам, стремлениям и&nbsp;жизненным задачам.
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3v18m-7-7 7 7 7-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <section id="directions" aria-labelledby="directions-title">
+        <header class="directions-heading">
+          <p class="consult-label">AlfaGravity</p>
+          <h2 id="directions-title">Искусство совершенствования <em>себя</em></h2>
+          <p>Два вида онлайн консультаций</p>
+        </header>
+        <div class="consult-pair">
+          <a class="consult-person" href="tisha/" aria-labelledby="tisha-name tisha-role">
+            <div class="portrait">
+              <img src="tisha/portrait.jpg" alt="" width="1024" height="1280" />
+            </div>
+            <h3 id="tisha-name">Тиша <span class="family-name">Когай-Езерская</span></h3>
+            <p id="tisha-role" class="person-role">Идеолог AlfaGravity</p>
+            <p>14-лет личной практики</p>
+          </a>
+          <a class="consult-person" href="vladimir/" aria-labelledby="vladimir-name vladimir-role">
+            <div class="portrait">
+              <img src="vladimir/portrait.jpg" alt="" width="1024" height="1280" />
+            </div>
+            <h3 id="vladimir-name">Владимир Борисович Езерский</h3>
+            <p id="vladimir-role" class="person-role">Создатель AlfaGravity</p>
+            <p>Реализация потенциала сознания</p>
+            <p>Осознанность, авторство жизни, образование, предпринимательство.</p>
+          </a>
+        </div>
+      </section>
     </main>
   </body>
 </html>

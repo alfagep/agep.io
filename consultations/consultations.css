@@ -1,7 +1,14 @@
 .consult-page {
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+  --aqua: #a2f3e7;
+  --header-height: 71px;
+  background: #081318;
+}
+
+.consult-intro {
+  display: grid;
+  align-items: center;
+  min-height: calc(100svh - var(--header-height));
+  padding: clamp(48px, 7svh, 110px) max(7vw, (100% - 1200px) / 2);
   background:
     linear-gradient(90deg, #061015ed, #08161bd9 34%, #08161bb5 59%, transparent 85%),
     linear-gradient(0deg, #0710149e, transparent 55%),
@@ -30,11 +37,6 @@
   color: #94ffec;
 }
 
-.consult-intro {
-  margin-block: auto;
-  padding: clamp(48px, 7svh, 110px) max(7vw, (100% - 1200px) / 2);
-}
-
 .consult-copy {
   width: min(61vw, 780px);
 }
@@ -50,8 +52,8 @@
   display: block;
 }
 
-.consult-copy h1 em {
-  color: #a2f3e7;
+.consult-page em {
+  color: var(--aqua);
 }
 
 .consult-copy p {
@@ -75,15 +77,221 @@
   color: #b6f6ed;
 }
 
+.consult-choice a {
+  text-decoration: none;
+  display: block;
+  text-wrap: balance;
+}
+
+.consult-choice svg {
+  display: inline-block;
+  vertical-align: -.2em;
+  width: 1em;
+  height: 1em;
+  margin-left: .15em;
+}
+
+.consult-choice a:hover {
+  color: white;
+}
+
+.consult-page a:focus-visible {
+  outline: 2px solid var(--aqua);
+  outline-offset: 6px;
+}
+
+#directions {
+  min-height: 100svh;
+  align-content: center;
+  padding: clamp(32px, 5svh, 80px) 5vw max(36px, 5svh, env(safe-area-inset-bottom));
+  background: radial-gradient(ellipse at top, #123039 0%, transparent 76%);
+  border-top: 1px solid var(--line);
+}
+
+.directions-heading {
+  text-align: center;
+  margin-bottom: clamp(24px, 3.5svh, 44px);
+}
+
+.directions-heading p,
+.consult-person p,
+.consult-profile p {
+  margin: 0;
+}
+
+.consult-label {
+  color: var(--aqua);
+  font-weight: 700;
+  font-size: .87rem;
+  letter-spacing: .09em;
+}
+
+.directions-heading .consult-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.directions-heading .consult-label::before,
+.directions-heading .consult-label::after {
+  content: "";
+  width: 3.5rem;
+  height: 1px;
+  background: #a2f3e763;
+}
+
+.directions-heading h2,
+.consult-profile h1 {
+  margin: .3em 0;
+  font: 500 clamp(2rem, 4.1vw, 3.8rem)/1.08 Georgia, "Times New Roman", serif;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.directions-heading p:last-child {
+  color: var(--quiet);
+  font-weight: 600;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+}
+
+.consult-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4.5vw, 72px);
+  max-width: clamp(660px, 86svh, 990px);
+  margin-inline: auto;
+  align-items: start;
+}
+
+.consult-person {
+  display: block;
+  text-decoration: none;
+  container-type: inline-size;
+}
+
+.portrait {
+  position: relative;
+  border-radius: 12px;
+}
+
+.portrait img,
+.consult-profile img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+
+.portrait::after {
+  content: "↗";
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  width: 44px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #071419db;
+  color: var(--aqua);
+  border: 1px solid #a2f3e7ad;
+  font: 24px/1 system-ui, sans-serif;
+}
+
+.consult-person:is(:hover, :focus-visible) .portrait::after {
+  background: var(--aqua);
+  color: var(--ink);
+}
+
+.consult-person:is(:hover, :focus-visible) .portrait {
+  box-shadow: 0 0 0 2px var(--aqua);
+}
+
+.consult-person h3 {
+  margin: .7em 0 .26em;
+  font: 500 clamp(1.25rem, 6.85cqw, 2rem)/1.16 Georgia, "Times New Roman", serif;
+  text-wrap: balance;
+  letter-spacing: -.02em;
+}
+
+.consult-person p,
+.consult-profile p:not(.consult-label) {
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
+  font-weight: 550;
+  color: var(--quiet);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.consult-person .person-role,
+.consult-profile p.person-role {
+  font-weight: 700;
+  color: var(--aqua);
+  margin-bottom: .55em;
+}
+
+.consult-person .person-role + p + p,
+.consult-profile .person-role + p + p {
+  margin-top: .35em;
+}
+
+.consult-profile {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: clamp(36px, 6vw, 100px);
+  align-items: center;
+  min-height: calc(100svh - var(--header-height));
+  padding: 56px max(6vw, (100% - 1080px) / 2);
+  background: radial-gradient(ellipse at 25% 40%, #1b3439, transparent 65%);
+}
+
+.consult-profile h1 {
+  font-size: clamp(2.35rem, 4.5vw, 4.75rem);
+}
+
+.family-name {
+  white-space: nowrap;
+}
+
+.consult-profile p:not(.consult-label) {
+  font-size: clamp(1.1rem, 1.6vw, 1.38rem);
+}
+
+.consult-profile p.person-role {
+  margin-bottom: 1.4em;
+}
+
+@media (min-width: 741px) and (max-height: 810px) {
+  #directions {
+    padding-block: 26px;
+  }
+
+  .directions-heading h2 {
+    font-size: clamp(2rem, 5.4svh, 2.75rem);
+  }
+
+  .directions-heading p:last-child {
+    font-size: 1rem;
+  }
+
+  .consult-pair {
+    max-width: clamp(620px, 88svh, 715px);
+    gap: 40px;
+  }
+
+  .consult-person p {
+    font-size: .97rem;
+    line-height: 1.38;
+  }
+}
+
 @media (max-width: 960px) {
-  .consult-page {
+  .consult-intro {
+    padding: clamp(32px, 6svh, 68px) 6vw;
     background:
       linear-gradient(155deg, #071115dc 6%, #071319ac 30%, #071319ed 70%),
       url("../assets/hero-threshold.png") 78% center / cover no-repeat;
-  }
-
-  .consult-intro {
-    padding: clamp(32px, 6svh, 68px) 6vw;
   }
 
   .consult-copy {
@@ -96,9 +304,71 @@
   }
 }
 
+@media (max-width: 740px) {
+  .consult-profile {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 26px;
+    padding: 32px max(6vw, (100% - 420px) / 2) 54px;
+  }
+
+  .consult-profile img {
+    max-width: min(100%, 38svh);
+    justify-self: center;
+  }
+
+  .consult-profile h1 {
+    font-size: clamp(2.1rem, 8.5vw, 2.6rem);
+  }
+
+  .consult-profile .consult-label {
+    font-size: .75rem;
+  }
+
+  #directions {
+    padding-inline: 4vw;
+  }
+
+  .consult-pair {
+    gap: 3.2vw;
+  }
+
+  .consult-person h3 {
+    font-size: clamp(1.0625rem, 10.15cqw, 1.5rem);
+  }
+
+  .consult-person p {
+    font-size: clamp(.875rem, 3.75vw, 1rem);
+    line-height: 1.4;
+    letter-spacing: -.01em;
+  }
+
+  .portrait::after {
+    width: 32px;
+    font-size: 19px;
+    bottom: 9px;
+    right: 9px;
+  }
+}
+
 @media (max-width: 580px) {
+  .consult-page {
+    --header-height: 61px;
+  }
+
   .consult-header {
     padding: 8px 6vw;
+    gap: 12px;
+  }
+
+  .consult-header .back-link {
+    font-size: 13px;
+    gap: 6px;
+  }
+
+  .directions-heading h2 {
+    font-size: clamp(1.65rem, 7.5vw, 2.2rem);
+    margin-block: .55em;
   }
 
   .consult-intro {
@@ -117,5 +387,35 @@
 
   .consult-copy .consult-choice {
     padding-left: .85em;
+  }
+}
+
+@media (max-width: 380px) {
+  .consult-header .brand-domain {
+    display: none;
+  }
+}
+
+@media (max-width: 369px) {
+  .consult-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .consult-person {
+    text-align: center;
+  }
+
+  .portrait {
+    width: min(100%, 40svh);
+    margin-inline: auto;
+  }
+
+  .consult-person h3 {
+    font-size: 1.5rem;
+  }
+
+  .consult-person p {
+    font-size: 1rem;
   }
 }
