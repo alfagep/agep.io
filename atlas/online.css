@@ -255,7 +255,6 @@
 .ann-members h3 { margin:1rem 0 .55rem; font: 500 1.65rem/1.16 Georgia,serif; }
 .ann-members:focus { outline: none; }
 .ann-members:focus-visible { outline:1px solid var(--gold); outline-offset:4px; }
-.ann-partial { font-size:.88rem; color:var(--muted); }
 .ann-program { margin: .4rem 0 1rem; border-top: 1px solid var(--line); }
 .ann-program summary { cursor: pointer; color: var(--gold); font-weight: 600; padding: .8rem 0; }
 .ann-program ol { padding-left: 2rem; margin: 0 0 .9rem; }
@@ -299,6 +298,17 @@ summary.ann-person:hover strong, details[open] .ann-person strong { color:var(--
 .ann-avatar img[src$="/usova.png"] { transform:scale(1.24) translate(-2.5%, 2%); }
 .ann-avatar img[src$="/weltseele.png"] { object-position: 50% 0; }
 .ann-avatar img[src$="/potapova.png"] { transform:scale(1.28) translate(8%, 7%); }
+.ann-avatar img[src$="/avanesyan.jpg"] { transform:scale(1.52) translate(3%, 14%); }
+.ann-avatar img[src$="/martynov.jpg"] { transform:scale(1.38) translate(1%, 8%); }
+.ann-avatar img[src$="/tulinov.jpg"] { transform:scale(2.25) translate(-2%, 23%); }
+.ann-avatar img[src$="/ivanchikov.jpg"] { transform:scale(1.21) translateY(8%); filter:brightness(1.22); }
+.ann-avatar img[src$="/ochirova.jpg"] { transform:scale(1.43) translate(13%, -1%); }
+.ann-avatar img[src$="/anastasia-ag15.jpg"] { transform:scale(1.39) translate(11%, 6%); }
+.ann-avatar img[src$="/natalya-ag15.jpg"] { transform:scale(1.38) translate(4%, 6%); }
+.ann-avatar img[src$="/zamkovaya.jpg"] { object-position:50% 10%; }
+.ann-avatar img[src$="/pelepyagina.jpg"] { object-position:50% 0; transform:scale(1.13) translate(5%, 4%); }
+.ann-avatar img[src$="/kaznodelova.jpg"] { object-position:50% 20%; transform:scale(2.22) translateX(5%); }
+.ann-avatar img[src$="/gareev.jpg"] { transform:scale(2.03) translateY(17%); }
 #online-story blockquote {
   margin: 1.25rem 0;
   padding-left: 1rem;

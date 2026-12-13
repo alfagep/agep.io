@@ -111,6 +111,41 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         ] }
       ],
       last: "Практики Езерского очень опасный когнитивный меч."
+    },
+    {
+      id: "ag15", year: 2022, date: "13–28 октября 2022", format: "15 встреч · Zoom",
+      title: "Пять уровней AlfaGravity",
+      question: "В какой момент разговор теряет плавность?",
+      image: "Афиша к пятнадцатилетию AlfaGravity. Из пятнадцати мест свободны три", posted: "12 октября 2022",
+      text: [
+        "Когда ты перебил собеседника? Или чуть раньше, когда уже знал, что ответишь, и перестал слушать?",
+        "В полёте у AlfaGravity одно правило — двигаться плавно. На первой встрече Владимир Езерский предложил перенести его на всё, что мы делаем."
+      ],
+      quote: "«Все действия осуществлять плавно».",
+      credit: "Владимир Езерский, 13 октября 2022 года",
+      introduction: "Первую встречу назначили на 13 октября, день рождения AlfaGravity. В Киеве — пять вечера, в Паттайе — девять. Впереди у участников было пять уровней. На первый Владимир отвёл одну встречу, на каждый следующий — на одну больше.",
+      steps: ["Сила ощущения и плавность", "Сила расслабления и игра", "Сила ритма и танец", "Сила представления и намерение", "Сила осознания и магия"],
+      program: [
+        "Многомерная точность", "Ход конём", "Используй Всё и не ищи себе другое",
+        "Пульс Солнца", "Шанти Танго", "Квадратный Вальс", "Терра инкогнито",
+        "Парадокс вечных ценностей", "Совершенствую совершенное", "HappyWin",
+        "Предчувствие разумных пределов", "Катарсис нравственных границ",
+        "Трансгрессия воли", "Экзистенциальная боль", "Создание света"
+      ],
+      programLabel: "Темы всех 15 встреч",
+      after: "«Всё только начинается» — эти слова появились на экране 28 октября, на последней встрече. Владимир предложил участникам остаться в группе и вместе создавать свои проекты.",
+      last: "После курса Владимир переименовал группу «#AlfaGravity – 15 лет.» в «Coioc – Наш Партнёрский Полис».",
+      globeCenter: [35, 56],
+      globeScale: 0.71,
+      countries: [
+        { name: "Россия", count: 4, center: [89, 59], side: "above" },
+        { name: "Украина", count: 3, center: [33.3, 50.25], side: "right" },
+        { name: "Молдова", count: 2, center: [28.5, 46.65], side: "left" },
+        { name: "Израиль", count: 2, center: [35, 31.8], side: "below" },
+        { name: "Канада", count: 1, center: [-86, 55], side: "right" },
+        { name: "Таиланд", count: 1, center: [101, 15.5], side: "left" }
+      ],
+      partial: true
     }
   ];
 
@@ -190,6 +225,11 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             "anchor": "ag13",
             "year": "2020",
             "title": "AG13 · Предельные смыслы AG"
+          },
+          {
+            "anchor": "ag15",
+            "year": "2022",
+            "title": "AG15 · Спецкурс к пятнадцатилетию AlfaGravity"
           }
         ]
       },
@@ -408,6 +448,66 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             "title": "AG13 · Предельные смыслы AG"
           }
         ]
+      },
+      "avanesyan": {
+        "name": "Александр Аванесян",
+        "avatar": "assets/portraits/avanesyan.jpg",
+        "links": []
+      },
+      "martynov": {
+        "name": "Сергей Мартынов",
+        "avatar": "assets/portraits/martynov.jpg",
+        "links": []
+      },
+      "kaznodelova": {
+        "name": "Ольга Казноделова",
+        "avatar": "assets/portraits/kaznodelova.jpg",
+        "links": []
+      },
+      "tulinov": {
+        "name": "Константин Тулинов",
+        "avatar": "assets/portraits/tulinov.jpg",
+        "links": []
+      },
+      "ivanchikov": {
+        "name": "Роман Иванчиков",
+        "avatar": "assets/portraits/ivanchikov.jpg",
+        "links": []
+      },
+      "ochirova": {
+        "name": "Ольга Очирова",
+        "avatar": "assets/portraits/ochirova.jpg",
+        "links": []
+      },
+      "anastasia-ag15": {
+        "name": "Анастасия",
+        "avatar": "assets/portraits/anastasia-ag15.jpg",
+        "links": []
+      },
+      "pelepyagina": {
+        "name": "Александра Пелепягина",
+        "avatar": "assets/portraits/pelepyagina.jpg",
+        "links": []
+      },
+      "desyatnikov": {
+        "name": "Илья Десятников",
+        "avatar": "assets/portraits/desyatnikov.jpg",
+        "links": []
+      },
+      "natalya-ag15": {
+        "name": "Наталья",
+        "avatar": "assets/portraits/natalya-ag15.jpg",
+        "links": []
+      },
+      "zamkovaya": {
+        "name": "Елена Замковая",
+        "avatar": "assets/portraits/zamkovaya.jpg",
+        "links": []
+      },
+      "gareev": {
+        "name": "Радион Гареев",
+        "avatar": "assets/portraits/gareev.jpg",
+        "links": []
       }
     },
     "courses": {
@@ -550,6 +650,63 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             "country": "MD"
           }
         ]
+      },
+      "ag15": {
+        "complete": false,
+        "members": [
+          {
+            "id": "tisha",
+            "country": "UA"
+          },
+          {
+            "id": "avanesyan",
+            "country": "MD"
+          },
+          {
+            "id": "martynov",
+            "country": "TH"
+          },
+          {
+            "id": "kaznodelova",
+            "country": "RU"
+          },
+          {
+            "id": "tulinov",
+            "country": "UA"
+          },
+          {
+            "id": "ivanchikov",
+            "country": "UA"
+          },
+          {
+            "id": "ochirova",
+            "country": "RU"
+          },
+          {
+            "id": "anastasia-ag15",
+            "country": "RU"
+          },
+          {
+            "id": "pelepyagina",
+            "country": "IL"
+          },
+          {
+            "id": "desyatnikov",
+            "country": "IL"
+          },
+          {
+            "id": "natalya-ag15",
+            "country": "RU"
+          },
+          {
+            "id": "zamkovaya",
+            "country": "CA"
+          },
+          {
+            "id": "gareev",
+            "country": "MD"
+          }
+        ]
       }
     }
   };
@@ -597,9 +754,6 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
     block.setAttribute("aria-label", "Участники");
     const participantHeading = group.complete ? "Участники · " + group.members.length : "Участники";
     block.append(element("h3", participantHeading));
-    if (!group.complete) {
-      block.append(element("p", "Список может быть неполным.", "ann-partial"));
-    }
     const list = element("ul");
     for (const member of group.members) {
       list.append(participant(member, roster.people[member.id], entry.id));
@@ -660,14 +814,26 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
       quote.append(element("cite", entry.credit));
       story.append(quote);
     }
+    if (entry.introduction) story.append(element("p", entry.introduction));
+    if (entry.steps) {
+      const table = element("dl");
+      table.setAttribute("aria-label", "Темы по номерам встреч");
+      let from = 1;
+      entry.steps.forEach((topic, i) => {
+        table.append(element("dt", i ? from + "–" + (from + i) : "1"), element("dd", topic));
+        from += i + 1;
+      });
+      story.append(table);
+    }
     if (entry.end) story.append(element("p", entry.end));
     if (entry.program) {
       const program = element("details", "", "ann-program");
       const titles = element("ol");
       for (const topic of entry.program) titles.append(element("li", topic));
-      program.append(element("summary", "Программа всех " + entry.program.length + " дней"), titles);
+      program.append(element("summary", entry.programLabel ?? "Программа всех " + entry.program.length + " дней"), titles);
       story.append(program);
     }
+    if (entry.after) story.append(element("p", entry.after));
     if (entry.last) story.append(element("p", entry.last, "ann-question"));
     if (entry.countries || entry.geography) {
       const geo = element("section", "", "ann-geo");
@@ -737,12 +903,12 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
     if (!active()) return;
     const map = getMap();
     if (!map || !saved.camera) return;
-    const diameter = Math.max(72, orbit.clientWidth - Math.round(points[0].getBoundingClientRect().width) - 20);
+    const diameter = Math.max(72, (orbit.clientWidth - Math.round(points[0].getBoundingClientRect().width) - 20) * (editions[current]?.globeScale ?? 1));
     map.resize();
     if (diameter === size && !animate) return;
     size = diameter;
     const options = {
-      center: animate ? [28, 32] : map.getCenter(), bearing: 0, pitch: 0,
+      center: animate ? (editions[current]?.globeCenter ?? [28, 32]) : map.getCenter(), bearing: 0, pitch: 0,
       zoom: Math.log2(diameter / 172),
       duration: animate && !reducedMotion.matches ? 740 : 0
     };
@@ -794,7 +960,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
     if (location.hash !== hashFor(i)) replaceHash(hashFor(i));
     if (entering) mapReady();
     else {
-      fit();
+      fit(previous !== current && Boolean(editions[i]?.globeCenter || editions[previous]?.globeCenter));
       locate();
     }
   }
