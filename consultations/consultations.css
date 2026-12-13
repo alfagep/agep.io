@@ -215,8 +215,8 @@
   letter-spacing: -.02em;
 }
 
-.consult-person p,
-.consult-profile p:not(.consult-label) {
+.consult-person :is(p, .consult-topics),
+.consult-profile :is(p:not(.consult-label), .consult-topics) {
   font-size: clamp(1rem, 1.15vw, 1.1rem);
   font-weight: 550;
   color: var(--quiet);
@@ -231,9 +231,16 @@
   margin-bottom: .55em;
 }
 
-.consult-person .person-role + p + p,
-.consult-profile .person-role + p + p {
-  margin-top: .35em;
+.consult-topics {
+  display: grid;
+  gap: .45em;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.consult-topics li {
+  text-wrap: balance;
 }
 
 .consult-profile {
@@ -254,7 +261,7 @@
   white-space: nowrap;
 }
 
-.consult-profile p:not(.consult-label) {
+.consult-profile :is(p:not(.consult-label), .consult-topics) {
   font-size: clamp(1.1rem, 1.6vw, 1.38rem);
 }
 
@@ -296,7 +303,7 @@
     gap: 40px;
   }
 
-  .consult-person p {
+  .consult-person :is(p, .consult-topics) {
     font-size: .97rem;
     line-height: 1.38;
   }
@@ -353,7 +360,7 @@
     font-size: clamp(1.0625rem, 10.15cqw, 1.5rem);
   }
 
-  .consult-person p {
+  .consult-person :is(p, .consult-topics) {
     font-size: clamp(.875rem, 3.75vw, 1rem);
     line-height: 1.4;
     letter-spacing: -.01em;
@@ -431,7 +438,7 @@
     font-size: 1.5rem;
   }
 
-  .consult-person p {
+  .consult-person :is(p, .consult-topics) {
     font-size: 1rem;
   }
 }
