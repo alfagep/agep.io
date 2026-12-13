@@ -628,7 +628,8 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
     archive.title = entry.image + " · " + entry.posted;
     archive.setAttribute("aria-haspopup", "dialog");
     archive.addEventListener("click", () => {
-      enlargedPhoto.src = "assets/online/" + (entry.archiveFile ?? entry.id + ".jpg");
+      const embedded = byId(entry.id + "-photo")?.content?.querySelector("img");
+      enlargedPhoto.src = embedded?.src ?? ("assets/online/" + (entry.archiveFile ?? entry.id + ".jpg"));
       enlargedPhoto.alt = entry.image;
       const credit = element("p", "Из архива Владимира Езерского · " + entry.posted, "ann-credit");
       photo.append(credit);
