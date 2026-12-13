@@ -962,6 +962,9 @@
         #years button::after { top: calc(50% + .66rem); }
       }
     </style>
+    <link rel="stylesheet" href="./online.css?v=series-3" />
+    <script defer src="./covers.js?v=series-2"></script>
+    <script defer src="./online.js?v=series-3"></script>
   </head>
   <body>
     <main class="atlas">
@@ -970,15 +973,22 @@
           <a class="home-link" href="../" aria-label="На главную agep.io">agep.io</a>
           <h1>Атлас AlfaGravity</h1>
         </div>
-        <div class="modes" role="group" aria-label="Вид карты">
+        <div class="modes" role="group" aria-label="Вид Атласа">
           <button type="button" data-projection="mercator" aria-pressed="false" disabled>Карта</button>
           <button type="button" data-projection="globe" aria-pressed="true" disabled>Глобус</button>
+          <button type="button" id="online-mode" aria-pressed="false" aria-controls="anniversaries">Онлайн</button>
         </div>
       </header>
 
       <div class="stage">
         <div class="map-pane">
           <div id="atlas-map" aria-label="Карта Атласа AlfaGravity"></div>
+          <section id="anniversaries" aria-label="Дни рождения AlfaGravity" hidden>
+            <h2>Дни рождения AlfaGravity</h2>
+            <nav id="orbit" aria-label="Юбилейные онлайн-курсы"></nav>
+            <div class="orbit-key" aria-hidden="true">Готовятся</div>
+            <div class="orbit-caption">3-я планета от Солнца</div>
+          </section>
           <nav id="trail" aria-label="Место на карте">
             <button type="button" id="world-view" aria-label="Общий вид" title="Показать все страны и годы">
               <svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true">
@@ -1597,6 +1607,15 @@
             </div>
           </article>
         </aside>
+        <aside id="online-panel" aria-label="Карточка онлайн-курса" hidden>
+          <header>
+            <span id="edition" aria-live="polite" aria-atomic="true"></span>
+            <button id="online-prev" type="button" aria-label="Предыдущий курс">←</button>
+            <button id="online-next" type="button" aria-label="Следующий курс">→</button>
+            <button id="online-close" type="button" aria-label="Закрыть карточку">×</button>
+          </header>
+          <div id="online-story" role="region" aria-label="История курса" tabindex="0"></div>
+        </aside>
       </div>
 
       <footer class="timeline" aria-label="Шкала времени">
@@ -2099,6 +2118,10 @@
           openPlace = null;
         }
 
+        function placeHashId() {
+          return selectedEvent?.card.id || (isPoint(scope) && scope.items.length > 1 ? scope.id : "");
+        }
+
         function setDetail(item) {
           if (selectedEvent && selectedEvent !== item) {
             selectedEvent.card.querySelectorAll("video").forEach(video => video.pause());
@@ -2125,13 +2148,13 @@
           if (openPlace) {
             for (const other of entries(openPlace)) other.note.setAttribute("aria-expanded", String(item === other));
           }
-          const id = item?.card.id || (isPoint(scope) && scope.items.length > 1 ? scope.id : "");
+          const id = placeHashId();
           const hash = id ? "#" + id : "";
           if (location.hash !== hash) history.replaceState(history.state, "", hash || location.href.split("#")[0]);
         }
 
         function centerNotes() {
-          if (!openPlace || openPlace.notes.hidden) return;
+          if (online.active || !openPlace || openPlace.notes.hidden) return;
           const point = map.project(openPlace.center);
           if (Math.abs(point.x - mapElement.clientWidth / 2) > 1 ||
               Math.abs(point.y - mapElement.clientHeight / 2) > 1) {
@@ -2243,6 +2266,7 @@
 
         function showFailure(message) {
           status.textContent = message;
+          status.classList.add("is-error");
           status.hidden = false;
         }
 
@@ -2276,18 +2300,31 @@
         }
 
         close.addEventListener("click", closeDetail);
+        const online = createOnlineAtlas({
+          mapElement, modes, photo, enlargedPhoto, reducedMotion,
+          getMap: () => ready ? map : null,
+          getPlaceId: placeHashId,
+          onReturn: () => {
+            refresh();
+            centerYear();
+            if (ready) centerNotes();
+          }
+        });
         document.addEventListener("keydown", e => {
           if (e.key !== "Escape" || photo.open || index.open) return;
+          if (online.active) return online.back();
           if (selectedEvent) closeDetail();
           else if (isPoint(scope)) leavePlace();
         });
         for (const button of modes) {
           button.addEventListener("click", () => {
+            if (online.active) return online.exit(button.dataset.projection);
             map.setProjection({ type: button.dataset.projection });
             for (const mode of modes) mode.setAttribute("aria-pressed", String(mode === button));
           });
         }
         function openLinkedEvent() {
+          if (online.route(location.hash)) return;
           const id = location.hash.slice(1);
           const item = events.get(id);
           if (item) showEvent(item, listButton);
@@ -2365,7 +2402,7 @@
             if (!map.isMoving()) centerNotes();
           });
           map.on("zoomend", e => {
-            if (e.atlasMove) return;
+            if (online.active || e.atlasMove) return;
             const zoom = map.getZoom();
             let node = scope;
             if (isPoint(node) && zoom < (node.notesMinZoom ?? Math.min(14, (node.eventZoom ?? 16.5) - 1))) {
@@ -2381,15 +2418,19 @@
             }
           });
           map.on("click", e => {
-            if (openPlace && !openPlace.anchor.contains(e.originalEvent.target)) hideNotes();
+            if (!online.active && openPlace && !openPlace.anchor.contains(e.originalEvent.target)) hideNotes();
           });
-          map.on("dragstart", hideNotes);
+          map.on("dragstart", () => { if (!online.active) hideNotes(); });
           map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
           ready = true;
           status.hidden = true;
           for (const mode of modes) mode.disabled = false;
           refresh();
-          if (scope !== all) focusMap();
+          if (online.active) online.mapReady();
+          else {
+            if (modes[0].getAttribute("aria-pressed") === "true") map.setProjection({type: modes[0].dataset.projection});
+            if (scope !== all) focusMap();
+          }
         });
       });
     </script>

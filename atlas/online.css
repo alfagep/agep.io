@@ -1,0 +1,366 @@
+/* Маршрут по годовщинам. Обычные карточки и их выбранный год остаются на месте. */
+.atlas.is-online {
+  grid-template-rows: auto minmax(0, 1fr) !important;
+}
+.is-online :is(#trail, #event-detail, .timeline, .maplibregl-ctrl-top-right,
+    .place-anchor, .flight-marker, #atlas-status) { display: none !important; }
+.is-online .stage {
+  grid-template-rows: minmax(0, 1fr) !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+}
+.is-online .map-pane {
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at center, #1a3442, #0c1a22 52%, #081015 80%);
+}
+.is-online .map-pane::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .47;
+  background-image: radial-gradient(circle at 31% 15%, #becfd2 0.6px, transparent 1px),
+    radial-gradient(circle at 62% 54%, #e0be7e 0.7px, transparent 1.2px),
+    radial-gradient(circle at 25% 90%, #8eafbf 0.5px, transparent 1px);
+  background-size: 153px 203px, 263px 173px, 113px 131px;
+}
+.is-online .maplibregl-ctrl-bottom-right { z-index: 3; }
+#anniversaries {
+  --size: min(75cqw, 66cqh, 44rem);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+}
+#anniversaries h2, .orbit-caption {
+  position: absolute;
+  text-align: center;
+  text-wrap: balance;
+}
+#anniversaries h2 { top: max(1rem, 4cqh); font-size: clamp(1.4rem, 4cqw, 2.2rem); }
+.orbit-caption { bottom: max(2.3rem, 7cqh); color: var(--gold); font: italic 1.15rem Georgia, serif; }
+#orbit {
+  width: var(--size);
+  height: var(--size);
+  position: relative;
+  border-radius: 50%;
+  border: 1px solid #d3b57791;
+  box-shadow: inset 0 0 4rem #6fa4bd1c, 0 0 32px #c8eef210;
+}
+#orbit::before {
+  content: "";
+  position: absolute;
+  inset: 2.4%;
+  border-radius: 50%;
+  border: 1px dashed #ddc39038;
+}
+.anniversary {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: .15rem;
+  width: clamp(3.6rem, 11cqw, 5.25rem);
+  min-height: clamp(2.85rem, 8cqw, 3.8rem);
+  padding: .28rem .38rem;
+  border-radius: .9rem;
+  border: 1px solid #968158;
+  background: #101e23;
+  box-shadow: 0 3px 16px #0006;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.anniversary b { font-size: clamp(.9rem, 2.4cqw, 1.16rem); line-height: 1.1; }
+.anniversary span { color: var(--gold); font-size: .8rem; }
+.anniversary:enabled:hover { border-color: #ffe0aa; background: #263639; }
+.anniversary:disabled {
+  opacity: 1;
+  color: #acbdc5;
+  border: 1px dashed #80949c;
+  background: #0d1b23;
+  box-shadow: none;
+}
+.anniversary:disabled span { color: #9baeb6; }
+.orbit-key {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  display: flex;
+  align-items: center;
+  gap: .4em;
+  font-size: .83rem;
+  color: #acbdc5;
+}
+.orbit-key::before {
+  content: "";
+  width: 1.25em;
+  height: .92em;
+  border: 1px dashed #80949c;
+  border-radius: .3em;
+}
+#orbit:not(:has(:disabled)) + .orbit-key { display: none; }
+.anniversary[aria-pressed="true"] {
+  background: #efd090;
+  color: #211a0b;
+  border-color: #ffe4b0;
+  box-shadow: 0 0 0 .32rem #e0be7e28, 0 0 32px #e0be7e4d;
+}
+.anniversary[aria-pressed="true"] span { color: #493513; }
+/* Когда внешний стиль недоступен, встречи и архив остаются доступны. */
+.is-online:not(.earth-ready) #atlas-status {
+  display: block !important;
+  margin: 0;
+  width: min(31cqw, 35cqh);
+  font-size: clamp(.68rem, 2.8cqw, .97rem);
+  line-height: 1.28;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.is-online:not(.earth-ready) #atlas-status.is-error { font-size: 0; }
+.is-online:not(.earth-ready) #atlas-status.is-error::after {
+  content: "Карта недоступна";
+  font-size: clamp(.68rem, 2.8cqw, .97rem);
+}
+.ann-place {
+  width: .65rem;
+  height: .65rem;
+  background: #ffeac0;
+  border: 2px solid #785426;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px #e0be7e50;
+  pointer-events: none;
+}
+.ann-place > span {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  translate: -50%;
+  padding: .28rem .4rem;
+  border-radius: .35rem;
+  font: 600 .84rem system-ui, sans-serif;
+  color: #ffeac0;
+  background: #0b161df0;
+}
+.ann-place[data-side="right"] > span { top: 50%; left: 1.1rem; translate: 0 -50%; }
+.ann-place[data-side="left"] > span { top: 50%; left: -.48rem; translate: -100% -35%; }
+.ann-place[data-side="above"] > span { top: -.45rem; translate: -50% -100%; }
+#online-panel {
+  min-height: 0;
+  width: clamp(21rem, 35vw, 28rem);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+}
+#online-panel > header {
+  display: flex;
+  align-items: center;
+  padding: .4rem 1rem .4rem 1.35rem;
+  gap: .34rem;
+  border-bottom: 1px solid var(--line);
+}
+#edition { margin-right: auto; font-weight: 700; font-size: 1rem; color: var(--gold); letter-spacing: .04em; }
+#online-panel header button {
+  background: #1a282d;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+#online-panel header button:disabled { opacity: .32; }
+#online-panel header button:enabled:hover { color: var(--gold); border-color: var(--gold); }
+#online-story {
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  padding: 1.25rem 1.35rem max(1.5rem, env(safe-area-inset-bottom));
+  line-height: 1.52;
+  scrollbar-color: #526162 transparent;
+  outline-offset: -2px;
+}
+#online-story p { margin: 0 0 .85rem; }
+#online-story .ann-date { margin-bottom: .48rem; color: var(--muted); font-size: .87rem; }
+#online-title { font-size: clamp(1.65rem, 2.65vw, 2.18rem); text-wrap: balance; }
+#online-story .ann-question { font: 1.31rem/1.28 Georgia,serif; color: #f4d59d; margin: .85rem 0 1.15rem; text-wrap: pretty; }
+/* Та же обложка в Атласе и на листе серии. */
+.ann-cover {
+  display: block;
+  border: 1px solid #bba67a55;
+  border-radius: .68rem;
+  overflow: hidden;
+  background: #09161f;
+}
+.ann-cover svg { width: 100%; display: block; }
+#online-story .ann-cover { margin-bottom: 1rem; }
+#online-story .ann-date { margin-top: .4rem; margin-bottom: .15rem; }
+.ann-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 .75rem;
+  border-bottom: 1px solid var(--line);
+}
+.ann-actions button {
+  display: inline-flex;
+  align-items:center;
+  gap:.48rem;
+  min-height: 44px;
+  padding: 0;
+  font-size: .89rem;
+  color: var(--gold);
+  border: none;
+  background: transparent;
+}
+.ann-actions button:hover { text-decoration: underline; text-underline-offset: .2em; }
+.ann-archive::before {
+  content:"";
+  width:.84rem;
+  height:.65rem;
+  border:1px solid currentColor;
+  border-radius:2px;
+  box-shadow: -3px 3px 0 -1px var(--panel), -3px 3px;
+}
+.ann-actions .ann-archive { margin-left: .25rem; }
+#online-story cite, .ann-credit {
+  display:block;
+  color:#b5c0bc;
+  font: normal .77rem/1.42 system-ui, sans-serif;
+  margin-top:.46rem;
+}
+.ann-credit { text-align:center; margin: .65rem 0 0; }
+.photo-dialog:has(.ann-credit) img { max-height:calc(100dvh - 9rem); }
+.ann-members {
+  border-top: 1px solid var(--line);
+  margin-top: 1.25rem;
+  scroll-margin-top: 1rem;
+}
+.ann-members h3 { margin:1rem 0 .55rem; font: 500 1.65rem/1.16 Georgia,serif; }
+.ann-members:focus { outline: none; }
+.ann-members:focus-visible { outline:1px solid var(--gold); outline-offset:4px; }
+.ann-partial { font-size:.88rem; color:var(--muted); }
+.ann-members ul {list-style:none; margin:0; padding:0;}
+.ann-members li + li {border-top:1px solid #37444788;}
+.ann-person { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:.8rem; padding:.63rem .12rem; }
+summary.ann-person { list-style:none; cursor:pointer; }
+summary.ann-person::-webkit-details-marker {display:none;}
+summary.ann-person::after {content:""; border:solid var(--gold); border-width:0 1.5px 1.5px 0; width:.46rem; height:.46rem; margin-right:.48rem; transform:rotate(45deg);}
+details[open] summary.ann-person::after {transform:rotate(225deg);}
+summary.ann-person:hover strong, details[open] .ann-person strong { color:var(--gold); }
+.ann-person strong {font-size:.97rem; font-weight:590;}
+.ann-person small { display:block; color:var(--muted); font-size:.85rem; }
+.ann-person-links { display:grid; padding:0 0 .55rem 3.75rem; font-size:.89rem; }
+.ann-person-links strong { font-size:.79rem; color:var(--muted); font-weight:500;}
+.ann-person-links a { display:flex; align-items:center; min-height:44px; padding:.45rem .2rem .45rem 0; }
+.ann-avatar {
+  width:2.75rem;
+  height:2.75rem;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(ellipse at top left, #33515a, #1a2d35);
+  border:1px solid #516168;
+  border-radius:50%;
+  overflow:hidden;
+  color:#ffe5b2;
+  font:500 .86rem/1 system-ui, sans-serif;
+}
+.ann-avatar img {display:block; width:100%; height:100%; object-fit:cover; object-position:50% 25%;}
+/* В кадре оставляем лицо и плечи, заголовок снимка остаётся за краем круга. */
+.ann-avatar img[src$="/kosenko.jpg"] { transform:scale(2.15) translateY(9%); }
+#online-story blockquote {
+  margin: 1.25rem 0;
+  padding-left: 1rem;
+  border-left: 2px solid #b89a65;
+  font: 1.13rem/1.36 Georgia, serif;
+  color: #fae3bc;
+}
+#online-story dl { display: grid; grid-template-columns: auto 1fr; gap: .45rem 1rem; font-size: .91rem; }
+#online-story dt { color: var(--gold); }
+#online-story dd { margin: 0; }
+#online-story a { color: var(--gold); text-underline-offset: .22rem; }
+.ann-geo, .ann-note { padding-top: .95rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
+.ann-geo h3 { color: var(--text); margin: 0 0 .36rem; font-size: 1rem; }
+#online-story .ann-countries {
+  grid-template-columns: 1fr auto;
+  gap: .35rem 1rem;
+  margin: .65rem 0 .95rem;
+}
+#online-story .ann-countries dt { color: var(--muted); }
+#online-story .ann-countries dd { color: var(--gold); font-variant-numeric: tabular-nums; }
+.ann-follow { margin-top: 1.05rem; display: grid; gap: .38rem; text-decoration: none; padding: .84rem 1rem; border: 1px solid #857458; border-radius: .65rem; }
+.ann-follow:hover { background: #263639; }
+.ann-follow span { font-size: .87rem; font-weight: 640; }
+.ann-follow strong { color: var(--text); font: 1.1rem/1.32 Georgia, serif; }
+@container (max-height: 36rem) or (max-width: 40rem) {
+  .is-online #atlas-map .maplibregl-ctrl-attrib { margin: 0 .2rem .2rem; font-size: 10px; line-height: 14px; }
+  .orbit-key { top: .45rem; bottom: auto; left: .6rem; font-size: .7rem; }
+  #anniversaries h2 { top: 2.1rem; }
+}
+@container (max-height: 36rem) or (max-width: 25rem) {
+  #anniversaries { --size: min(calc(100cqw - 5rem), calc(100cqh - 6.25rem)); }
+  #orbit { top: -16px; }
+  .is-online #atlas-map .maplibregl-canvas-container { position: relative; top: -16px; }
+  .anniversary { width: 3.5rem; border-radius: .65rem; min-height: 2.8rem; gap: .1rem; }
+  .anniversary b { font-size: .9rem; }
+  .anniversary span { font-size: .72rem; }
+  #anniversaries h2, .orbit-caption { display: none; }
+  .ann-place > span { font-size: .69rem; padding: .15rem .28rem; top: .8rem; }
+  .ann-place[data-side] { width: 7px; height: 7px; border-width: 1px; box-shadow: 0 0 0 2px #e0be7e50; }
+}
+@container (max-height: 27rem) or (max-width: 27rem) {
+  .ann-place[data-side] > span { display: none; }
+}
+@media (max-width: 55rem) and (orientation: portrait), (max-width: 34rem) {
+  .is-online .stage { grid-template-columns: minmax(0, 1fr) !important; }
+  .is-online .stage:has(#online-panel:not([hidden])) {
+    grid-template-rows: clamp(17.75rem, 40dvh, 25rem) minmax(0, 1fr) !important;
+  }
+  #online-panel { width: 100%; border-left: 0; border-top: 1px solid var(--line); }
+  #online-story .ann-cover { max-width:23rem; margin:0 auto .8rem; }
+  #online-panel > header { padding: .25rem .75rem .25rem 1rem; }
+  #online-story { padding: .85rem 1rem max(1.25rem, env(safe-area-inset-bottom)); font-size: .96rem; }
+  #online-story .ann-question { font-size: 1.21rem; margin: .66rem 0 .84rem; }
+}
+@media (max-width: 50rem) and (orientation: landscape) and (min-width: 34.01rem) {
+  #online-panel { width: min(48vw, 21rem); }
+  #online-panel > header { padding: .2rem .55rem; }
+  #online-story { padding: .8rem; }
+}
+@media (max-width: 30rem) {
+  .toolbar { padding: .46rem .7rem; }
+  .toolbar h1 { font-size: clamp(1.07rem, 4.8vw, 1.25rem); }
+  .modes button { font-size: .83rem; padding-inline: .43rem; }
+}
+@media (max-width: 22.5rem) {
+  .toolbar { padding-inline: .5rem; }
+  .modes { padding: .1rem; gap: 0; }
+  .modes button { font-size: .79rem; padding-inline: .32rem; }
+}
+
+@container (min-height: 32.01rem) and (max-width: 25rem) {
+  #anniversaries h2, .orbit-caption { display: block; }
+  #anniversaries h2 { font-size: 1.33rem; padding-inline: .4rem; }
+}
+@container (max-height: 19.5rem) or (max-width: 18rem) {
+  .anniversary { width: 3rem; min-height: 2.6rem; padding: .1rem; }
+  .anniversary b { font-size: .82rem; }
+  .anniversary span { font-size: .68rem; }
+}
+@container (max-height: 17rem) {
+  #anniversaries { --size: min(calc(100cqw - 4rem), calc(100cqh - 5.5rem)); }
+  .anniversary { width: 2.75rem; min-height: 2.35rem; }
+  .anniversary b { font-size: .78rem; }
+}
+@media (max-height: 31rem) {
+  .toolbar { padding-block: .24rem; }
+}
+@media (max-height: 28rem) and (max-width: 34rem) {
+  .is-online .stage:has(#online-panel:not([hidden])) {
+    grid-template-rows: minmax(0,1fr) !important;
+  }
+  .is-online .stage:has(#online-panel:not([hidden])) .map-pane { display: none; }
+}

@@ -1,0 +1,451 @@
+function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMotion, getMap, getPlaceId, onReturn }) {
+  const editions = [
+    {
+      id: "ag10", year: 2017, date: "17 октября — 9 ноября 2017", format: "Skype",
+      title: "OmegaGravity",
+      question: "Что останется от AlfaGravity, если убрать верёвки?",
+      image: "Приглашение на юбилейный курс OmegaGravity за 10 евро", posted: "13 октября 2017",
+      text: [
+        "13 октября AlfaGravity исполнилось десять лет. Владимир Езерский предложил десяти людям пройти курс за 10 евро каждому. Было ещё одно условие — рассказать историю своего знакомства с AlfaGravity.",
+        "Приглашением воспользовались восемь человек. Вместе с ними курс осваивала Тиша Когай-Езерская. Она же помогала Владимиру его проводить.",
+        "Первую встречу назначили на 17 октября, на шесть утра. Участникам предстояло услышать собственную речь. Где я делаю паузу? Когда начинаю додумывать за собеседника то, чего он не сказал?",
+        "Три дня в Skype и ещё 21 день практики. Утром — задание. Вечером — рассказ о том, что получилось. 9 ноября уже обсуждали результаты экзамена."
+      ],
+      quote: "«AlfaGravity — ориентация тела в гравитационном поле. OmegaGravity — ориентация внимания в вербальном поле».",
+      credit: "Владимир Езерский, 15 ноября 2017 года",
+      // Координаты служат для подписей стран на глобусе.
+      countries: [
+        { name: "Украина", count: 7, center: [30.4, 49.25], side: "right" },
+        { name: "Италия", count: 1, center: [12.5, 42.5], side: "left" },
+        { name: "Норвегия", count: 1, center: [10, 62], side: "above" }
+      ],
+      related: ["khmelnytskyi-etagravi", "Хмельницкий · ЭтаГрави, 2016"]
+    }
+  ];
+
+  const byId = id => document.getElementById(id);
+  const atlas = mapElement.closest(".atlas");
+  const toggle = byId("online-mode");
+  const scene = byId("anniversaries");
+  const orbit = byId("orbit");
+  const panel = byId("online-panel");
+  const story = byId("online-story");
+  const prev = byId("online-prev");
+  const next = byId("online-next");
+  const close = byId("online-close");
+  let current = -1;
+  let saved = null;
+  const pins = [];
+  let size = 0;
+  const active = () => saved !== null;
+  const hashFor = i => "#" + (editions[i]?.id ?? "online");
+  const replaceHash = hash => history.replaceState(history.state, "", location.pathname + location.search + hash);
+
+  function element(tag, value, cls) {
+    const el = document.createElement(tag);
+    if (value) el.textContent = value;
+    if (cls) el.className = cls;
+    return el;
+  }
+
+  // Положение задаёт номер годовщины. Новая карточка займёт своё место без сдвига остальных.
+  const first = 10, last = 19;
+  const points = [];
+  for (let number = first; number <= last; number++) {
+    const id = "ag" + number;
+    const i = editions.findIndex(entry => entry.id === id);
+    const entry = editions[i];
+    const year = entry?.year ?? 2007 + number;
+    const point = element("button", "", "anniversary");
+    point.type = "button";
+    if (entry) {
+      points[i] = point;
+      point.setAttribute("aria-controls", "online-panel");
+      point.addEventListener("click", () => show(i));
+    } else {
+      point.disabled = true;
+      point.title = "Карточка готовится";
+    }
+    point.setAttribute("aria-label", id.toUpperCase() + " · " + year + " · " + (entry?.title ?? point.title));
+    point.append(element("b", id.toUpperCase()), element("span", year));
+    const angle = 2 * Math.PI * (number - first) / (last - first + 1) - Math.PI / 2;
+    point.style.left = (50 + Math.cos(angle) * 50) + "%";
+    point.style.top = (50 + Math.sin(angle) * 50) + "%";
+    orbit.append(point);
+  }
+
+  const roster = {
+    "people": {
+      "tisha": {
+        "name": "Тиша Когай-Езерская",
+        "avatar": "../consultations/tisha/portrait.jpg",
+        "links": []
+      },
+      "havryliuk": {
+        "name": "Вадим Гаврилюк",
+        "avatar": "assets/portraits/havryliuk.png",
+        "links": [
+          {
+            "anchor": "odesa-course",
+            "year": "2016",
+            "title": "Третий курс инструкторов AlfaGravity в Одессе"
+          },
+          {
+            "anchor": "khmelnytskyi-etagravi",
+            "year": "2016",
+            "title": "Рождение EtaGravi"
+          },
+          {
+            "anchor": "odesa-ristalishche",
+            "year": "2016",
+            "title": "Четвёртый курс инструкторов AlfaGravity. «Ристалище»"
+          },
+          {
+            "anchor": "khmelnytskyi-iotagravi",
+            "year": "2016",
+            "title": "Рождение IotaGravi"
+          }
+        ]
+      },
+      "homeniuk": {
+        "name": "Алёна Гоменюк",
+        "avatar": "assets/portraits/homeniuk.png",
+        "links": []
+      },
+      "velko": {
+        "name": "Екатерина Велько",
+        "avatar": "assets/portraits/velko.png",
+        "links": []
+      },
+      "tovkach": {
+        "name": "Виктория Товкач",
+        "avatar": "assets/portraits/tovkach.png",
+        "links": []
+      },
+      "ogiy": {
+        "name": "Наталья Огий",
+        "avatar": "assets/portraits/ogiy.png",
+        "links": []
+      },
+      "kosenko": {
+        "name": "Оля Косенко",
+        "avatar": "assets/portraits/kosenko.jpg",
+        "links": []
+      },
+      "bes": {
+        "name": "Evgeniia Bes",
+        "avatar": "assets/portraits/bes.png",
+        "links": []
+      },
+      "johansen": {
+        "name": "Marina Johansen",
+        "avatar": "assets/portraits/johansen.png",
+        "links": []
+      }
+    },
+    "courses": {
+      "ag10": {
+        "complete": true,
+        "members": [
+          {
+            "id": "tisha",
+            "country": "UA"
+          },
+          {
+            "id": "havryliuk",
+            "country": "UA"
+          },
+          {
+            "id": "homeniuk",
+            "country": "UA"
+          },
+          {
+            "id": "velko",
+            "country": "UA"
+          },
+          {
+            "id": "tovkach",
+            "country": "UA"
+          },
+          {
+            "id": "ogiy",
+            "country": "UA"
+          },
+          {
+            "id": "kosenko",
+            "country": "UA"
+          },
+          {
+            "id": "bes",
+            "country": "IT"
+          },
+          {
+            "id": "johansen",
+            "country": "NO"
+          }
+        ]
+      }
+    }
+  };
+  const countryNames = new Intl.DisplayNames('ru', {type:'region'});
+
+  function participant(member, person, currentId) {
+    const row = element("li");
+    const links = person.links.filter(link => link.anchor !== currentId &&
+      (editions.some(item => item.id === link.anchor) || byId(link.anchor)));
+    const details = links.length ? element("details") : null;
+    const head = element(details ? "summary" : "div", "", "ann-person");
+    const initials = person.name.split(/\s+/).slice(0, 2).map(word => word[0]).join("");
+    const avatar = element("span", initials, "ann-avatar");
+    avatar.setAttribute("aria-hidden", "true");
+    if (person.avatar) {
+      const img = element("img");
+      img.alt = "";
+      img.addEventListener("load", () => avatar.replaceChildren(img), {once: true});
+      img.src = person.avatar;
+    }
+    const label = element("span");
+    label.append(element("strong", person.name));
+    if (member.country) label.append(element("small", countryNames.of(member.country)));
+    head.append(avatar, label);
+    if (details) {
+      head.title = "Другие события";
+      const more = element("div", "", "ann-person-links");
+      more.append(element("strong", "Другие события"));
+      for (const link of links) {
+        const target = element("a", link.year + " · " + link.title);
+        target.href = "#" + link.anchor;
+        more.append(target);
+      }
+      details.append(head, more);
+      row.append(details);
+    } else row.append(head);
+    return row;
+  }
+
+  function showParticipants(entry, destination, shortcut) {
+    const group = roster.courses[entry.id];
+    if (!group?.members.length || !destination.isConnected) return;
+    const block = element("section", "", "ann-members");
+    block.tabIndex = -1;
+    block.setAttribute("aria-label", "Участники");
+    const participantHeading = group.complete ? "Участники · " + group.members.length : "Участники";
+    block.append(element("h3", participantHeading));
+    if (!group.complete) {
+      block.append(element("p", "Список неполный. Остальные имена и страны уточняются.", "ann-partial"));
+    }
+    const list = element("ul");
+    for (const member of group.members) {
+      list.append(participant(member, roster.people[member.id], entry.id));
+    }
+    block.append(list);
+    destination.append(block);
+    shortcut.hidden = false;
+    shortcut.addEventListener("click", () => {
+      block.focus({preventScroll:true});
+      block.scrollIntoView({block:"start", behavior:reducedMotion.matches ? "instant" : "smooth"});
+    });
+  }
+
+  function renderStory(entry) {
+    byId("edition").textContent = entry.id.toUpperCase() + "  ·  " + entry.year;
+    prev.hidden = next.hidden = editions.length === 1;
+    prev.disabled = current === 0;
+    next.disabled = current === editions.length - 1;
+    const title = element("h2", entry.title);
+    title.id = "online-title";
+    const meta = element("p", entry.date + "  ·  " + entry.format, "ann-date");
+    const cover = anniversaryCover(Number(entry.id.slice(2)));
+    const actions = element("div", "", "ann-actions");
+    const archive = element("button", "Из архива", "ann-archive");
+    archive.type = "button";
+    archive.title = entry.image + " · " + entry.posted;
+    archive.setAttribute("aria-haspopup", "dialog");
+    archive.addEventListener("click", () => {
+      enlargedPhoto.src = "assets/online/" + entry.id + ".jpg";
+      enlargedPhoto.alt = entry.image;
+      const credit = element("p", "Из архива Владимира Езерского · " + entry.posted, "ann-credit");
+      photo.append(credit);
+      photo.addEventListener("close", () => credit.remove(), {once:true});
+      photo.showModal();
+    });
+    const shortcut = element("button", "Участники ↓", "ann-skip");
+    shortcut.type = "button";
+    shortcut.hidden = true;
+    actions.append(archive, shortcut);
+    story.replaceChildren(cover, title, meta, actions, element("p", entry.question, "ann-question"));
+    for (const paragraph of entry.text) story.append(element("p", paragraph));
+    if (entry.quote) {
+      const quote = element("blockquote", entry.quote);
+      quote.append(element("cite", entry.credit));
+      story.append(quote);
+    }
+    if (entry.countries || entry.geography) {
+      const geo = element("section", "", "ann-geo");
+      if (entry.countries) {
+        const total = entry.countries.reduce((sum, country) => sum + country.count, 0);
+        const list = element("dl", "", "ann-countries");
+        for (const country of entry.countries) {
+          list.append(element("dt", country.name), element("dd", country.count));
+        }
+        const plural = new Intl.PluralRules("ru");
+        const people = {one: "участник", few: "участника", many: "участников"};
+        const n = entry.countries.length;
+        const heading = total + " " + people[plural.select(total)] + " из " + n +
+          (plural.select(n) === "one" ? " страны" : " стран");
+        geo.append(element("h3", heading), list);
+      } else {
+        geo.append(element("h3", "География участников"), element("p", entry.geography));
+      }
+      if (entry.related) {
+        const link = element("a", entry.related[1] + " ↗");
+        link.href = "#" + entry.related[0];
+        geo.append(link);
+      }
+      story.append(geo);
+    }
+    showParticipants(entry, story, shortcut);
+    const following = editions[current + 1];
+    const link = element("a", "", "ann-follow");
+    link.href = following ? "#" + following.id : "#first-flight";
+    link.append(element("span", following ? following.id.toUpperCase() + " · " + following.year + " →" : "К началу · 13 октября 2007 →"),
+      element("strong", following ? following.question : "Первый полёт AlfaGravity"));
+    story.append(link);
+    story.scrollTop = 0;
+  }
+
+  function clearPins() {
+    for (const pin of pins) pin.remove();
+    pins.length = 0;
+  }
+
+  function locate() {
+    clearPins();
+    const entry = editions[current];
+    const map = getMap();
+    if (!entry || !map) return;
+    for (const place of entry.countries ?? (entry.city ? [entry.city] : [])) {
+      const mark = element("span", "", "ann-place");
+      if (place.side) mark.dataset.side = place.side;
+      mark.title = place.country ? place.name + ", " + place.country : place.name + " · " + place.count;
+      mark.setAttribute("role", "img");
+      mark.setAttribute("aria-label", mark.title);
+      mark.append(element("span", place.name));
+      pins.push(new maplibregl.Marker({element: mark, subpixelPositioning: true, opacityWhenCovered: 0})
+        .setLngLat(place.center).addTo(map));
+    }
+  }
+
+  // Один глобус для обоих режимов. На орбите меняется размер Земли, а не координаты событий.
+  function fit(animate = false) {
+    if (!active()) return;
+    const map = getMap();
+    if (!map || !saved.camera) return;
+    const diameter = Math.max(72, orbit.clientWidth - Math.round(points[0].getBoundingClientRect().width) - 20);
+    map.resize();
+    if (diameter === size && !animate) return;
+    size = diameter;
+    const options = {
+      center: animate ? [28, 32] : map.getCenter(), bearing: 0, pitch: 0,
+      zoom: Math.log2(diameter / 172),
+      duration: animate && !reducedMotion.matches ? 740 : 0
+    };
+    map.stop().easeTo(options, {atlasMove: true});
+  }
+
+  function mapReady() {
+    const map = getMap();
+    if (!active() || !map || saved.camera) return;
+    map.stop();
+    saved.camera = {center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing()};
+    saved.minZoom = map.getMinZoom();
+    saved.handlers = [map.scrollZoom, map.boxZoom, map.keyboard, map.doubleClickZoom,
+      map.touchZoomRotate, map.touchPitch, map.dragRotate].filter(h => h?.isEnabled());
+    for (const h of saved.handlers) h.disable();
+    atlas.classList.add("earth-ready");
+    map.setProjection({type:"globe"});
+    map.setMinZoom(-2);
+    fit(true);
+    locate();
+  }
+
+  function show(i) {
+    const entering = !active();
+    if (entering) {
+      const projection = modes.find(b => b.getAttribute("aria-pressed") === "true").dataset.projection;
+      const placeId = getPlaceId();
+      saved = {projection, hash: placeId ? "#" + placeId : ""};
+      document.querySelectorAll("#event-detail video").forEach(v => v.pause());
+      atlas.classList.add("is-online");
+      scene.hidden = false;
+      toggle.setAttribute("aria-pressed", "true");
+      for (const b of modes) {
+        b.setAttribute("aria-pressed", "false");
+        b.disabled = false;
+      }
+    }
+    const previous = current;
+    current = i;
+    points.forEach((p, j) => p.setAttribute("aria-pressed", String(j === i)));
+    panel.hidden = !editions[i];
+    if (editions[i]) {
+      const focusStory = story.contains(document.activeElement);
+      renderStory(editions[i]);
+      if (focusStory || (document.activeElement === next && next.disabled) || (document.activeElement === prev && prev.disabled)) story.focus({preventScroll:true});
+    } else {
+      points[previous]?.focus({preventScroll:true});
+    }
+    if (location.hash !== hashFor(i)) replaceHash(hashFor(i));
+    if (entering) mapReady();
+    else {
+      fit();
+      locate();
+    }
+  }
+
+  function exit(projection = saved.projection, restoreHash = true) {
+    const map = getMap();
+    clearPins();
+    scene.hidden = panel.hidden = true;
+    atlas.classList.remove("is-online", "earth-ready");
+    toggle.setAttribute("aria-pressed", "false");
+    for (const b of modes) {
+      b.disabled = !map;
+      b.setAttribute("aria-pressed", String(b.dataset.projection === projection));
+    }
+    if (map && saved.camera) {
+      map.stop().resize().setProjection({type:projection});
+      map.jumpTo(saved.camera, {atlasMove:true});
+      map.setMinZoom(saved.minZoom);
+      for (const h of saved.handlers) h.enable();
+    }
+    if (restoreHash) replaceHash(saved.hash);
+    saved = null;
+    current = -1;
+    size = 0;
+    onReturn();
+  }
+
+  function isOnlineHash(hash) {
+    return hash === "#online" || editions.some(entry => "#" + entry.id === hash);
+  }
+  function route(hash) {
+    if (isOnlineHash(hash)) {
+      show(editions.findIndex(entry => "#" + entry.id === hash));
+      return true;
+    }
+    if (active()) exit(saved.projection, false);
+    return false;
+  }
+
+  new ResizeObserver(() => fit()).observe(orbit);
+  toggle.addEventListener("click", () => { if (!active()) show(0); });
+  close.addEventListener("click", () => show(-1));
+  prev.addEventListener("click", () => show(current - 1));
+  next.addEventListener("click", () => show(current + 1));
+  return {
+    get active() { return active(); },
+    back: () => current >= 0 ? show(-1) : exit(),
+    route, exit, mapReady
+  };
+}
