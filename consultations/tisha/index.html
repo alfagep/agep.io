@@ -4,9 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Тиша Когай-Езерская — Онлайн консультации AlfaGravity</title>
-    <meta name="description" content="Идеолог AlfaGravity. 14-лет личной практики." />
+    <meta name="description" content="Индивидуальная консультация с Тишей Когай-Езерской. Оборудование, самостоятельная практика, искусство полёта и телесная осознанность. Zoom, 60 минут, €50." />
     <link rel="stylesheet" href="../../styles.css?v=consultations-1" />
     <link rel="stylesheet" href="../consultations.css?v=portraits-1" />
+    <link rel="stylesheet" href="./tisha.css" />
+    <link rel="stylesheet" href="../booking.css?v=1" />
+    <script defer src="../booking.js?v=1"></script>
   </head>
   <body class="consult-page">
     <header class="site-header consult-header">
@@ -22,14 +25,46 @@
       </a>
     </header>
 
-    <main class="consult-profile">
-      <img src="portrait.jpg" width="1024" height="1280" alt="" />
-      <div>
+    <main class="tisha">
+      <header class="host">
+        <img src="portrait.jpg" width="1024" height="1280" alt="" />
+        <div>
+          <h1>Тиша <span class="family-name">Когай-Езерская</span></h1>
+          <p>Идеолог AlfaGravity</p>
+          <p>14 лет личной практики</p>
+        </div>
+      </header>
+
+      <section class="offer" aria-labelledby="topics">
         <p class="consult-label">Онлайн консультации AlfaGravity</p>
-        <h1>Тиша <span class="family-name">Когай-Езерская</span></h1>
-        <p class="person-role">Идеолог AlfaGravity</p>
-        <p>14-лет личной практики</p>
-      </div>
+        <h2 id="topics">Темы консультации:</h2>
+        <ul>
+          <li>Выбор и приобретение оборудования.</li>
+          <li>Особенности его установки.</li>
+          <li>Основы самостоятельной практики.</li>
+          <li>Основополагающее правило AlfaGravity и&nbsp;безопасность движения.</li>
+          <li>Освоение искусства полёта</li>
+          <li>Развитие гибкости и телесной осознанности</li>
+          <li>Познание себя посредством движения собственного тела</li>
+        </ul>
+
+        <dl class="terms">
+          <div><dt>Формат:</dt><dd>Zoom</dd></div>
+          <div><dt>Продолжительность:</dt><dd>60 минут</dd></div>
+          <div><dt>Стоимость:</dt><dd>€50</dd></div>
+        </dl>
+        <p>С твоего согласия консультация записывается, и&nbsp;видеозапись остаётся у&nbsp;тебя для личного пользования.</p>
+        <p>Язык консультации – русский. При необходимости ты можешь пригласить своего переводчика.</p>
+
+        <button class="consult-link" type="button" id="book" data-consultant="tisha" aria-haspopup="dialog" aria-controls="booking" hidden>
+          Записаться на консультацию
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M2 10h16m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <noscript><a class="consult-link" href="https://t.me/A_A_T_K_E">Записаться через Telegram</a></noscript>
+      </section>
     </main>
+
   </body>
 </html>
