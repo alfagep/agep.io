@@ -395,7 +395,7 @@
       .event-detail .place { padding-right: 2.4rem; font-size: .86rem; color: var(--gold); }
       .event-detail .street { display: block; }
       .event-detail h2 { margin: .4rem 0 .55rem; font-size: clamp(1.42rem, 2.5vw, 1.85rem); }
-      #spb-yo-space-title, #chisinau-ansuya-title, #phangan-diakov-title { text-wrap: balance; }
+      #spb-yo-space-title, #chisinau-ansuya-title, #phangan-diakov-title, #odesa-caleton-title { text-wrap: balance; }
       .event-detail .date { font-size: .95rem; }
 
       .event-detail .coordinates {
@@ -531,9 +531,9 @@
       /* Разные пропорции кадров. Сохраняем полную высоту полёта в обеих миниатюрах. */
       .event-gallery.phangan-season { grid-template-columns: 1fr 2fr; }
       .event-gallery.phangan-garden { grid-template-columns: 1fr 1.24fr; }
-      #phangan-diakov .event-gallery img { aspect-ratio: auto; }
+      #phangan-diakov .event-gallery img, #odesa-caleton .event-gallery img { aspect-ratio: auto; }
       #phangan-diakov .event-gallery .photo-trigger { align-content: center; }
-      #phangan-diakov .flight-quote {
+      #phangan-diakov .flight-quote, #odesa-caleton .flight-quote {
         display: block;
         margin: .55rem 0 .3rem;
         color: var(--text);
@@ -3427,7 +3427,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
               <p class="archive-credit">Фото из архива Владимира Езерского</p>
             </div>
           </article>
-          <article class="event-card--photo" data-place="dolphin" id="odesa-dolphin" aria-labelledby="odesa-dolphin-title" hidden>
+          <article class="event-card--photo" data-place="dolphin" id="odesa-dolphin" data-note="Дельфин" aria-labelledby="odesa-dolphin-title" hidden>
             <header>
               <p class="place">
                 Одесса, Одесская область, Украина
@@ -3523,6 +3523,48 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             </figure>
             <p class="event-description gallery-lead">Осенью 2013 года Евгений Фурман пришёл на занятия AlfaGravity на пляже «Дельфин». В 2014 году он купил швейную машинку и начал делать сандалии и пальцепы для себя и друзей. Когда появились заказы, Евгений собрал команду. Сначала она работала со швейным цехом, а затем организовала собственное производство. Так появилось оборудование под маркой Octopus for AlfaGravity.</p>
           </article>
+          <article class="event-card--photo dynamics-story" data-place="dolphin" id="odesa-caleton" data-note="Caleton" aria-labelledby="odesa-caleton-title" hidden>
+            <header>
+              <p class="place">Одесса, Одесская область, Украина<span class="street">Пляж «Калетон»</span></p>
+              <h2 id="odesa-caleton-title">Caleton. Первое утро AlfaGravity</h2>
+              <p class="date"><time datetime="2014-07-24">24 июля 2014 года</time></p>
+            </header>
+            <figure class="archive-photo gallery-lead">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить коллаж первого утра на Калетоне">
+                <img src="assets/caleton-2014-07-24.jpg" width="843" height="843" loading="lazy" alt="Девять кадров первого утра на Калетоне. Участники летают на подвесах у самой кромки моря" />
+              </button>
+              <figcaption><span class="flight-quote">«Одесса... Сегодня первое утро занятий на Калетоне :-)»</span>Владимир Езерский, <time datetime="2014-07-24">24 июля 2014 года</time></figcaption>
+            </figure>
+            <div class="gallery-lead">
+              <p class="event-description">На одесском пляже «Калетон» Владимир Езерский создал место для AG-полётов. Раму с подвесами поставили у самой воды.</p>
+              <p class="event-description">Ещё 17 мая Владимир написал о договорённости с Дмитрием Гайдуковичем. Замысел их совместного проекта он выразил одной строкой — «AlfaGravity+Caleton=Отдых у моря».</p>
+              <p class="event-description">На полёты собирались с шести до восьми утра. 28 июля под новым коллажем появилась подпись Владимира — «Одесса... Утро... Caleton... Ещё и перезагрузку сознания устроили, напоследок, перед купанием в море :-)»</p>
+            </div>
+            <div class="event-gallery archive-photos" role="group" aria-label="Из архива Владимира Езерского">
+              <figure class="archive-photo">
+                <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить коллаж к записи о договорённости">
+                  <img src="assets/caleton-2014-05-17.jpg" width="843" height="843" loading="lazy" alt="Три портрета из записи о совместном проекте AlfaGravity и Caleton" />
+                </button>
+                <figcaption><strong>Договорённость</strong><time datetime="2014-05-17">17 мая 2014</time></figcaption>
+              </figure>
+              <figure class="archive-photo">
+                <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить коллаж с утренних полётов 28 июля">
+                  <img src="assets/caleton-2014-07-28.jpg" width="843" height="843" loading="lazy" alt="Утренние занятия на пляже. На одном из снимков девушка в полосатой футболке летит над песком" />
+                </button>
+                <figcaption><strong>Перед купанием</strong><time datetime="2014-07-28">28 июля 2014</time></figcaption>
+              </figure>
+              <p class="archive-credit">Из архива Владимира Езерского</p>
+            </div>
+            <div class="gallery-lead">
+              <a class="related-event" href="https://www.youtube.com/watch?v=2QLGi3AsThs" target="_blank" rel="noopener noreferrer">«с6до8» · 10 серия, 31 июля 2014 · YouTube ↗</a>
+              <a class="related-event" href="https://www.youtube.com/watch?v=RhBT0hupk8o" target="_blank" rel="noopener noreferrer">AlfaGravity — PILOT · YouTube ↗</a>
+              <p class="archive-credit">PILOT. Утренняя практика Владимира Езерского на Калетоне. Съёмка и монтаж Павла Сергеева.</p>
+            </div>
+            <div class="gallery-lead">
+              <p class="event-description">Алексей Козырь вспоминает, что именно на Калетоне он рассказал Вячеславу Дьякову об острове Панган.</p>
+              <button class="related-event" type="button" data-related-event="phangan-diakov" aria-controls="event-detail">Вячеслав Дьяков на Пангане →</button>
+            </div>
+          </article>
           <article class="event-card--photo" data-place="uspenska" id="odesa-uspenska" aria-labelledby="odesa-uspenska-title" hidden>
             <header>
               <p class="place">
@@ -3558,6 +3600,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             <div class="gallery-lead">
               <p class="event-description">В Одессе Слава приходил на открытые AG-полёты, которые Владимир Езерский бесплатно проводил в студии «Атмосфера».</p>
               <p class="event-description">Алексей Козырь вспоминает, что рассказал Славе о Пангане на одесском пляже «Калетон». На этом пляже Владимир Езерский создал место для AG-полётов.</p>
+              <button class="related-event" type="button" data-related-event="odesa-caleton" aria-controls="event-detail">← Первое утро на Caleton в Одессе</button>
               <p class="event-description">В январе 2015 года Слава начал проводить AG-полёты на Пангане. Площадку он устроил под открытым небом. По словам Владимира, именно Слава первым привёз AlfaGravity в Таиланд.</p>
             </div>
             <figure class="archive-photo gallery-lead">
@@ -4108,7 +4151,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           sunny: { area: "zaporizhzhia", center: stationaryDeviceLocation, name: "Солнечный", label: "Солнечный · 2008" },
           kopernyka: { area: "lutsk", center: lutskCourtyard, name: "Коперника, 43", label: "Коперника · 2011" },
           inter: { area: "lutsk", center: interAtletika, name: "Інтер Атлетика", label: "Інтер Атлетика · 2013" },
-          dolphin: { area: "odesa", center: odesaDolphin, name: "Дельфин", label: "Дельфин · 2013" },
+          dolphin: { area: "odesa", center: odesaDolphin, name: "Дельфин · Caleton", labelByYear: true },
           atmosfera: { area: "odesa", center: odesaAtmosfera, name: "Атмосфера", label: "Атмосфера · 2013" },
           octopus: { area: "odesa", center: odesaCity, name: "Octopus", label: "Octopus · 2014", position: "label-below", eventZoom: 12.2 },
           uspenska: { area: "odesa", center: odesaUspenska, name: "Успенская, 66", position: "label-above" },
@@ -4231,7 +4274,13 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           trail.replaceChildren();
           path.forEach(node => {
             const el = node === scope ? span("") : button("", () => navigate(node));
-            el.append(span(node.name, "place-name"));
+            let name = node.name;
+            if (node.labelByYear) {
+              const items = entries(node);
+              if (selectedEvent?.place === node) name = selectedEvent.card.dataset.note;
+              else if (items.length === 1) name = items[0].card.dataset.note;
+            }
+            el.append(span(name, "place-name"));
             if (node !== scope) el.title = "Вернуться · " + node.name;
             trail.append(el);
           });
@@ -4499,8 +4548,10 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             node.inView = n > 0 && (node.kind === "country" || scope === all ||
               (country === ancestry(node)[0] && (area === country || (point ? node.parent : node) === area)));
             marker.querySelector(".flight-dot").textContent = point && n < 2 ? "" : String(n);
-            const label = (node === selectedEvent?.place && node.selectedLabel) || node.label || node.name;
-            if (node.selectedLabel) marker.querySelector(".flight-label").textContent = label;
+            const single = node.labelByYear && n === 1 && entries(node)[0];
+            const label = single ? single.card.dataset.note + " · " + single.from
+              : (node === selectedEvent?.place && node.selectedLabel) || node.label || node.name;
+            if (node.selectedLabel || node.labelByYear) marker.querySelector(".flight-label").textContent = label;
             marker.setAttribute("aria-label", label + " · " + (point && n === 1 ? entries(node)[0].title : countLabel(n)));
             marker.setAttribute("aria-expanded", String(node === openPlace || node === selectedEvent?.place));
             marker.classList.toggle("has-card", node === selectedEvent?.place);
