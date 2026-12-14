@@ -378,6 +378,71 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         { name: "Россия", count: 2, center: [89, 59], side: "above" }
       ],
       partial: true
+    },
+    {
+      id: "ag19", year: 2026, date: "С 13 октября 2026 года", format: "Zoom",
+      title: "Путешествие в среде свободы слова в свободном окружении",
+      lead: "Последний год генезиса AGEP. Первый год трёхгодичной программы. Ведущие — Владимир Езерский и Максим Поратуй.",
+      coreDates: "13 октября — 9 ноября 2026",
+      question: "Что делать, когда дорога на карте кончилась?",
+      image: "Два путешественника. Одна карта. Первый идёт только по нанесённым дорогам.",
+      secondSlide: {file: "ag19-traveller.jpg", alt: "Второй смотрит на саму местность. Он может нанести на карту то, чего на ней ещё нет."},
+      posted: "13-я встреча AG19 · 31 октября 2026",
+      text: [
+        "У двух путешественников одна и та же карта. Первый дошёл до конца нарисованной дороги и остановился. Второй поднял глаза. А куда ведёт вон та тропа?",
+        "Этих путешественников участники увидели на слайдах 31 октября. Речь в тот день шла о словах. Если словарь — наша карта, то как рассказать другому о том, для чего в нём ещё нет названия?",
+        "За пять дней до этой встречи Тиша Когай-Езерская и Артур Крафт устроили себе «Первые шаги на танцполе». Артур пошутил, что уже надел чешки. Владимир открыл на экране таблицу OpenHod.",
+        "На пересечении «самоощущения» и «созвучия» была пустая клетка. Как назвать то, что сейчас произошло между ними? Артур колебался между «наполнением» и «расширением». Выбрали «расширение». И тут же возник новый вопрос. А что именно расширилось?"
+      ],
+      quote: "«Край готовых названий не является краем мира».",
+      credit: "Название тринадцатой встречи AG19",
+      programLabel: "19 встреч ядерного курса",
+      program: [
+        "13 октября · 8 переходов AG19",
+        "14 октября · Энергия звучания, или буквальные истины",
+        "16 октября · Влюбиться в «любопытство» и «вопрос»",
+        "17 октября · Мастерство создавать вопросы",
+        "19 октября · Жить жизнь — это искусство",
+        "20 октября · Искусство задавать вопросы",
+        "22 октября · Открытое корыто",
+        "23 октября · Свободно общаться в любом окружении",
+        "25 октября · Инстинкт достоинства",
+        "26 октября · Танец сознания. Танец сознанием. Танец сознаний",
+        "28 октября · Объём слова",
+        "29 октября · Распознавать больше, чем названо",
+        "31 октября · Край готовых названий не является краем мира",
+        "1 ноября · Именовать то, что другие пока не способны заметить",
+        "3 ноября · Жизненный цикл смысла в вербальном языке",
+        "4 ноября · Управлять движением смыслов",
+        "6 ноября · Место сидения определяет точку зрения",
+        "7 ноября · Контролировать значение слов в своей жизни",
+        "9 ноября · Капитализация"
+      ],
+      annualDates: "С 13 ноября 2026 года · программа продолжается",
+      after: "«Влюбиться в „любопытство“ и „вопрос“» — так называлась третья встреча ядерного курса. В декабре участники вернулись к её теме. На этот раз у них два акта по девять суток.",
+      annualText: "На этапе «Мастерство создавать вопросы» Владимир предложил каждому подумать о своей жизни как об авторском проекте.",
+      last: "Где я намерен применять мастерство создавать вопросы?",
+      annualLabel: "Первые четыре акта годовой программы",
+      annualProgram: [
+        { stage: "I. Настрой", topics: [
+          "13 ноября · Устройство акта и этапа",
+          "22 ноября · Исходные условия AGEP"
+        ] },
+        { stage: "II. Мастерство создавать вопросы", topics: [
+          "1 декабря · 12 проектных функционалов",
+          "10 декабря · Новичку везёт. Мастер везёт."
+        ] }
+      ],
+      memberRoles: { "maksym-poratui": "Соведущий и участник" },
+      globeCenter: [40, 48],
+      countries: [
+        { name: "Россия", count: 5, center: [89, 59], side: "above" },
+        { name: "Украина", count: 2, center: [33.3, 50.25], side: "right" },
+        { name: "Молдова", count: 1, center: [28.5, 46.65], side: "below-right" },
+        { name: "Польша", count: 1, center: [19.15, 52.1], side: "above-left" },
+        { name: "Черногория", count: 1, center: [19.26, 42.71], side: "left" }
+      ],
+      partial: true
     }
   ];
 
@@ -477,6 +542,11 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             "anchor": "ag18",
             "year": "2025",
             "title": "AG18 · Гравитация жизни. Язык эмоций. Авторский сценарий жизни"
+          },
+          {
+            "anchor": "ag19",
+            "year": "2026",
+            "title": "AG19 · Путешествие в среде свободы слова в свободном окружении"
           }
         ]
       },
@@ -882,6 +952,11 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             "anchor": "ag18",
             "year": "2025",
             "title": "AG18 · Гравитация жизни. Язык эмоций. Авторский сценарий жизни"
+          },
+          {
+            "anchor": "ag19",
+            "year": "2026",
+            "title": "AG19 · Путешествие в среде свободы слова в свободном окружении"
           }
         ]
       },
@@ -931,6 +1006,11 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             "anchor": "ag18",
             "year": "2025",
             "title": "AG18 · Гравитация жизни. Язык эмоций. Авторский сценарий жизни"
+          },
+          {
+            "anchor": "ag19",
+            "year": "2026",
+            "title": "AG19 · Путешествие в среде свободы слова в свободном окружении"
           }
         ]
       },
@@ -942,6 +1022,83 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             "anchor": "ag18",
             "year": "2025",
             "title": "AG18 · Гравитация жизни. Язык эмоций. Авторский сценарий жизни"
+          }
+        ]
+      },
+      "maksym-poratui": {
+        "name": "Максим Поратуй",
+        "avatar": "assets/portraits/maksym-poratui.jpg",
+        "links": [
+          {
+            "anchor": "ag19",
+            "year": "2026",
+            "title": "AG19 · Путешествие в среде свободы слова в свободном окружении"
+          }
+        ]
+      },
+      "semyon-ag19": {
+        "name": "Семён",
+        "avatar": "assets/portraits/semyon-ag19.png",
+        "links": [
+          {
+            "anchor": "ag19",
+            "year": "2026",
+            "title": "AG19 · Путешествие в среде свободы слова в свободном окружении"
+          }
+        ]
+      },
+      "korkina": {
+        "name": "Лариса Коркина",
+        "avatar": "assets/portraits/korkina.jpg",
+        "links": [
+          {
+            "anchor": "ag19",
+            "year": "2026",
+            "title": "AG19 · Путешествие в среде свободы слова в свободном окружении"
+          }
+        ]
+      },
+      "kraft": {
+        "name": "Артур Крафт",
+        "avatar": "assets/portraits/kraft.jpg",
+        "links": [
+          {
+            "anchor": "ag19",
+            "year": "2026",
+            "title": "AG19 · Путешествие в среде свободы слова в свободном окружении"
+          }
+        ]
+      },
+      "okishev": {
+        "name": "Евгений Окишев",
+        "avatar": "assets/portraits/okishev.jpg",
+        "links": [
+          {
+            "anchor": "ag19",
+            "year": "2026",
+            "title": "AG19 · Путешествие в среде свободы слова в свободном окружении"
+          }
+        ]
+      },
+      "shatokhina": {
+        "name": "Ольга Шатохина",
+        "avatar": "assets/portraits/shatokhina.jpg",
+        "links": [
+          {
+            "anchor": "ag19",
+            "year": "2026",
+            "title": "AG19 · Путешествие в среде свободы слова в свободном окружении"
+          }
+        ]
+      },
+      "olga-poratui": {
+        "name": "Ольга Поратуй",
+        "avatar": "assets/portraits/olga-poratui.png",
+        "links": [
+          {
+            "anchor": "ag19",
+            "year": "2026",
+            "title": "AG19 · Путешествие в среде свободы слова в свободном окружении"
           }
         ]
       }
@@ -1254,14 +1411,59 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             "country": "RU"
           }
         ]
+      },
+      "ag19": {
+        "complete": false,
+        "members": [
+          {
+            "id": "tisha",
+            "country": "MD"
+          },
+          {
+            "id": "zholudeva",
+            "country": "ME"
+          },
+          {
+            "id": "apenyshev",
+            "country": "RU"
+          },
+          {
+            "id": "maksym-poratui",
+            "country": "PL"
+          },
+          {
+            "id": "semyon-ag19",
+            "country": "RU"
+          },
+          {
+            "id": "korkina",
+            "country": "RU"
+          },
+          {
+            "id": "kraft",
+            "country": "RU"
+          },
+          {
+            "id": "okishev",
+            "country": "RU"
+          },
+          {
+            "id": "shatokhina",
+            "country": "UA"
+          },
+          {
+            "id": "olga-poratui",
+            "country": "UA"
+          }
+        ]
       }
     }
   };
   const countryNames = new Intl.DisplayNames('ru', {type:'region'});
 
-  function participant(member, person, currentId) {
+  function participant(member, person, entry) {
     const row = element("li");
-    const links = person.links.filter(link => link.anchor !== currentId &&
+    const links = person.links.filter(link => link.anchor !== entry.id &&
       (editions.some(item => item.id === link.anchor) || byId(link.anchor)));
     const details = links.length ? element("details") : null;
     const head = element(details ? "summary" : "div", "", "ann-person");
@@ -1277,6 +1479,8 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
     const label = element("span");
     label.append(element("strong", person.name));
     if (member.country) label.append(element("small", countryNames.of(member.country)));
+    const role = entry.memberRoles?.[member.id];
+    if (role) label.append(element("small", role, "ann-role"));
     head.append(avatar, label);
     if (details) {
       head.title = "Другие события";
@@ -1303,7 +1507,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
     block.append(element("h3", participantHeading));
     const list = element("ul");
     for (const member of group.members) {
-      list.append(participant(member, roster.people[member.id], entry.id));
+      list.append(participant(member, roster.people[member.id], entry));
     }
     block.append(list);
     destination.append(block);
@@ -1333,8 +1537,21 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
       enlargedPhoto.src = embedded?.src ?? ("assets/online/" + (entry.archiveFile ?? entry.id + ".jpg"));
       enlargedPhoto.alt = entry.image;
       const credit = element("p", "Из архива Владимира Езерского · " + entry.posted, "ann-credit");
+      let second;
+      if (entry.secondSlide) {
+        second = element("img");
+        const slide = byId(entry.id + "-traveller-photo")?.content?.querySelector("img");
+        second.src = slide?.src ?? ("assets/online/" + entry.secondSlide.file);
+        second.alt = entry.secondSlide.alt;
+        photo.classList.add("ann-pair");
+        photo.append(second);
+      }
       photo.append(credit);
-      photo.addEventListener("close", () => credit.remove(), {once:true});
+      photo.addEventListener("close", () => {
+        credit.remove();
+        second?.remove();
+        photo.classList.remove("ann-pair");
+      }, {once:true});
       photo.showModal();
     });
     const shortcut = element("button", "Участники ↓", "ann-skip");
@@ -1392,7 +1609,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
     if (entry.annualProgram) {
       const plan = element("details", "", "ann-program ann-year");
       const total = entry.annualProgram.reduce((n, stage) => n + stage.topics.length, 0);
-      plan.append(element("summary", total + " актов годовой программы"));
+      plan.append(element("summary", entry.annualLabel ?? total + " актов годовой программы"));
       let start = 1;
       for (const stage of entry.annualProgram) {
         const topics = element("ol");
@@ -1417,7 +1634,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         const heading = total + " " + people[plural.select(total)] + " из " + n +
           (plural.select(n) === "one" ? " страны" : " стран");
         const names = {one: "имя", few: "имени", many: "имён"};
-        const caption = "В рабочем списке · " + total + " " + names[plural.select(total)] + " из " + n + (plural.select(n) === "one" ? " страны" : " стран");
+        const caption = "В списке курса · " + total + " " + names[plural.select(total)] + " из " + n + (plural.select(n) === "one" ? " страны" : " стран");
         geo.append(element("h3", entry.partial ? caption : heading), list);
       } else {
         geo.append(element("h3", "География участников"), element("p", entry.geography));
