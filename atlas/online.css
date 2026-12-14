@@ -262,6 +262,7 @@
 .ann-members:focus-visible { outline:1px solid var(--gold); outline-offset:4px; }
 .ann-program { margin: .4rem 0 1rem; border-top: 1px solid var(--line); }
 .ann-program summary { cursor: pointer; color: var(--gold); font-weight: 600; padding: .8rem 0; }
+.ann-year h4 { margin: .85rem 0 .35rem; color: var(--text); font-size: 1rem; }
 .ann-program ol { padding-left: 2rem; margin: 0 0 .9rem; }
 .ann-program li { padding: .18rem 0 .18rem .25rem; }
 .ann-program li::marker { color: var(--gold); font-variant-numeric: tabular-nums; }
@@ -323,6 +324,7 @@ summary.ann-person:hover strong, details[open] .ann-person strong { color:var(--
 .ann-avatar img[src$="/zholudeva.jpg"] { transform:scale(1.68) translate(5%, 19%); }
 .ann-avatar img[src$="/andreytsova.jpg"] { transform:scale(2.45) translate(-7%, 27%); }
 .ann-avatar img[src$="/tsapesh.jpg"] { transform:scale(2.85) translate(5%, -7%); }
+.ann-avatar img[src$="/viktoriya-ag18.jpg"] { transform:scale(2.74) translate(1%, 24.5%); }
 .ann-avatar img[src$="/razikov.jpg"] { transform:scale(2.88) translate(-.7%, 29.5%); }
 .ann-avatar img[src$="/apenyshev.jpg"] { transform:scale(2.1) translateY(24%); }
 #online-story blockquote {
