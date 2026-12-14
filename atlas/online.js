@@ -146,6 +146,50 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         { name: "Таиланд", count: 1, center: [101, 15.5], side: "left" }
       ],
       partial: true
+    },
+    {
+      id: "ag16", year: 2023, date: "Октябрь 2023 — октябрь 2024", format: "Zoom",
+      title: "AlfaGravity и свобода самовыражения",
+      lead: "AG16 – это первый год, в котором кристализовалась форма AGEP – состоящая из ядерного курса и годовой программы",
+      coreDates: "17 октября — 8 ноября 2023",
+      question: "Когда ты впервые полетел?",
+      image: "Владимир Езерский у доски с надписью «AlfaGravity и свобода самовыражения». Афиша к шестнадцатилетию AlfaGravity",
+      posted: "7 октября 2023",
+      text: [
+        "Может быть, когда мама или папа впервые взяли тебя на руки? Ты ещё не умел ходить, а уже перемещался по комнате. Выше, ниже, из стороны в сторону. Что ты тогда чувствовал?",
+        "На второй встрече Владимир Езерский предложил участникам вернуться к этому опыту. Накануне они осваивали чувство парения. Теперь предстояло уловить, чем полёт отличается от парения."
+      ],
+      quote: "«Путешествие чистого сознания через 4 свободы и 16 чувств».",
+      credit: "Из приглашения Владимира Езерского, 7 октября 2023 года",
+      introduction: "Два утра подряд участники встречались в Zoom. На третье утро — пауза. Так за 23 дня они исследовали четыре свободы. Каждой посвятили четыре встречи.",
+      steps: ["Пространство", "Отношение", "Время", "Общение"],
+      meetingsPerStep: 4,
+      programLabel: "Все 16 встреч ядерного курса",
+      program: [
+        "17 октября · Чувство парения", "18 октября · Чувство полёта",
+        "20 октября · Чувство движения", "21 октября · Чувство пространства",
+        "23 октября · Чувство гармонии", "24 октября · Чувство единства",
+        "26 октября · Чувство такта", "27 октября · Чувство меры",
+        "29 октября · Чувство ускорения", "30 октября · Чувство ритма",
+        "1 ноября · Чувство покоя", "2 ноября · Чувство времён",
+        "4 ноября · Чувство простоты", "5 ноября · Чувство пустоты",
+        "7 ноября · Чувство полноты", "8 ноября · Чувство вопроса"
+      ],
+      annualDates: "Ноябрь 2023 — октябрь 2024",
+      after: "У встречи 8 ноября оказалось два номера. Она стала шестнадцатой встречей ядерного курса и нулевой встречей годовой программы.",
+      annualText: "Владимир предложил каждому почувствовать свой вопрос года. Встречи в Zoom назначали раз в девять суток. Между ними участники взаимодействовали в закрытой Telegram-группе.",
+      last: "С каким вопросом ты готов прожить целый год?",
+      globeCenter: [51, 43],
+      globeScale: 0.94,
+      countries: [
+        { name: "Украина", count: 3, center: [33.3, 50.25], side: "right" },
+        { name: "Россия", count: 3, center: [89, 59], side: "above" },
+        { name: "Молдова", count: 1, center: [28.5, 46.65], side: "below-right" },
+        { name: "Италия", count: 1, center: [12.5, 42.5], side: "left" },
+        { name: "Черногория", count: 1, center: [19.26, 42.71], side: "above-left" },
+        { name: "Таиланд", count: 1, center: [101, 15.5], side: "left" }
+      ],
+      partial: true
     }
   ];
 
@@ -230,6 +274,11 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             "anchor": "ag15",
             "year": "2022",
             "title": "AG15 · Спецкурс к пятнадцатилетию AlfaGravity"
+          },
+          {
+            "anchor": "ag16",
+            "year": "2023",
+            "title": "AG16 · AlfaGravity и свобода самовыражения"
           }
         ]
       },
@@ -365,6 +414,11 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             "anchor": "ag11",
             "year": "2018",
             "title": "AG11 · 11 секретов AlfaGravity"
+          },
+          {
+            "anchor": "ag16",
+            "year": "2023",
+            "title": "AG16 · AlfaGravity и свобода самовыражения"
           }
         ]
       },
@@ -457,7 +511,13 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
       "martynov": {
         "name": "Сергей Мартынов",
         "avatar": "assets/portraits/martynov.jpg",
-        "links": []
+        "links": [
+          {
+            "anchor": "ag16",
+            "year": "2023",
+            "title": "AG16 · AlfaGravity и свобода самовыражения"
+          }
+        ]
       },
       "kaznodelova": {
         "name": "Ольга Казноделова",
@@ -508,6 +568,83 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         "name": "Радион Гареев",
         "avatar": "assets/portraits/gareev.jpg",
         "links": []
+      },
+      "tuzova": {
+        "name": "Алёна Тузова",
+        "avatar": "assets/portraits/tuzova.jpg",
+        "links": [
+          {
+            "anchor": "ag16",
+            "year": "2023",
+            "title": "AG16 · AlfaGravity и свобода самовыражения"
+          }
+        ]
+      },
+      "davydov": {
+        "name": "Роман Давыдов",
+        "avatar": "assets/portraits/davydov.jpg",
+        "links": [
+          {
+            "anchor": "ag16",
+            "year": "2023",
+            "title": "AG16 · AlfaGravity и свобода самовыражения"
+          }
+        ]
+      },
+      "goncharova": {
+        "name": "Ольга Гончарова",
+        "avatar": "assets/portraits/goncharova.jpg",
+        "links": [
+          {
+            "anchor": "ag16",
+            "year": "2023",
+            "title": "AG16 · AlfaGravity и свобода самовыражения"
+          }
+        ]
+      },
+      "malai": {
+        "name": "Gabriella Malai",
+        "avatar": "assets/portraits/malai.png",
+        "links": [
+          {
+            "anchor": "ag16",
+            "year": "2023",
+            "title": "AG16 · AlfaGravity и свобода самовыражения"
+          }
+        ]
+      },
+      "pribik": {
+        "name": "Владимир Прибик",
+        "avatar": "assets/portraits/pribik.png",
+        "links": [
+          {
+            "anchor": "ag16",
+            "year": "2023",
+            "title": "AG16 · AlfaGravity и свобода самовыражения"
+          }
+        ]
+      },
+      "plotnikova": {
+        "name": "Лидия Плотникова",
+        "avatar": "assets/portraits/plotnikova.jpg",
+        "links": [
+          {
+            "anchor": "ag16",
+            "year": "2023",
+            "title": "AG16 · AlfaGravity и свобода самовыражения"
+          }
+        ]
+      },
+      "zholudeva": {
+        "name": "Юля Жолудева",
+        "avatar": "assets/portraits/zholudeva.jpg",
+        "links": [
+          {
+            "anchor": "ag16",
+            "year": "2023",
+            "title": "AG16 · AlfaGravity и свобода самовыражения"
+          }
+        ]
       }
     },
     "courses": {
@@ -707,6 +844,51 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             "country": "MD"
           }
         ]
+      },
+      "ag16": {
+        "complete": false,
+        "members": [
+          {
+            "id": "tisha",
+            "country": "MD"
+          },
+          {
+            "id": "bardina",
+            "country": "RU"
+          },
+          {
+            "id": "martynov",
+            "country": "TH"
+          },
+          {
+            "id": "tuzova",
+            "country": "RU"
+          },
+          {
+            "id": "davydov",
+            "country": "RU"
+          },
+          {
+            "id": "goncharova",
+            "country": "UA"
+          },
+          {
+            "id": "malai",
+            "country": "IT"
+          },
+          {
+            "id": "pribik",
+            "country": "UA"
+          },
+          {
+            "id": "plotnikova",
+            "country": "UA"
+          },
+          {
+            "id": "zholudeva",
+            "country": "ME"
+          }
+        ]
       }
     }
   };
@@ -798,7 +980,10 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
     if (entry.invitation) {
       story.append(question, element("p", entry.invitation), element("p", entry.format, "ann-format"), title);
     } else {
-      story.append(title, element("p", entry.date + "  ·  " + entry.format, "ann-date"), actions, question);
+      story.append(title, element("p", entry.date + "  ·  " + entry.format, "ann-date"), actions);
+      if (entry.lead) story.append(element("p", entry.lead, "ann-lead"));
+      if (entry.coreDates) story.append(element("h3", "Ядерный курс", "ann-stage"), element("p", entry.coreDates, "ann-date"));
+      story.append(question);
     }
     for (const block of entry.text) {
       if (typeof block === "string") {
@@ -820,8 +1005,10 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
       table.setAttribute("aria-label", "Темы по номерам встреч");
       let from = 1;
       entry.steps.forEach((topic, i) => {
-        table.append(element("dt", i ? from + "–" + (from + i) : "1"), element("dd", topic));
-        from += i + 1;
+        const count = entry.meetingsPerStep ?? (i + 1);
+        const range = count === 1 ? String(from) : from + "–" + (from + count - 1);
+        table.append(element("dt", range), element("dd", topic));
+        from += count;
       });
       story.append(table);
     }
@@ -833,7 +1020,9 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
       program.append(element("summary", entry.programLabel ?? "Программа всех " + entry.program.length + " дней"), titles);
       story.append(program);
     }
+    if (entry.annualDates) story.append(element("h3", "Годовая программа", "ann-stage"), element("p", entry.annualDates, "ann-date"));
     if (entry.after) story.append(element("p", entry.after));
+    if (entry.annualText) story.append(element("p", entry.annualText));
     if (entry.last) story.append(element("p", entry.last, "ann-question"));
     if (entry.countries || entry.geography) {
       const geo = element("section", "", "ann-geo");

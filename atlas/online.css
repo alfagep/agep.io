@@ -146,6 +146,8 @@
 .ann-place[data-side="right"] > span { top: 50%; left: 1.1rem; translate: 0 -50%; }
 .ann-place[data-side="left"] > span { top: 50%; left: -.48rem; translate: -100% -35%; }
 .ann-place[data-side="above"] > span { top: -.45rem; translate: -50% -100%; }
+.ann-place[data-side="above-left"] > span { top: -1.5rem; translate: -60% -100%; }
+.ann-place[data-side="below-right"] > span { left: .8rem; top: .9rem; translate: 0; }
 #online-panel {
   min-height: 0;
   width: clamp(21rem, 35vw, 28rem);
@@ -204,6 +206,9 @@
 }
 .ann-cover svg { width: 100%; display: block; }
 #online-story .ann-cover { margin-bottom: 1rem; }
+#online-story .ann-lead { margin: 1rem 0; font: 1.25rem/1.36 Georgia,serif; text-wrap: pretty; }
+#online-story .ann-stage { margin: 1.15rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); font: 500 1.55rem/1.2 Georgia,serif; }
+#online-story .ann-stage + .ann-date { margin-bottom: .85rem; }
 #online-story .ann-date { margin-top: .4rem; margin-bottom: .15rem; }
 .ann-actions {
   display: flex;
@@ -309,6 +314,13 @@ summary.ann-person:hover strong, details[open] .ann-person strong { color:var(--
 .ann-avatar img[src$="/pelepyagina.jpg"] { object-position:50% 0; transform:scale(1.13) translate(5%, 4%); }
 .ann-avatar img[src$="/kaznodelova.jpg"] { object-position:50% 20%; transform:scale(2.22) translateX(5%); }
 .ann-avatar img[src$="/gareev.jpg"] { transform:scale(2.03) translateY(17%); }
+.ann-avatar img[src$="/tuzova.jpg"] { transform:scale(2.95) translate(-28%, 9%); }
+.ann-avatar img[src$="/goncharova.jpg"] { transform:scale(1.48) translate(3%, 4%); }
+.ann-avatar img[src$="/davydov.jpg"] { transform:scale(1.91) translate(-2%, 23%); }
+.ann-avatar img[src$="/plotnikova.jpg"] { transform:scale(2.27) translate(-1%, 27%); }
+.ann-avatar img[src$="/malai.png"] { transform:scale(1.29) translate(-2%, 6%); filter:brightness(1.22); }
+.ann-avatar img[src$="/pribik.png"] { object-position: 50% 100%; }
+.ann-avatar img[src$="/zholudeva.jpg"] { transform:scale(1.68) translate(5%, 19%); }
 #online-story blockquote {
   margin: 1.25rem 0;
   padding-left: 1rem;
