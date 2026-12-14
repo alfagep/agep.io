@@ -128,7 +128,7 @@ function createAtlasCommunity({ events, online, getContext }) {
     );
     body.append(choices);
     const info=el("div","","cm-footnote");
-    info.append(icon("lock"),"Для подтверждения понадобится Telegram. Предложение увидит Владимир Езерский. В Атлас оно попадёт только после проверки.");
+    info.append(icon("lock"),"Для подтверждения понадобится Telegram. В Атлас оно попадёт после модерации.");
     foot.append(info);
   }
   function selectTarget() {
