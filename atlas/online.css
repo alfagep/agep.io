@@ -303,7 +303,7 @@ summary.ann-person:hover strong, details[open] .ann-person strong { color:var(--
 .ann-avatar img[src$="/usova.png"] { transform:scale(1.24) translate(-2.5%, 2%); }
 .ann-avatar img[src$="/weltseele.png"] { object-position: 50% 0; }
 .ann-avatar img[src$="/potapova.png"] { transform:scale(1.28) translate(8%, 7%); }
-.ann-avatar img[src$="/avanesyan.jpg"] { transform:scale(1.52) translate(3%, 14%); }
+.ann-avatar img[src$="/avanesyan.jpg?v=ag17"] { transform:scale(2.06) translate(-1.2%, 14.3%); }
 .ann-avatar img[src$="/martynov.jpg"] { transform:scale(1.38) translate(1%, 8%); }
 .ann-avatar img[src$="/tulinov.jpg"] { transform:scale(2.25) translate(-2%, 23%); }
 .ann-avatar img[src$="/ivanchikov.jpg"] { transform:scale(1.21) translateY(8%); filter:brightness(1.22); }
@@ -321,6 +321,10 @@ summary.ann-person:hover strong, details[open] .ann-person strong { color:var(--
 .ann-avatar img[src$="/malai.png"] { transform:scale(1.29) translate(-2%, 6%); filter:brightness(1.22); }
 .ann-avatar img[src$="/pribik.png"] { object-position: 50% 100%; }
 .ann-avatar img[src$="/zholudeva.jpg"] { transform:scale(1.68) translate(5%, 19%); }
+.ann-avatar img[src$="/andreytsova.jpg"] { transform:scale(2.45) translate(-7%, 27%); }
+.ann-avatar img[src$="/tsapesh.jpg"] { transform:scale(2.85) translate(5%, -7%); }
+.ann-avatar img[src$="/razikov.jpg"] { transform:scale(2.88) translate(-.7%, 29.5%); }
+.ann-avatar img[src$="/apenyshev.jpg"] { transform:scale(2.1) translateY(24%); }
 #online-story blockquote {
   margin: 1.25rem 0;
   padding-left: 1rem;

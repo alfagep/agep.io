@@ -190,6 +190,56 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         { name: "Таиланд", count: 1, center: [101, 15.5], side: "left" }
       ],
       partial: true
+    },
+    {
+      id: "ag17", year: 2024, date: "Октябрь 2024 — октябрь 2025", format: "Zoom",
+      title: "Гравитация сознания",
+      coreDates: "13 октября — 6 ноября 2024",
+      question: "Можно ли красиво открыть коробку соли?",
+      image: "Афиша спецкурса «Гравитация сознания» к 17-летию AlfaGravity. Старт 13 октября 2024 года",
+      posted: "21 сентября 2024",
+      text: [
+        "На следующий день после первой встречи Тиша рассказала, как открывала новую коробку соли. Взялась за неё второпях и вдруг заметила, как некрасиво она это делает. Остановилась, повертела коробку в руках и нашла маленькое отверстие, через которое удобно высыпать соль.",
+        "Накануне Владимир Езерский предложил каждому в течение суток замечать, что для него самого красиво, а что некрасиво. В собственных движениях, словах, поступках. В чувствах, эмоциях, состояниях.",
+        "Так начались 17 встреч о том, как сформировать красивое сознание."
+      ],
+      quote: "«Озарения некрасивыми не бывают».",
+      credit: "Из презентации первой встречи AG17",
+      programLabel: "Все 17 встреч ядерного курса",
+      program: [
+        "13 октября · Выход из Матрицы. От закрытых отношений к открытым",
+        "14 октября · Искренность рождает озарение. Отношения из изобилия",
+        "16 октября · Вектор воли. Отношение к озарению",
+        "17 октября · Чуткий нрав. Отношение с озарением",
+        "19 октября · Внутренний наблюдатель. Проникновение вниманием. Отношение из озарения",
+        "20 октября · Сила красоты. Отношение для озарения",
+        "22 октября · Пробуждение воли. Отношение к озарениям",
+        "23 октября · Добрый нрав в отношениях с озарениями",
+        "25 октября · Внешний наблюдатель. Извлечение вниманием. Отношение из озарений",
+        "26 октября · Дух красоты. Отношение для озарений",
+        "28 октября · Центр и ось сознания",
+        "29 октября · Рост массы сознания",
+        "31 октября · Причина границы сознания",
+        "1 ноября · Сила слабости границ сознания",
+        "3 ноября · Суть осознания чистоты сознания",
+        "4 ноября · Могущество мощи чистого сознания",
+        "6 ноября · Сознание — истинная форма содержания"
+      ],
+      annualDates: "12 ноября 2024 — 7 октября 2025",
+      after: "В «Театре танца сознания» начался перформанс «Город озарений — Эврика». Каждому предстояло выбрать, кем он будет в событиях собственной жизни. Сценаристом? Режиссёром? Исполнителем? Зрителем?",
+      annualText: "Изменился и ритм. На то, что в ядерном курсе участники пробовали за одни сутки, в годовой программе отводилось восемнадцать — два акта по девять суток.",
+      last: "Сколько жизни ты намерен приумножить за год?",
+      globeCenter: [51, 43],
+      globeScale: 0.94,
+      countries: [
+        { name: "Молдова", count: 3, center: [28.5, 46.65], side: "below" },
+        { name: "Россия", count: 3, center: [89, 59], side: "above" },
+        { name: "Украина", count: 1, center: [33.3, 50.25], side: "right" },
+        { name: "Узбекистан", count: 1, center: [64.6, 41.5], side: "right" },
+        { name: "Черногория", count: 1, center: [19.26, 42.71], side: "above-left" },
+        { name: "Таиланд", count: 1, center: [101, 15.5], side: "left" }
+      ],
+      partial: true
     }
   ];
 
@@ -279,6 +329,11 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             "anchor": "ag16",
             "year": "2023",
             "title": "AG16 · AlfaGravity и свобода самовыражения"
+          },
+          {
+            "anchor": "ag17",
+            "year": "2024",
+            "title": "AG17 · Гравитация сознания"
           }
         ]
       },
@@ -419,6 +474,11 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             "anchor": "ag16",
             "year": "2023",
             "title": "AG16 · AlfaGravity и свобода самовыражения"
+          },
+          {
+            "anchor": "ag17",
+            "year": "2024",
+            "title": "AG17 · Гравитация сознания"
           }
         ]
       },
@@ -505,17 +565,38 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
       },
       "avanesyan": {
         "name": "Александр Аванесян",
-        "avatar": "assets/portraits/avanesyan.jpg",
-        "links": []
+        "avatar": "assets/portraits/avanesyan.jpg?v=ag17",
+        "links": [
+          {
+            "anchor": "ag15",
+            "year": "2022",
+            "title": "AG15 · Спецкурс к пятнадцатилетию AlfaGravity"
+          },
+          {
+            "anchor": "ag17",
+            "year": "2024",
+            "title": "AG17 · Гравитация сознания"
+          }
+        ]
       },
       "martynov": {
         "name": "Сергей Мартынов",
         "avatar": "assets/portraits/martynov.jpg",
         "links": [
           {
+            "anchor": "ag15",
+            "year": "2022",
+            "title": "AG15 · Спецкурс к пятнадцатилетию AlfaGravity"
+          },
+          {
             "anchor": "ag16",
             "year": "2023",
             "title": "AG16 · AlfaGravity и свобода самовыражения"
+          },
+          {
+            "anchor": "ag17",
+            "year": "2024",
+            "title": "AG17 · Гравитация сознания"
           }
         ]
       },
@@ -599,6 +680,11 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             "anchor": "ag16",
             "year": "2023",
             "title": "AG16 · AlfaGravity и свобода самовыражения"
+          },
+          {
+            "anchor": "ag17",
+            "year": "2024",
+            "title": "AG17 · Гравитация сознания"
           }
         ]
       },
@@ -643,6 +729,55 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             "anchor": "ag16",
             "year": "2023",
             "title": "AG16 · AlfaGravity и свобода самовыражения"
+          },
+          {
+            "anchor": "ag17",
+            "year": "2024",
+            "title": "AG17 · Гравитация сознания"
+          }
+        ]
+      },
+      "andreytsova": {
+        "name": "Людмила Андрейцова",
+        "avatar": "assets/portraits/andreytsova.jpg",
+        "links": [
+          {
+            "anchor": "ag17",
+            "year": "2024",
+            "title": "AG17 · Гравитация сознания"
+          }
+        ]
+      },
+      "tsapesh": {
+        "name": "Александра Цапеш",
+        "avatar": "assets/portraits/tsapesh.jpg",
+        "links": [
+          {
+            "anchor": "ag17",
+            "year": "2024",
+            "title": "AG17 · Гравитация сознания"
+          }
+        ]
+      },
+      "razikov": {
+        "name": "Умиджон Разиков",
+        "avatar": "assets/portraits/razikov.jpg",
+        "links": [
+          {
+            "anchor": "ag17",
+            "year": "2024",
+            "title": "AG17 · Гравитация сознания"
+          }
+        ]
+      },
+      "apenyshev": {
+        "name": "Иван Апёнышев",
+        "avatar": "assets/portraits/apenyshev.jpg",
+        "links": [
+          {
+            "anchor": "ag17",
+            "year": "2024",
+            "title": "AG17 · Гравитация сознания"
           }
         ]
       }
@@ -887,6 +1022,51 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           {
             "id": "zholudeva",
             "country": "ME"
+          }
+        ]
+      },
+      "ag17": {
+        "complete": false,
+        "members": [
+          {
+            "id": "tisha",
+            "country": "MD"
+          },
+          {
+            "id": "avanesyan",
+            "country": "MD"
+          },
+          {
+            "id": "andreytsova",
+            "country": "MD"
+          },
+          {
+            "id": "zholudeva",
+            "country": "ME"
+          },
+          {
+            "id": "goncharova",
+            "country": "UA"
+          },
+          {
+            "id": "bardina",
+            "country": "RU"
+          },
+          {
+            "id": "tsapesh",
+            "country": "RU"
+          },
+          {
+            "id": "razikov",
+            "country": "UZ"
+          },
+          {
+            "id": "martynov",
+            "country": "TH"
+          },
+          {
+            "id": "apenyshev",
+            "country": "RU"
           }
         ]
       }
