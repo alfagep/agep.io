@@ -395,7 +395,7 @@
       .event-detail .place { padding-right: 2.4rem; font-size: .86rem; color: var(--gold); }
       .event-detail .street { display: block; }
       .event-detail h2 { margin: .4rem 0 .55rem; font-size: clamp(1.42rem, 2.5vw, 1.85rem); }
-      #spb-yo-space-title, #chisinau-ansuya-title { text-wrap: balance; }
+      #spb-yo-space-title, #chisinau-ansuya-title, #phangan-diakov-title { text-wrap: balance; }
       .event-detail .date { font-size: .95rem; }
 
       .event-detail .coordinates {
@@ -528,7 +528,18 @@
         aspect-ratio: 1.5;
         object-fit: cover;
       }
-
+      /* Разные пропорции кадров. Сохраняем полную высоту полёта в обеих миниатюрах. */
+      .event-gallery.phangan-season { grid-template-columns: 1fr 2fr; }
+      .event-gallery.phangan-garden { grid-template-columns: 1fr 1.24fr; }
+      #phangan-diakov .event-gallery img { aspect-ratio: auto; }
+      #phangan-diakov .event-gallery .photo-trigger { align-content: center; }
+      #phangan-diakov .flight-quote {
+        display: block;
+        margin: .55rem 0 .3rem;
+        color: var(--text);
+        font: 1.14rem/1.25 Georgia, "Times New Roman", serif;
+        text-wrap: balance;
+      }
 
       .archive-photos .photo-trigger img { aspect-ratio: 1; }
       .archive-photos h3, .archive-photos .participant-intro { grid-column: 1 / -1; }
@@ -3492,6 +3503,10 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
               <figcaption>Из архива Владимира Езерского. <time datetime="2013-12-05">5 декабря 2013 года</time> AG-полёты в «Атмосфере».</figcaption>
             </figure>
             <p class="event-description gallery-lead">На пляже «Дельфин» Дмитрий Ромасенко познакомился с AlfaGravity. Вместе с женой Анной Моляровой они открыли студию «Атмосфера» на проспекте Гагарина. Первыми в этой студии начали практиковаться AG-полёты. Затем в «Атмосфере» стали расширяться развивающиеся направления.</p>
+            <div class="gallery-lead">
+              <p class="event-description">В 2014 году по утрам Владимир Езерский бесплатно проводил здесь открытые AG-полёты. Среди тех, кто приходил летать, был Вячеслав Дьяков.</p>
+              <button class="related-event" type="button" data-related-event="phangan-diakov" aria-controls="event-detail">Вячеслав Дьяков на Пангане →</button>
+            </div>
           </article>
           <article class="event-card--photo" data-place="octopus" id="odesa-octopus" aria-labelledby="odesa-octopus-title" hidden>
             <header>
@@ -3525,6 +3540,48 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
                 <img src="assets/uspenska-2015-10-07.jpg" width="800" height="600" loading="lazy" alt="Участница выполняет поперечный шпагат на подвесах AlfaGravity." />
               </button>
               <figcaption>Из архива Владимира Езерского. <time datetime="2015-10-07">7 октября 2015 года</time>. AG-полёт на Успенской.</figcaption>
+            </figure>
+          </article>
+          <article class="event-card--photo dynamics-story" data-place="phangan" id="phangan-diakov" aria-labelledby="phangan-diakov-title" hidden>
+            <header>
+              <p class="place">Остров Панган, Таиланд<span class="street">Метка острова</span></p>
+              <h2 id="phangan-diakov-title">Вячеслав Дьяков на Пангане</h2>
+              <p class="date"><time datetime="2015-01">Январь 2015 года</time></p>
+              <button class="related-event" type="button" data-related-event="odesa-atmosfera" aria-controls="event-detail">← Студия «Атмосфера» в Одессе</button>
+            </header>
+            <figure class="archive-photo gallery-lead">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить групповую фотографию на Пангане">
+                <img src="assets/phangan-group-2015-05-23.jpg" width="2048" height="1365" loading="lazy" alt="Участницы полётов и инструктор у зелёной рамы на песке под пальмами" />
+              </button>
+              <figcaption><span class="flight-quote">«Кто не висел на веревках, тот не был на Пангане)»</span>Вячеслав Дьяков, <time datetime="2015-05-23">23 мая 2015 года</time></figcaption>
+            </figure>
+            <div class="gallery-lead">
+              <p class="event-description">В Одессе Слава приходил на открытые AG-полёты, которые Владимир Езерский бесплатно проводил в студии «Атмосфера».</p>
+              <p class="event-description">Алексей Козырь вспоминает, что рассказал Славе о Пангане на одесском пляже «Калетон». На этом пляже Владимир Езерский создал место для AG-полётов.</p>
+              <p class="event-description">В январе 2015 года Слава начал проводить AG-полёты на Пангане. Площадку он устроил под открытым небом. По словам Владимира, именно Слава первым привёз AlfaGravity в Таиланд.</p>
+            </div>
+            <figure class="archive-photo gallery-lead">
+              <div class="event-gallery phangan-season">
+                <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фотографию полёта с поддержкой">
+                  <img src="assets/phangan-flight-2015-02-07.jpg" width="1365" height="2048" loading="lazy" alt="Инструктор поддерживает участницу полёта на открытой площадке среди зелени" />
+                </button>
+                <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить общий вид площадки">
+                  <img src="assets/phangan-frame-2015-11-10.jpg" width="960" height="720" loading="lazy" alt="Полёт над песком на разборном устройстве рядом с навесом" />
+                </button>
+              </div>
+              <figcaption>Из публикаций Leonid Tolstoy от <time datetime="2015-02-07">7 февраля</time> и Ксении Зенковой от <time datetime="2015-11-10">10 ноября 2015 года</time>.</figcaption>
+            </figure>
+            <p class="event-description gallery-lead">В феврале 2016 года Слава перенёс занятия в сад у водоёма в Чалокламе, неподалёку от водопада Paradise Waterfall. В марте он уже приглашал гостей в Gravy Garden на вечерние полёты и кино. Фильмы показывали с проектора.</p>
+            <figure class="archive-photo gallery-lead">
+              <div class="event-gallery phangan-garden">
+                <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фотографию занятия с инструктором">
+                  <img src="assets/phangan-coach-2016-02-15.jpg" width="900" height="744" loading="lazy" alt="Инструктор помогает участнице на подвесах во время дождя" />
+                </button>
+                <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фотографию самостоятельного полёта">
+                  <img src="assets/phangan-flight-2016-02-15.jpg" width="900" height="600" loading="lazy" alt="Участница летит на четырёх подвесах на фоне пальм" />
+                </button>
+              </div>
+              <figcaption>Из объявления Вячеслава Дьякова о переезде, <time datetime="2016-02-15">15 февраля 2016 года</time>.</figcaption>
             </figure>
           </article>
           <article class="event-card--photo dynamics-story" data-place="odesa-inber" id="odesa-bettagravi" aria-labelledby="odesa-bettagravi-title" hidden>
@@ -4021,14 +4078,18 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         const tipovaCenter = [28.9794, 47.6049];
         // Кишинёв, ул. Чуфля, 6. Метка здания Ansuya Yoga Centre.
         const ansuyaCiuflea = [28.844041, 47.010689];
-        const worldCenter = [52, 53];
+        // Метка острова. Точные координаты площадок Славы неизвестны.
+        // https://www.geodatos.net/en/coordinates/thailand/ko-pha-ngan
+        const phanganCenter = [100.02914, 9.75778];
+        const worldCenter = [60, 41];
         const zaporizhzhiaArea = [35.13, 47.78];
 
         // География задаётся один раз для каждого места. Даты и названия берутся из карточек.
         const countries = {
           ua: { name: "Украина", center: [30.4, 49.25], position: "label-above", css: "ukraine-marker" },
           md: { name: "Молдова", center: [28.5, 47.1], css: "moldova-marker" },
-          ru: { name: "Россия", center: [82, 60], position: "label-above" }
+          ru: { name: "Россия", center: [82, 60], position: "label-above" },
+          th: { name: "Таиланд", center: [101, 15.5] }
         };
         const areas = {
           zaporizhzhia: { name: "Запорожская область", country: "ua", center: zaporizhzhiaArea, zoom: 7.5, maxZoom: 8.5, position: "label-above", css: "region-marker" },
@@ -4039,6 +4100,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           tipova: { name: "Цыпово", country: "md" },
           chisinau: { name: "Кишинёв", country: "md" },
           petersburg: { name: "Санкт-Петербург", country: "ru" },
+          phangan: { name: "Панган", country: "th" },
           moscow: { name: "Москва", country: "ru", center: [37.6428, 55.7053], zoom: 10.5, maxZoom: 11.5, position: "label-above" }
         };
         const places = {
@@ -4057,6 +4119,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           ansuya: { area: "chisinau", center: ansuyaCiuflea, name: "Кишинёв", selectedLabel: "Ansuya Yoga" },
           dancepoint: { area: "moscow", center: moscowDancePoint, name: "Dance Point", label: "Москва · I курс", position: "label-above" },
           "yo-space": { area: "petersburg", center: yoSpaceGoncharnaya, name: "Санкт-Петербург", selectedLabel: "Yo Space" },
+          phangan: { area: "phangan", center: phanganCenter, name: "Панган", label: "Панган · январь 2015", eventZoom: 10.25 },
           pyatnitskaya: { area: "moscow", center: moscowPyatnitskaya, name: "Пятницкая", label: "Пятницкая · 2016" }
         };
         const countryOverviewZoom = 3;
