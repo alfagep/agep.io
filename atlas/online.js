@@ -1647,6 +1647,11 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
       story.append(geo);
     }
     showParticipants(entry, story, shortcut);
+    if (api.onStory) {
+      const additions = element("div");
+      story.append(additions);
+      api.onStory(additions, entry.id);
+    }
     const following = editions[current + 1];
     const link = element("a");
     const label = following ? following.id.toUpperCase() + " · " + following.year + " →" : "К началу · 13 октября 2007 →";
@@ -1792,9 +1797,17 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
   close.addEventListener("click", () => show(-1));
   prev.addEventListener("click", () => show(current - 1));
   next.addEventListener("click", () => show(current + 1));
-  return {
+  const api = {
+    catalog: editions.map(({id, title, year, date, text, question}) => {
+      const members = roster.courses[id]?.members || [];
+      return {
+        id, title: id.toUpperCase() + " · " + title, meta: "Онлайн · " + year,
+        keywords: [date, question, ...(text || []), ...members.map(m => roster.people[m.id]?.name)].join(" ")
+      };
+    }),
     get active() { return active(); },
     back: () => current >= 0 ? show(-1) : exit(),
     route, exit, mapReady
   };
+  return api;
 }
