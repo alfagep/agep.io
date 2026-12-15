@@ -210,9 +210,22 @@
         white-space: normal;
         text-wrap: balance;
       }
-      .flight-marker.label-above .flight-label {
+      .flight-marker.label-above .flight-label,
+      .russia-overview [data-place="yo-space"] .flight-label {
         top: auto;
         bottom: calc(100% + .1rem);
+      }
+      .russia-overview .moscow-marker .flight-label {
+        top: calc(100% + .1rem);
+        bottom: auto;
+      }
+      @container (max-height: 23rem) and (min-width: 30rem) {
+        .russia-overview [data-place="yo-space"] .flight-label {
+          left: calc(100% - .25rem);
+          top: 50%;
+          bottom: auto;
+          transform: translateY(-50%);
+        }
       }
       .flight-marker.label-right .flight-label {
         left: calc(100% - .25rem);
@@ -253,11 +266,16 @@
         }
       }
       @container (max-height: 15rem) {
-        .flight-marker:is([data-place="yo-space"], [data-place="ansuya"]).has-card .flight-label {
+        .flight-marker:is([data-place="yo-space"], [data-place="ansuya"], [data-place="liana"]).has-card .flight-label {
           left: auto;
           right: calc(100% - .25rem);
           top: 50%;
           transform: translateY(-50%);
+        }
+        .flight-marker[data-place="liana"].has-card .flight-label {
+          width: min(7rem, 50cqw - 1.7rem);
+          white-space: normal;
+          text-wrap: balance;
         }
       }
       @container (max-width: 40rem) or (max-height: 32rem) {
@@ -429,7 +447,8 @@
       .event-detail .street { display: block; }
       .event-detail h2 { margin: .4rem 0 .55rem; font-size: clamp(1.42rem, 2.5vw, 1.85rem); }
       #spb-yo-space-title, #chisinau-ansuya-title, #phangan-diakov-title, #odesa-caleton-title,
-      #moscow-alfa-gravity-club-title, #moscow-kursov-school-title, #zaporizhzhia-sefir-title { text-wrap: balance; }
+      #moscow-alfa-gravity-club-title, #moscow-kursov-school-title, #zaporizhzhia-sefir-title,
+      #yekaterinburg-liana-title { text-wrap: balance; }
       .event-detail .date { font-size: .95rem; }
 
       .event-detail .coordinates {
@@ -711,6 +730,7 @@
         align-items: center;
       }
       #moscow-kursov-school .kursov-flight { width: min(100%, 17.5rem, 32dvh); }
+      #yekaterinburg-liana .event-description a { color: var(--gold); text-underline-offset: .2em; }
       .club-intro, .club-ending { font: 500 1.16rem/1.32 Georgia, "Times New Roman", serif; }
       #moscow-alfa-gravity-club .club-intro p { font: inherit; }
       .club-scene, .club-links { border-top: 1px solid var(--line); }
@@ -1154,6 +1174,19 @@
       }
       #index-body button[aria-current] { border-left: 2px solid var(--gold); }
       #index-body button.more { justify-content: center; color: var(--gold); min-height: 2.75rem; }
+
+      /* В «Лиане» показываем верхние 500 из 538 пикселей архивного снимка. */
+      :is(.photo-trigger, .photo-dialog, #index-body) img[src$="/yekaterinburg-liana.jpg"],
+      img.cm-thumb[src$="/yekaterinburg-liana.jpg"] {
+        height: auto;
+        aspect-ratio: 807 / 500;
+        object-fit: cover;
+        object-position: top;
+      }
+      .photo-dialog img[src$="/yekaterinburg-liana.jpg"] {
+        max-width: calc((100dvh - 5rem) * 807 / 500);
+        margin-inline: auto;
+      }
 
       @media (max-width: 50rem) {
         .timeline { gap: .5rem; padding-inline: .65rem; padding-top: .32rem; padding-bottom: max(.32rem, env(safe-area-inset-bottom)); }
@@ -4128,7 +4161,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             </figure>
             <div class="gallery-lead">
               <p class="event-description">На первый курс Владимира Езерского собрались пятеро из Москвы, Екатеринбурга и Чебоксар. Семь дней они вместе разбирались, как устроен полёт и как научить летать другого человека.</p>
-              <p class="event-description">После курса трое из пятерых открыли студии AlfaGravity. Ольга Протасова — в Чебоксарах, Светлана Верёвочкина — в Екатеринбурге, Степан Силин — в Москве.</p>
+              <p class="event-description" id="moscow-course-studios" tabindex="-1">После курса трое из пятерых открыли студии AlfaGravity. Ольга Протасова — в Чебоксарах, Светлана Верёвочкина — в Екатеринбурге, Степан Силин — в Москве.</p>
               <p class="event-description">Ольга Бардина стала преподавать AlfaGravity у себя дома.</p>
               <details class="course-team">
                 <summary>Команда «Интерстеллар»</summary>
@@ -4140,6 +4173,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
                   <li>Степан Силин</li>
                 </ul>
               </details>
+              <button class="related-event" type="button" data-related-event="yekaterinburg-liana" aria-controls="event-detail">Светлана Верёвочкина · «Лиана» в Екатеринбурге →</button>
               <button class="related-event" type="button" data-related-event="kyiv-course" aria-controls="event-detail">II курс · Киев, март 2016 →</button>
             </div>
           </article>
@@ -4443,6 +4477,46 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
               <button class="related-event" type="button" data-related-event="odesa-seventh-course" data-related-focus="seventh-group" aria-controls="event-detail">Валерия на VII курсе в Одессе →</button>
             </div>
           </article>
+          <article class="event-card--photo dynamics-story moscow-story" data-place="liana" id="yekaterinburg-liana" aria-labelledby="yekaterinburg-liana-title" hidden>
+            <header>
+              <p class="place">Екатеринбург, Россия</p>
+              <h2 id="yekaterinburg-liana-title">«Лиана» Светланы Верёвочкиной</h2>
+              <p class="date"><time datetime="2016-10-02">2 октября 2016 года</time> · открытие первого зала</p>
+            </header>
+            <figure class="archive-photo">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фотографию из альбома «Лианы»">
+                <img src="assets/yekaterinburg-liana.jpg" width="807" height="538" loading="lazy" alt="Девушка и молодой человек в полёте лицом друг к другу на ярко-оранжевом фоне" />
+              </button>
+              <figcaption>Из альбома студии AlfaGravity «Лиана» в Екатеринбурге.</figcaption>
+            </figure>
+            <div class="club-intro">
+              <p>За три дня до первого курса инструкторов AlfaGravity Светлана Верёвочкина ещё не знала, соберётся ли группа. Билеты из Екатеринбурга в Москву и обратно она уже купила. Сдать их было нельзя.</p>
+            </div>
+            <section class="club-scene">
+              <h3>Семь минут в воздухе</h3>
+              <p class="event-description">Примерно столько длился первый полёт Светланы в декабре 2014 года. Её знакомый нашёл в интернете информацию об AlfaGravity и повесил у себя верёвки. Что на них можно делать, Светлана выясняла прямо в полёте.</p>
+              <p class="event-description">В сентябре 2015-го верёвки появились у неё дома. Светлана старалась летать каждый день. Теперь ей хотелось научить летать других.</p>
+              <p class="event-description">В феврале 2016-го ей попалась запись Владимира Езерского о «мудрых москвичах». Светлана написала ему из Екатеринбурга.</p>
+              <p class="event-description">Группа всё-таки собралась. 22 февраля в Москве Владимир начал первый курс инструкторов. У него было пятеро учеников, в их числе — Светлана.</p>
+              <figure class="archive-photo">
+                <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить снимок со второго дня первого курса">
+                  <img src="assets/liana-moscow-course-2016-02-23.jpg" width="1067" height="600" loading="lazy" alt="Участники курса в московском зале осваивают поддержку в полёте перед большим зеркалом" />
+                </button>
+                <figcaption>Москва, 23 февраля 2016 года. Второй день курса. Снимком поделилась Светлана Верёвочкина.</figcaption>
+              </figure>
+            </section>
+            <section class="club-scene">
+              <h3>Свой зал и свой гимн</h3>
+              <p class="event-description">Имя у студии появилось раньше, чем первый зал. Уже 31 августа под <a href="https://www.youtube.com/watch?v=7K9M6fF3X50" target="_blank" rel="noopener noreferrer">видео с упражнениями</a> стояла подпись «Студия Альфа Гравити „Лиана“ (г. Екатеринбург)».</p>
+              <p class="event-description">2 октября 2016 года Светлана открыла первый зал «Лианы». А в мае следующего года на её канале появился гимн студии. Сергей Сизов написал слова и спел гимн под гитару.</p>
+              <a class="related-event" href="https://www.youtube.com/watch?v=MYGSi614M8Y" target="_blank" rel="noopener noreferrer">Послушать гимн «Лианы» ↗</a>
+              <div class="club-ending">
+                <p>За три дня до первой годовщины «Лианы» в студии Светланы завершился уже третий курс инструкторов AlfaGravity.</p>
+              </div>
+              <p class="archive-credit">На карте отмечен зал «Лианы» на ул. Ерёмина, 12Б, у метро «Динамо».</p>
+            </section>
+            <button class="related-event" type="button" data-related-event="moscow-course" data-related-focus="moscow-course-studios" aria-controls="event-detail">← Первый курс инструкторов в Москве</button>
+          </article>
           <div id="event-additions"></div>
         </aside>
         <aside id="online-panel" aria-label="Карточка онлайн-курса" hidden>
@@ -4524,6 +4598,8 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         const moscowPyatnitskaya = [37.62755139, 55.73145209];
         // Гончарная, 15А. Метка Yo Space на https://web.archive.org/web/20170420141156/http://yo-space.ru:80/
         const yoSpaceGoncharnaya = [30.364817, 59.928068];
+        // Ерёмина, 12Б. Адрес из архива vk.com/alfagravity_ekb, центр здания СК «Динамо» (OSM way 38410994).
+        const yekaterinburgLiana = [60.5985456, 56.8458917];
         const kyivTotem = [30.48877, 50.4934];
         // Координаты города по данным горсовета. Точный адрес не установлен.
         const khmelnytskyiCity = [27, 49 + 25 / 60];
@@ -4541,7 +4617,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         const countries = {
           ua: { name: "Украина", center: [30.4, 49.25], position: "label-above", css: "ukraine-marker" },
           md: { name: "Молдова", center: [28.5, 47.1], css: "moldova-marker" },
-          ru: { name: "Россия", center: [82, 60], position: "label-above" },
+          ru: { name: "Россия", center: [82, 60], position: "label-above", overviewZoom: 1.8 },
           th: { name: "Таиланд", center: [101, 15.5] }
         };
         const areas = {
@@ -4553,8 +4629,9 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           tipova: { name: "Цыпово", country: "md" },
           chisinau: { name: "Кишинёв", country: "md" },
           petersburg: { name: "Санкт-Петербург", country: "ru" },
+          yekaterinburg: { name: "Екатеринбург", country: "ru" },
           phangan: { name: "Панган", country: "th" },
-          moscow: { name: "Москва", country: "ru", center: [37.6428, 55.7053], zoom: 9.6, maxZoom: 11.5, position: "label-above" }
+          moscow: { name: "Москва", country: "ru", center: [37.6428, 55.7053], zoom: 9.6, maxZoom: 11.5, position: "label-above", css: "moscow-marker" }
         };
         const places = {
           lysogorka: { area: "zaporizhzhia", center: firstFlight, name: "Лысогорка", label: "Лысогорка · 2007" },
@@ -4575,6 +4652,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           novoslobodskaya: { area: "moscow", center: moscowAlfaGravityClub, name: "Alfa Gravity Club", label: "Новослободская · 2016", selectedLabel: "Новослободская" },
           dancepoint: { area: "moscow", center: moscowDancePoint, name: "Dance Point", label: "Москва · I курс", position: "label-above" },
           "yo-space": { area: "petersburg", center: yoSpaceGoncharnaya, name: "Санкт-Петербург", selectedLabel: "Yo Space" },
+          liana: { area: "yekaterinburg", center: yekaterinburgLiana, name: "Екатеринбург", selectedLabel: "«Лиана» · Ерёмина, 12Б" },
           phangan: { area: "phangan", center: phanganCenter, name: "Панган", label: "Панган · январь 2015", eventZoom: 10.25 },
           pyatnitskaya: { area: "moscow", center: moscowPyatnitskaya, name: "Пятницкая", label: "Пятницкая · 2016" }
         };
@@ -4621,6 +4699,8 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         let selectedEvent = null;
         let openPlace = null;
         let scope = all;
+        // При входе в страну на узком экране её города могут не поместиться на масштабе общего обзора.
+        const overviewZoom = () => scope.overviewZoom ?? countryOverviewZoom;
         let year = null;
         let detailTrigger = null;
 
@@ -4952,14 +5032,15 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         function refresh() {
           renderTrail();
           renderTimeline();
+          mapElement.classList.toggle("russia-overview", scope === countries.ru);
           const area = isPoint(scope) ? scope.parent : scope;
           const country = ancestry(scope)[0];
           for (const node of markers) {
             const { marker } = node;
             const n = entries(node).length;
             const point = isPoint(node);
-            node.minZoom = node.kind === "country" ? 0 : (point && node.parent.zoom) || countryOverviewZoom;
-            node.hideAtZoom = node.kind === "country" ? countryOverviewZoom : node.zoom ?? Infinity;
+            node.minZoom = node.kind === "country" ? 0 : (point && node.parent.zoom) || overviewZoom();
+            node.hideAtZoom = node.kind === "country" ? overviewZoom() : node.zoom ?? Infinity;
             node.inView = n > 0 && (node.kind === "country" || scope === all ||
               (country === ancestry(node)[0] && (area === country || (point ? node.parent : node) === area)));
             marker.querySelector(".flight-dot").textContent = point && n < 2 ? "" : String(n);
@@ -5074,7 +5155,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             maxZoom,
             bearing: 0
           });
-          if (camera) flyTo(camera.center, Math.max(scope.zoom ?? countryOverviewZoom, Math.min(camera.zoom, maxZoom)));
+          if (camera) flyTo(camera.center, Math.max(scope.zoom ?? overviewZoom(), Math.min(camera.zoom, maxZoom)));
         }
 
         function navigate(node, item = null, trigger = null) {
@@ -5298,7 +5379,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
               node = node.parent.center ? node.parent : node.parent.parent;
             }
             if (node.kind === "area" && zoom < (node.zoom ?? countryOverviewZoom)) node = node.parent;
-            if (zoom < countryOverviewZoom) node = all;
+            if (zoom < overviewZoom()) node = all;
             if (node !== scope) {
               scope = node;
               hideNotes();
