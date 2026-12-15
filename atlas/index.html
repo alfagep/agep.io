@@ -396,7 +396,7 @@
       .event-detail .street { display: block; }
       .event-detail h2 { margin: .4rem 0 .55rem; font-size: clamp(1.42rem, 2.5vw, 1.85rem); }
       #spb-yo-space-title, #chisinau-ansuya-title, #phangan-diakov-title, #odesa-caleton-title,
-      #zaporizhzhia-sefir-title { text-wrap: balance; }
+      #moscow-alfa-gravity-club-title, #zaporizhzhia-sefir-title { text-wrap: balance; }
       .event-detail .date { font-size: .95rem; }
 
       .event-detail .coordinates {
@@ -604,6 +604,93 @@
       }
       .sefir-links { border-top: 1px solid var(--line); }
       .sefir-links .related-event { display: block; margin: 0; }
+
+      #moscow-alfa-gravity-club {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+        text-wrap: pretty;
+      }
+      #moscow-alfa-gravity-club .place { padding: 0; line-height: 1.4; }
+      #moscow-alfa-gravity-club .street { color: var(--muted); padding-right: 1.75rem; text-wrap: balance; }
+      #moscow-alfa-gravity-club-title span { display: block; font-size: .87em; }
+      #moscow-alfa-gravity-club figcaption { line-height: 1.4; }
+      #moscow-alfa-gravity-club .archive-photo {
+        width: min(100%, 23rem);
+        justify-self: center;
+        margin-inline: auto;
+      }
+      @media (max-width: 42rem) and (orientation: portrait) {
+        .event-detail:has(> #moscow-alfa-gravity-club:not([hidden])) { max-height: min(56dvh, 26rem); }
+        #moscow-alfa-gravity-club { gap: .8rem; }
+        #moscow-alfa-gravity-club header { padding-top: .15rem; }
+        #moscow-alfa-gravity-club .street { font-size: .8rem; padding-right: 1.25rem; }
+        #moscow-alfa-gravity-club header + .archive-photo { max-width: clamp(10rem, 74dvh - 15rem, 23rem); }
+      }
+      @media (max-width: 42rem) and (max-height: 38rem) and (orientation: portrait) {
+        #moscow-alfa-gravity-club { gap: .5rem; }
+        #moscow-alfa-gravity-club-title { margin-block: .2rem; font-size: 1.28rem; }
+        #moscow-alfa-gravity-club .street { padding-right: 1.95rem; }
+        #moscow-alfa-gravity-club header + .archive-photo { max-width: 29dvh; }
+      }
+      @media (min-width: 35.5rem) and (max-width: 42rem) and (max-height: 30rem) {
+        .atlas:has(#moscow-alfa-gravity-club:not([hidden])) { grid-template-rows: auto minmax(0, 1fr) auto; }
+        .stage:has(#moscow-alfa-gravity-club:not([hidden])) {
+          grid-template-columns: minmax(0, 1fr) 18rem;
+          grid-template-rows: minmax(0, 1fr);
+        }
+        .event-detail:has(> #moscow-alfa-gravity-club:not([hidden])) {
+          max-height: none;
+          border-block-start: 0;
+          border-inline-start: 1px solid var(--line);
+          padding: .6rem .8rem;
+        }
+        #moscow-alfa-gravity-club { gap: .6rem; }
+        #moscow-alfa-gravity-club .street { font-size: .78rem; }
+        #moscow-alfa-gravity-club-title { margin-block: .2rem; font-size: 1.24rem; }
+        #moscow-alfa-gravity-club header + .archive-photo { max-width: clamp(8rem, 140dvh - 24rem, 15rem); }
+      }
+      @container (max-height: 15rem) {
+        .flight-marker[data-place="novoslobodskaya"].has-card .flight-label {
+          top: 50%;
+          left: auto;
+          right: calc(100% - .35rem);
+          transform: translateY(-50%);
+          max-width: calc(50cqw - 1.75rem);
+          white-space: normal;
+          text-wrap: balance;
+          padding: .2rem .35rem;
+          font-size: .75rem;
+        }
+      }
+      .club-intro, .club-ending { font: 500 1.16rem/1.32 Georgia, "Times New Roman", serif; }
+      #moscow-alfa-gravity-club .club-intro p { font: inherit; }
+      .club-scene, .club-links { border-top: 1px solid var(--line); }
+      .club-scene { padding-top: 1rem; }
+      .club-scene h3 {
+        margin: 0 0 .65rem;
+        font: 500 1.25rem/1.23 Georgia, "Times New Roman", serif;
+        color: var(--gold);
+        text-wrap: balance;
+      }
+      .club-scene .archive-photo { margin-top: .9rem; }
+      .club-ending {
+        margin: 1rem 0;
+        padding-left: .9rem;
+        border-left: 2px solid var(--gold);
+      }
+      .club-ending p + p { margin-top: .65rem; }
+      .club-links .related-event {
+        display: flex;
+        gap: .6rem;
+        width: 100%;
+        padding: .75rem 0;
+        margin: 0;
+        text-decoration: none;
+        text-wrap: balance;
+      }
+      .club-links .related-event + .related-event { border-top: 1px solid var(--line); text-align: right; }
+      .club-links span { flex: 1; }
+      .club-links .related-event:hover span { text-decoration: underline; }
 
       .archive-photos .photo-trigger img { aspect-ratio: 1; }
       .archive-photos h3, .archive-photos .participant-intro { grid-column: 1 / -1; }
@@ -3524,6 +3611,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             </section>
             <nav class="sefir-links" aria-label="Связанные истории">
               <button class="related-event" type="button" data-related-event="stationary-device" aria-controls="event-detail">← Двор в Солнечном</button>
+              <button class="related-event" type="button" data-related-event="moscow-alfa-gravity-club" aria-controls="event-detail">Сергей Михайлов в Москве · Alfa Gravity Club →</button>
             </nav>
           </article>
           <article data-place="kopernyka" id="lutsk-device" aria-labelledby="lutsk-device-title" hidden>
@@ -3859,6 +3947,75 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
               <p class="event-description">Один оборот, второй, третий — и всё в одну сторону. Дмитрий предложил изменить подвес так, чтобы блоки поворачивались вслед за человеком. Теперь верёвки не запутываются.</p>
               <button class="related-event" type="button" data-related-event="odesa-uspenska" aria-controls="event-detail">← Дмитрий Пиратовский на Успенской,&nbsp;66</button>
             </div>
+          </article>
+          <article class="event-card--photo dynamics-story" data-place="novoslobodskaya" id="moscow-alfa-gravity-club" aria-labelledby="moscow-alfa-gravity-club-title" hidden>
+            <header>
+              <p class="place">Москва, Россия <span class="street">2-й Щемиловский переулок, 4, офис 102</span></p>
+              <h2 id="moscow-alfa-gravity-club-title">Alfa Gravity Club <span>на Новослободской</span></h2>
+              <p class="date"><time datetime="2016-01">Январь 2016 года</time></p>
+            </header>
+            <figure class="archive-photo">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фото команды Alfa Gravity Club">
+                <img src="assets/moscow-alfa-gravity-club-team-2016.jpg" width="800" height="509" loading="lazy" alt="Команда Alfa Gravity Club в зале на фоне эмблем клуба и подвесов" />
+              </button>
+              <figcaption>Команда Alfa Gravity Club. Фото с сайта клуба за 2016 год.</figcaption>
+            </figure>
+            <div class="club-intro">
+              <p class="event-description">Сергей Михайлов собирался открыть студию AlfaGravity в Киеве.</p>
+              <p class="event-description">Артём Козиенко собирался на год уехать из Москвы в Одессу.</p>
+              <p class="event-description">Они ещё не знали друг друга.</p>
+            </div>
+            <div>
+              <p class="event-description"><time datetime="2015-08-21">21 августа 2015 года</time> Сергей приехал в Одессу повидаться с Владимиром Езерским. В его распоряжении был один день. В час ночи уходил поезд на Киев.</p>
+              <p class="event-description">Через два дня Сергей вернулся в Одессу. На этот раз он остался жить у Владимира и Тиши на несколько месяцев.</p>
+              <p class="event-description">Примерно в 2010 году Сергей начал осваивать AlfaGravity во дворе дома Владимира в посёлке Солнечном под Запорожьем. В 2014 году вместе с Андреем Русановым и Таисией Стёпиной участвовал в создании студии, которую впоследствии запорожцы будут знать под именем «Сэфир».</p>
+              <p class="event-description">За годы, прошедшие с их совместных полётов в Солнечном, Владимир в своих исследованиях ушёл далеко вперёд. И теперь в одесской студии на Веры Инбер, 5 Сергей осваивал всё то новое, что за это время родилось в AlfaGravity.</p>
+            </div>
+            <section class="club-scene">
+              <h3><time datetime="2015-09-04">4 сентября 2015 года.</time></h3>
+              <p class="event-description">Из Москвы Владимиру написал предприниматель Артём Козиенко. В поисках людей, с которыми можно было бы заняться совместным делом в Одессе, он случайно наткнулся в интернете на публикацию Владимира о поиске партнёра.</p>
+              <p class="event-description">Владимир отговорил Артёма от переезда в Одессу.</p>
+              <p class="event-description">А через два дня у него появилась идея, как им организовать совместное дело, оставаясь в разных городах.</p>
+              <p class="event-description"><time datetime="2015-09-06">6 сентября</time> Владимир создал в Facebook общий чат и познакомил Артёма с Сергеем.</p>
+              <p class="event-description">Поначалу Артёма интересовало, сколько человек посещают занятия в Запорожье, сколько необходимо инструкторов и какую прибыль приносит один зал.</p>
+              <p class="event-description">А уже <time datetime="2015-10-03">3 октября</time> они с Сергеем обсуждали, каково самому Артёму было накануне летать вниз головой на двух подвесах.</p>
+              <p class="event-description">Особенно его впечатлило, сколько внимания его телу уделил инструктор.</p>
+            </section>
+            <section class="club-scene">
+              <h3><time datetime="2015-11">Ноябрь 2015 года.</time></h3>
+              <p class="event-description">Владимир почувствовал, что Сергею пора покидать одесскую студию и находить применение тому, что он освоил за эти месяцы.</p>
+              <p class="event-description">И предложил ему отправиться в Москву.</p>
+              <p class="event-description">Перед отъездом Сергей собирался на пару дней остановиться у одного из московских знакомых, а там будет видно. Владимир настоял, чтобы Сергей сообщил Артёму о своём приезде и остановился у него.</p>
+              <p class="event-description">Так Сергей и поступил.</p>
+              <p class="event-description">В Москве уже лежал снег. Стояли морозы.</p>
+              <p class="event-description">Пока искали помещение для студии, Сергей с Артёмом утепляли домик во дворе, чтобы можно было летать.</p>
+              <p class="event-description"><time datetime="2015-12-05">5 декабря</time> Сергей поделился с Владимиром своим решением — воплотить в Москве то, что он задумывал для Киева.</p>
+              <p class="event-description"><time datetime="2015-12-28">28 декабря</time> Артём сообщил, что помещение найдено. Открытие запланировали на двадцатые числа января. С учётом новогодних каникул времени оставалось совсем мало.</p>
+              <p class="event-description">Нехватку времени, по словам Артёма, компенсировал заряд Сергея.</p>
+            </section>
+            <section class="club-scene">
+              <h3>В январе 2016 года рядом со станцией метро «Новослободская» открылся Alfa Gravity Club.</h3>
+              <p class="event-description">В создании клуба участвовали Артём Козиенко и его партнёры. Артём вложил средства в открытие студии и взял на себя организационные вопросы. Сергей вёл AG-полёты.</p>
+              <figure class="archive-photo">
+                <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фото занятия в Alfa Gravity Club">
+                  <img src="assets/moscow-alfa-gravity-club-class-2016.jpg" width="960" height="540" loading="lazy" alt="Чёрно-белый снимок занятия. Инструктор стоит перед группой, рядом видны подвесы" />
+                </button>
+                <figcaption>Занятие в зале. Фото с сайта Alfa Gravity Club за 2016 год.</figcaption>
+              </figure>
+            </section>
+            <div>
+              <p class="event-description">В феврале Владимир приехал в Москву проводить первый курс инструкторов AlfaGravity в студии Dance Point на Нагатинской.</p>
+              <p class="event-description"><time datetime="2016-02-26">26 февраля</time>, на пятый день курса, Артём пригласил Владимира в свою студию, заодно познакомить его с партнёрами.</p>
+              <div class="club-ending">
+                <p>Почти полгода назад Артём собирался ехать в Одессу к Владимиру, чтобы найти возможность заняться совместным делом.</p>
+                <p>А теперь Владимир ехал к Артёму посмотреть, что из этого получилось.</p>
+              </div>
+              <p class="event-description">Это был единственный раз, когда Владимир побывал в Alfa Gravity Club.</p>
+            </div>
+            <nav class="club-links" aria-label="Связанные истории">
+              <button class="related-event" type="button" data-related-event="zaporizhzhia-sefir" aria-controls="event-detail">← <span>2014 · «Сэфир». Вторая волна AlfaGravity в Запорожье</span></button>
+              <button class="related-event" type="button" data-related-event="moscow-course" aria-controls="event-detail"><span>2016 · Первый курс инструкторов AlfaGravity в Москве</span> →</button>
+            </nav>
           </article>
           <article class="event-card--photo dynamics-story" data-place="dancepoint" id="moscow-course" aria-labelledby="moscow-course-title" hidden>
             <header>
@@ -4262,6 +4419,8 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         const odesaUspenska = [30.732313, 46.476499];
         const odesaInber = [30.7583, 46.47238];
         const odesaArea = [30.74951, 46.46122];
+        // Дом 4 во 2-м Щемиловском переулке. https://www.openstreetmap.org/relation/9620165
+        const moscowAlfaGravityClub = [37.6085518, 55.7767093];
         const moscowDancePoint = [37.65801454, 55.67916457];
         // Пятницкая, 71/5, стр. 2. Адресный перечень Москвы, запись 25575.
         const moscowPyatnitskaya = [37.62755139, 55.73145209];
@@ -4297,7 +4456,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           chisinau: { name: "Кишинёв", country: "md" },
           petersburg: { name: "Санкт-Петербург", country: "ru" },
           phangan: { name: "Панган", country: "th" },
-          moscow: { name: "Москва", country: "ru", center: [37.6428, 55.7053], zoom: 10.5, maxZoom: 11.5, position: "label-above" }
+          moscow: { name: "Москва", country: "ru", center: [37.6428, 55.7053], zoom: 9.6, maxZoom: 11.5, position: "label-above" }
         };
         const places = {
           lysogorka: { area: "zaporizhzhia", center: firstFlight, name: "Лысогорка", label: "Лысогорка · 2007" },
@@ -4314,6 +4473,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           totem: { area: "kyiv", center: kyivTotem, name: "Totem Dance", label: "Киев · II курс", position: "label-above", css: "kyiv-marker" },
           tipova: { area: "tipova", center: tipovaCenter, name: "Цыпово", label: "Цыпово · VI курс", eventZoom: 11.5, position: "label-left" },
           ansuya: { area: "chisinau", center: ansuyaCiuflea, name: "Кишинёв", selectedLabel: "Ansuya Yoga" },
+          novoslobodskaya: { area: "moscow", center: moscowAlfaGravityClub, name: "Alfa Gravity Club", label: "Новослободская · 2016", selectedLabel: "Новослободская" },
           dancepoint: { area: "moscow", center: moscowDancePoint, name: "Dance Point", label: "Москва · I курс", position: "label-above" },
           "yo-space": { area: "petersburg", center: yoSpaceGoncharnaya, name: "Санкт-Петербург", selectedLabel: "Yo Space" },
           phangan: { area: "phangan", center: phanganCenter, name: "Панган", label: "Панган · январь 2015", eventZoom: 10.25 },
