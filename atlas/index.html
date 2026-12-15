@@ -395,7 +395,8 @@
       .event-detail .place { padding-right: 2.4rem; font-size: .86rem; color: var(--gold); }
       .event-detail .street { display: block; }
       .event-detail h2 { margin: .4rem 0 .55rem; font-size: clamp(1.42rem, 2.5vw, 1.85rem); }
-      #spb-yo-space-title, #chisinau-ansuya-title, #phangan-diakov-title, #odesa-caleton-title { text-wrap: balance; }
+      #spb-yo-space-title, #chisinau-ansuya-title, #phangan-diakov-title, #odesa-caleton-title,
+      #zaporizhzhia-sefir-title { text-wrap: balance; }
       .event-detail .date { font-size: .95rem; }
 
       .event-detail .coordinates {
@@ -555,6 +556,54 @@
         font: 1.14rem/1.25 Georgia, "Times New Roman", serif;
         text-wrap: balance;
       }
+
+      #zaporizhzhia-sefir {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+      }
+      #zaporizhzhia-sefir .event-description { text-wrap: pretty; }
+      #zaporizhzhia-sefir-title { margin-top: 0; font-size: clamp(1.32rem, 2.4vw, 1.55rem); }
+      #zaporizhzhia-sefir-title span { display: block; font-size: 1.35em; margin-bottom: .2rem; }
+      #zaporizhzhia-sefir .date, .sefir-scene h3, .sefir-scene b { color: var(--gold); }
+      #zaporizhzhia-sefir .place { padding: 0; margin-top: .5rem; line-height: 1.45; }
+      #zaporizhzhia-sefir figcaption { line-height: 1.4; text-wrap: pretty; }
+      .sefir-outdoor { width: min(100%, 22.5rem); justify-self: center; }
+      @media (max-width: 42rem) and (orientation: portrait) {
+        .sefir-outdoor .photo-trigger { max-width: 46dvh; margin-inline: auto; }
+      }
+      .sefir-outdoor figcaption span { display: block; }
+      .sefir-scene {
+        border-top: 1px solid var(--line);
+        padding-top: 1rem;
+      }
+      .sefir-scene h3 {
+        margin: 0 0 .65rem;
+        font: 500 1.25rem/1.2 Georgia, "Times New Roman", serif;
+        text-wrap: balance;
+      }
+      .sefir-dialogue {
+        border-left: 2px solid var(--line);
+        padding-left: .9rem;
+        margin-block: .9rem;
+      }
+      .sefir-dialogue time { font-weight: 650; font-variant-numeric: tabular-nums; color: var(--gold); }
+      .sefir-scene b { white-space: nowrap; }
+      .sefir-stepina, .sefir-studio {
+        display: grid;
+        grid-template-columns: minmax(0, .75fr) minmax(0, 1fr);
+        gap: .85rem;
+        align-items: center;
+      }
+      .sefir-studio { align-items: start; gap: .6rem; }
+      .sefir-scene .archive-photo { margin-top: .9rem; }
+      .sefir-ending p + p { margin-top: .6rem; }
+      #zaporizhzhia-sefir .sefir-ending {
+        font: 500 1.16rem/1.3 Georgia, "Times New Roman", serif;
+        text-wrap: pretty;
+        margin-top: 1rem;
+      }
+      .sefir-links { border-top: 1px solid var(--line); }
+      .sefir-links .related-event { display: block; margin: 0; }
 
       .archive-photos .photo-trigger img { aspect-ratio: 1; }
       .archive-photos h3, .archive-photos .participant-intro { grid-column: 1 / -1; }
@@ -3388,6 +3437,94 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
               <p class="event-description">Устройство для полётов AlfaGravity установили во дворе дома, в котором жил Владимир Езерский.</p>
               <p class="coordinates"><span>47°53′33.36″N</span><span>35°03′11.61″E</span></p>
             </div>
+            <button class="related-event gallery-lead" type="button" data-related-event="zaporizhzhia-sefir" aria-controls="event-detail">2014 · Студия «Сэфир» в Запорожье →</button>
+          </article>
+          <article class="event-card--photo dynamics-story" data-place="sefir" id="zaporizhzhia-sefir" aria-labelledby="zaporizhzhia-sefir-title" hidden>
+            <header>
+              <h2 id="zaporizhzhia-sefir-title"><span>«Сэфир».</span> Вторая волна AlfaGravity в Запорожье.</h2>
+              <p class="date">Украина · <time datetime="2014">2014</time> год</p>
+            </header>
+            <div>
+              <p class="event-description">Когда Владимир Езерский переехал в Луцк, обе конструкции для полётов во дворе его дома в посёлке Солнечном под Запорожьем разобрали.</p>
+              <p class="event-description">Куб увезли на базу отдыха в село Лысогорка — туда, где 13 октября 2007 года Владимир совершил свой первый полёт AlfaGravity. А пирамиду со временем установили возле Запорожского дуба.</p>
+            </div>
+            <div>
+              <p class="event-description">Однажды из Запорожья в Одессу, где к тому времени жил Владимир, позвонил Андрей Русанов. В своё время Андрей приезжал в Солнечный и летал во дворе у Владимира. Теперь он решил открыть студию AlfaGravity в Запорожье и хотел посоветоваться, кого пригласить вести полёты.</p>
+              <p class="event-description">Владимир предложил поговорить с Сергеем Михайловым. Они познакомились в футбольном клубе, когда Сергею было семнадцать лет. Примерно в 2010 году Сергей начал осваивать AlfaGravity в посёлке Солнечном и около года занимался в том самом дворе, куда приезжал летать и Андрей.</p>
+            </div>
+            <div>
+              <p class="event-description"><time datetime="2014-06-27">27 июня 2014 года</time> Сергей уже писал Владимиру об их совместном замысле.</p>
+              <p class="event-description">Андрей взял на себя финансирование проекта, Сергей — проведение занятий. Вскоре к ним присоединилась Таисия Стёпина.</p>
+              <p class="event-description">Начали под открытым небом.</p>
+            </div>
+            <figure class="archive-photo sefir-outdoor">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить снимок Андрея Русанова и Сергея Михайлова на открытой площадке">
+                <img src="assets/zaporizhzhia-rusanov-mikhaylov-2014.jpg" width="632" height="431" loading="lazy" alt="Андрей Русанов и Сергей Михайлов на открытой площадке в Запорожье. На переднем плане полёт на подвесах." />
+              </button>
+              <figcaption><strong>Андрей Русанов и Сергей Михайлов</strong>Первая площадка Русанова в Запорожье.<span><time datetime="2014">2014 год</time> · Fedosenko Photo</span></figcaption>
+            </figure>
+            <section class="sefir-scene" aria-labelledby="sefir-day-title">
+              <h3 id="sefir-day-title"><time datetime="2014-09-23">23 сентября 2014 года.</time> До открытия студии остаётся совсем немного.</h3>
+              <div class="sefir-dialogue">
+                <p class="event-description">В <time datetime="16:03">16:03</time> Андрей спрашивает Владимира, у кого в Одессе можно заказать пальцепы.</p>
+                <p class="event-description">Владимир рекомендует обратиться к Паше Мельнику в Луцк.</p>
+                <p class="event-description">Оказывается, Тая уже говорила с Пашей. Он больше не шьёт.</p>
+                <p class="event-description">Как же так? Ещё в воскресенье шил!</p>
+                <p class="event-description">В понедельник отказался.</p>
+                <p class="event-description">Владимир поздравляет Андрея с появившейся возможностью научиться самому изготавливать оборудование.</p>
+                <p class="event-description">В <time datetime="16:41">16:41</time> Андрей с радостью принимает решение — делаем сами!</p>
+              </div>
+              <p class="event-description">От поиска производителя до решения стать производителем прошло <b>38 минут</b>.</p>
+            </section>
+            <div class="sefir-scene">
+              <p class="event-description">В центре Запорожья, на шестом этаже бизнес-центра «Форум», появился зал для полётов. Впоследствии эту студию запорожцы будут знать под именем «Сэфир».</p>
+              <p class="place">Запорожье, Запорожская область, Украина <span class="street">проспект Соборный, 158 · БЦ «Форум», 6‑й&nbsp;этаж</span></p>
+            </div>
+            <div class="sefir-stepina">
+              <figure class="archive-photo">
+                <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить портрет Таисии Стёпиной">
+                  <img src="assets/taisiya-stepina.jpg" width="720" height="960" loading="lazy" alt="Таисия Стёпина" />
+                </button>
+                <figcaption><strong>Таисия Стёпина</strong></figcaption>
+              </figure>
+              <p class="event-description">С приходом Таи, вспоминал Владимир, начался стремительный рост узнаваемости AlfaGravity в городе.</p>
+            </div>
+            <div class="sefir-studio">
+              <figure class="archive-photo">
+                <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить коллаж с полётов в Запорожье">
+                  <img src="assets/zaporizhzhia-ag-2014-10-11.jpg" width="721" height="960" loading="lazy" alt="Три кадра с полётов в Запорожье. Внизу девушка снимает занятие на телефон." />
+                </button>
+                <figcaption>Запорожье, <time datetime="2014-10-11">11 октября 2014 года</time>. Из архива Владимира Езерского.</figcaption>
+              </figure>
+              <figure class="archive-photo">
+                <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фото из профиля студии «Сэфир»">
+                  <img src="assets/zaporizhzhia-sefir-practice.webp" width="960" height="960" loading="lazy" alt="Участница на подвесах в студии «Сэфир». На переднем плане петля жёлтого каната." />
+                </button>
+                <figcaption>Занятие в «Сэфире». Фото из профиля студии на Mixsport.</figcaption>
+              </figure>
+            </div>
+            <div>
+              <p class="event-description">Уже в феврале 2015 года Сергей вёл занятия на другой площадке — в «Т-Твайсе».</p>
+              <p class="event-description">Андрей тем временем экспериментировал с видеосъёмкой полётов. Просмотрев отснятое, он обнаружил, что камера прекрасно показывает движения человека, но совершенно непонятно, что тот чувствует и куда направлено его внимание. Так появилась идея дополнять видеозапись рассказом самого летавшего.</p>
+            </div>
+            <section class="sefir-scene" aria-labelledby="sefir-morning-title">
+              <h3 id="sefir-morning-title"><time datetime="2017-05">Май 2017 года.</time> Семь утра.</h3>
+              <p class="event-description">Владимир Езерский поднимается на шестой этаж бизнес-центра «Форум».</p>
+              <p class="event-description">В студии «Сэфир» начинается его утренняя практика AlfaGravity.</p>
+              <figure class="archive-photo">
+                <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фотографию доски в «Сэфире»">
+                  <img src="assets/zaporizhzhia-sefir-2017-05-26.jpg" width="1084" height="600" loading="lazy" alt="На доске от руки написано «Здоровье», «Звучание дара вьётся» и «AlfaGravity — творческое долголетие»." />
+                </button>
+                <figcaption>«Сэфир». Из утренней записи Владимира Езерского, <time datetime="2017-05-26">26 мая 2017 года</time>.</figcaption>
+              </figure>
+              <div class="sefir-ending">
+                <p>Когда-то Андрей и Сергей приезжали летать к нему во двор.</p>
+                <p>Теперь он пришёл летать в студию, которую они создали вместе с Таей.</p>
+              </div>
+            </section>
+            <nav class="sefir-links" aria-label="Связанные истории">
+              <button class="related-event" type="button" data-related-event="stationary-device" aria-controls="event-detail">← Двор в Солнечном</button>
+            </nav>
           </article>
           <article data-place="kopernyka" id="lutsk-device" aria-labelledby="lutsk-device-title" hidden>
             <header>
@@ -4114,6 +4251,8 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
       document.addEventListener("DOMContentLoaded", () => {
         const firstFlight = [35 + 6 / 60 + 24.95 / 3600, 47 + 39 / 60 + 27.59 / 3600];
         const stationaryDeviceLocation = [35.053225, 47.8926];
+        // Проспект Соборный, 158. Метка «Сэфира» из профиля Mixsport.
+        const zaporizhzhiaSefir = [35.14257, 47.83761];
         const lutskCourtyard = [25 + 20 / 60 + 23.63 / 3600, 50 + 44 / 60 + 47.95 / 3600];
         const interAtletika = [25.37181, 50.76931];
         const lutskArea = [25.35585, 50.75798];
@@ -4162,7 +4301,8 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         };
         const places = {
           lysogorka: { area: "zaporizhzhia", center: firstFlight, name: "Лысогорка", label: "Лысогорка · 2007" },
-          sunny: { area: "zaporizhzhia", center: stationaryDeviceLocation, name: "Солнечный", label: "Солнечный · 2008" },
+          sunny: { area: "zaporizhzhia", center: stationaryDeviceLocation, name: "Солнечный", label: "Солнечный · 2008", position: "label-above" },
+          sefir: { area: "zaporizhzhia", center: zaporizhzhiaSefir, name: "Сэфир", label: "Запорожье · Сэфир · 2014" },
           kopernyka: { area: "lutsk", center: lutskCourtyard, name: "Коперника, 43", label: "Коперника · 2011" },
           inter: { area: "lutsk", center: interAtletika, name: "Інтер Атлетика", label: "Інтер Атлетика · 2013" },
           dolphin: { area: "odesa", center: odesaDolphin, name: "Дельфин · Caleton", labelByYear: true },
