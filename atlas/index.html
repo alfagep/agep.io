@@ -232,6 +232,26 @@
         top: 50%;
         transform: translateY(-50%);
       }
+      /* Разводим кнопки стран на небольшом глобусе, не смещая точки самих занятий. */
+      @container (max-width: 36rem) or (max-height: 36rem) {
+        .atlas:has([data-projection="globe"][aria-pressed="true"]) #atlas-map:has(.indonesia-marker:not([hidden])) .thailand-marker {
+          translate: -.25rem -.75rem;
+        }
+        .atlas:has([data-projection="globe"][aria-pressed="true"]) #atlas-map:has(.thailand-marker:not([hidden])) .indonesia-marker {
+          translate: 0 .75rem;
+        }
+      }
+      @container (max-height: 32rem) {
+        .indonesia-marker .flight-label {
+          left: auto;
+          right: 100%;
+          top: 50%;
+          transform: translateY(-50%);
+        }
+      }
+      @container (max-width: 24rem) or (max-height: 24rem) {
+        .ukraine-marker .flight-label { left: 10%; }
+      }
       /* На обзоре Москвы между Малой Ордынкой и Пятницкой меньше ширины кнопки. */
       .split-ordynka [data-place="ordynka"] { translate: -1.25rem 0; }
       .split-ordynka [data-place="pyatnitskaya"] { translate: 1.25rem 0; }
@@ -266,7 +286,7 @@
         }
       }
       @container (max-height: 15rem) {
-        .flight-marker:is([data-place="yo-space"], [data-place="ansuya"], [data-place="liana"]).has-card .flight-label {
+        .flight-marker:is([data-place="yo-space"], [data-place="ansuya"], [data-place="liana"], [data-place="ubud"]).has-card .flight-label {
           left: auto;
           right: calc(100% - .25rem);
           top: 50%;
@@ -730,6 +750,16 @@
         align-items: center;
       }
       #moscow-kursov-school .kursov-flight { width: min(100%, 17.5rem, 32dvh); }
+      #ubud-molodtsov-title span { display: block; }
+      #ubud-molodtsov .place { padding-right: 2rem; }
+      .ubud-intro {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(5rem, 30%);
+        gap: .8rem;
+        align-items: center;
+      }
+      .ubud-intro figcaption { text-align: center; }
+      .photo-dialog:has(img[src$="/tim-samarskiy.jpg"]) { max-width: 16rem; }
       #yekaterinburg-liana .event-description a { color: var(--gold); text-underline-offset: .2em; }
       .club-intro, .club-ending { font: 500 1.16rem/1.32 Georgia, "Times New Roman", serif; }
       #moscow-alfa-gravity-club .club-intro p { font: inherit; }
@@ -3952,6 +3982,39 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
               <figcaption>Из объявления Вячеслава Дьякова о переезде, <time datetime="2016-02-15">15 февраля 2016 года</time>.</figcaption>
             </figure>
           </article>
+          <article class="event-card--photo dynamics-story moscow-story" data-place="ubud" id="ubud-molodtsov" aria-labelledby="ubud-molodtsov-title" hidden>
+            <header>
+              <p class="place">Убуд, остров Бали, Индонезия</p>
+              <h2 id="ubud-molodtsov-title">Андрей Молодцов. <span>С Хортицы на Бали</span></h2>
+              <p class="date"><time datetime="2015">2015 год</time></p>
+            </header>
+            <figure class="archive-photo">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фотографию Андрея Молодцова">
+                <img data-cover src="assets/ubud-andrey-molodtsov.jpg" width="3000" height="2000" loading="lazy" alt="Андрей Молодцов в полёте на групповом занятии в открытом зале" />
+              </button>
+              <figcaption>Андрей Молодцов. Из фотоархива Андрея и Светланы Молодцовых.</figcaption>
+            </figure>
+            <div class="ubud-intro">
+              <p class="event-description">В декабре 2014 года запорожец Андрей Молодцов написал Владимиру Езерскому по рекомендации Тима Самарского. Весной они с Тимом хотели установить на Хортице устройство для полётов.</p>
+              <figure class="archive-photo">
+                <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить портрет Тима Самарского">
+                  <img src="assets/tim-samarskiy.jpg" width="175" height="230" loading="lazy" alt="Тим Самарский" />
+                </button>
+                <figcaption>Тим Самарский.</figcaption>
+              </figure>
+            </div>
+            <div>
+              <p class="event-description">Андрей расспрашивал, как самому научиться вести занятия. Езерский рассказал ему об устройстве и посоветовал для начала хотя бы месяц самому практиковать AlfaGravity.</p>
+              <p class="event-description">Семь месяцев спустя Андрей уже сам отвечал на вопросы о занятиях на верёвочках. Интервью снимали на другом острове — Бали.</p>
+              <p class="event-description">В Убуде у Андрея появилась своя студия. Практику, которую он там развивал, Андрей назвал «Йога на верёвочках» — Rope Yoga.</p>
+              <p class="event-description"><time datetime="2015-07-20">20 июля 2015 года</time> на канале Андрея и Светланы Молодцовых вместе с интервью появились и видеоотзывы тех, кто уже занимался у Андрея.</p>
+            </div>
+            <p class="event-description">Впоследствии его практика получила название Gravity Stretching.</p>
+            <blockquote class="kursov-quote">
+              <p>«Андрей Молодцов — один из первых, кто явно дал понять, что АльфаГравити помогло ему родить нечто новое».</p>
+              <footer>Владимир Езерский, <time datetime="2016-05-02">2 мая 2016 года</time>.</footer>
+            </blockquote>
+          </article>
           <article class="event-card--photo dynamics-story" data-place="odesa-inber" id="odesa-bettagravi" aria-labelledby="odesa-bettagravi-title" hidden>
             <header>
               <p class="place">Одесса, Одесская область, Украина<span class="street">ул. Веры Инбер, 5</span></p>
@@ -4610,6 +4673,8 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         // Метка острова. Точные координаты площадок Славы неизвестны.
         // https://www.geodatos.net/en/coordinates/thailand/ko-pha-ngan
         const phanganCenter = [100.02914, 9.75778];
+        // Место занятий в Убуде. Медиана геометок семи снимков с ноября 2015 по январь 2016 года.
+        const ubudStudio = [115.2475662, -8.5160866];
         const worldCenter = [60, 41];
         const zaporizhzhiaArea = [35.13, 47.78];
 
@@ -4618,7 +4683,8 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           ua: { name: "Украина", center: [30.4, 49.25], position: "label-above", css: "ukraine-marker" },
           md: { name: "Молдова", center: [28.5, 47.1], css: "moldova-marker" },
           ru: { name: "Россия", center: [82, 60], position: "label-above", overviewZoom: 1.8 },
-          th: { name: "Таиланд", center: [101, 15.5] }
+          th: { name: "Таиланд", center: [101, 15.5], position: "label-above", css: "thailand-marker" },
+          id: { name: "Индонезия", center: ubudStudio, css: "indonesia-marker" }
         };
         const areas = {
           zaporizhzhia: { name: "Запорожская область", country: "ua", center: zaporizhzhiaArea, zoom: 7.5, maxZoom: 8.5, position: "label-above", css: "region-marker" },
@@ -4631,6 +4697,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           petersburg: { name: "Санкт-Петербург", country: "ru" },
           yekaterinburg: { name: "Екатеринбург", country: "ru" },
           phangan: { name: "Панган", country: "th" },
+          ubud: { name: "Убуд", country: "id" },
           moscow: { name: "Москва", country: "ru", center: [37.6428, 55.7053], zoom: 9.6, maxZoom: 11.5, position: "label-above", css: "moscow-marker" }
         };
         const places = {
@@ -4654,6 +4721,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           "yo-space": { area: "petersburg", center: yoSpaceGoncharnaya, name: "Санкт-Петербург", selectedLabel: "Yo Space" },
           liana: { area: "yekaterinburg", center: yekaterinburgLiana, name: "Екатеринбург", selectedLabel: "«Лиана» · Ерёмина, 12Б" },
           phangan: { area: "phangan", center: phanganCenter, name: "Панган", label: "Панган · январь 2015", eventZoom: 10.25 },
+          ubud: { area: "ubud", center: ubudStudio, name: "Убуд", label: "Убуд · 2015", selectedLabel: "Убуд · Бали", eventZoom: 13.5 },
           pyatnitskaya: { area: "moscow", center: moscowPyatnitskaya, name: "Пятницкая", label: "Пятницкая · 2016" }
         };
         const countryOverviewZoom = 3;
@@ -4713,7 +4781,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             card, place, title: card.querySelector("h2").textContent,
             date: card.querySelector(".date").textContent.trim().replace(/ года$/, ""),
             start: dates[0], from: Number(dates[0].slice(0,4)), to: Number(dates.at(-1).slice(0,4)),
-            image: card.querySelector("video[poster]")?.poster || card.querySelector("img")?.src
+            image: card.querySelector("img[data-cover]")?.src || card.querySelector("video[poster]")?.poster || card.querySelector("img")?.src
           };
           events.set(card.id, item);
           for (let node = place; node; node = node.parent) node.items.push(item);
