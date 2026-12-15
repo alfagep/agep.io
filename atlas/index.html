@@ -531,8 +531,23 @@
       /* Разные пропорции кадров. Сохраняем полную высоту полёта в обеих миниатюрах. */
       .event-gallery.phangan-season { grid-template-columns: 1fr 2fr; }
       .event-gallery.phangan-garden { grid-template-columns: 1fr 1.24fr; }
-      #phangan-diakov .event-gallery img, #odesa-caleton .event-gallery img { aspect-ratio: auto; }
+      #phangan-diakov .event-gallery img { aspect-ratio: auto; }
       #phangan-diakov .event-gallery .photo-trigger { align-content: center; }
+      .caleton-story {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
+        align-items: center;
+        gap: .65rem .8rem;
+      }
+      .caleton-story p { text-wrap: pretty; overflow-wrap: anywhere; }
+      .caleton-story figcaption { line-height: 1.4; }
+      #caleton-diakov {
+        padding-top: .95rem;
+        border-top: 1px solid var(--line);
+      }
+      #caleton-diakov .caleton-story {
+        grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+      }
       #phangan-diakov .flight-quote, #odesa-caleton .flight-quote {
         display: block;
         margin: .55rem 0 .3rem;
@@ -3535,32 +3550,32 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
               </button>
               <figcaption><span class="flight-quote">«Одесса... Сегодня первое утро занятий на Калетоне :-)»</span>Владимир Езерский, <time datetime="2014-07-24">24 июля 2014 года</time></figcaption>
             </figure>
-            <div class="gallery-lead">
-              <p class="event-description">На одесском пляже «Калетон» Владимир Езерский создал место для AG-полётов. Раму с подвесами поставили у самой воды.</p>
-              <p class="event-description">Ещё 17 мая Владимир написал о договорённости с Дмитрием Гайдуковичем. Замысел их совместного проекта он выразил одной строкой — «AlfaGravity+Caleton=Отдых у моря».</p>
-              <p class="event-description">На полёты собирались с шести до восьми утра. 28 июля Владимир написал — «Одесса... Утро... Caleton... Ещё и перезагрузку сознания устроили, напоследок, перед купанием в море :-)»</p>
-            </div>
-            <div class="event-gallery archive-photos" role="group" aria-label="Фотографии Калетона">
+            <p class="event-description gallery-lead">На одесском пляже «Калетон» Владимир Езерский создал место для AG-полётов. Раму с подвесами поставили у самой воды.</p>
+            <div class="gallery-lead caleton-story">
               <figure class="archive-photo">
                 <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить коллаж к записи о договорённости">
                   <img src="assets/caleton-2014-05-17.jpg" width="843" height="843" loading="lazy" alt="Три портрета из записи о совместном проекте AlfaGravity и Caleton" />
                 </button>
                 <figcaption><strong>Договорённость</strong><time datetime="2014-05-17">17 мая 2014</time><br />Из архива Владимира Езерского</figcaption>
               </figure>
-              <figure class="archive-photo">
-                <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фото Вячеслава Дьякова">
-                  <img src="assets/caleton-diakov-2014-09.jpg" width="1280" height="853" loading="lazy" alt="Вячеслав Дьяков летит на подвесах AlfaGravity у моря на Калетоне" />
-                </button>
-                <figcaption><strong>Вячеслав Дьяков</strong><time datetime="2014-09">Сентябрь 2014</time></figcaption>
-              </figure>
+              <p class="event-description">Ещё 17 мая Владимир написал о договорённости с Дмитрием Гайдуковичем. Замысел их совместного проекта он выразил одной строкой — «AlfaGravity+<wbr />Caleton=<wbr />Отдых у моря».</p>
             </div>
             <div class="gallery-lead">
+              <p class="event-description">На полёты собирались с шести до восьми утра. 28 июля Владимир написал — «Одесса... Утро... Caleton... Ещё и перезагрузку сознания устроили, напоследок, перед купанием в море :-)»</p>
               <a class="related-event" href="https://www.youtube.com/watch?v=2QLGi3AsThs" target="_blank" rel="noopener noreferrer">«с6до8» · 10 серия, 31 июля 2014 · YouTube ↗</a>
               <a class="related-event" href="https://www.youtube.com/watch?v=RhBT0hupk8o" target="_blank" rel="noopener noreferrer">AlfaGravity — PILOT · YouTube ↗</a>
               <p class="archive-credit">PILOT. Утренняя практика Владимира Езерского на Калетоне. Съёмка и монтаж Павла Сергеева.</p>
             </div>
-            <div class="gallery-lead">
-              <p class="event-description">Алексей Козырь вспоминает, что именно на Калетоне он рассказал Вячеславу Дьякову об острове Панган.</p>
+            <div class="gallery-lead" id="caleton-diakov" role="group" aria-label="Вячеслав Дьяков на Калетоне">
+              <div class="caleton-story">
+                <figure class="archive-photo">
+                  <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фото Вячеслава Дьякова">
+                    <img src="assets/caleton-diakov-2014-09.jpg" width="1280" height="853" loading="lazy" alt="Вячеслав Дьяков летит на подвесах AlfaGravity у моря на Калетоне" />
+                  </button>
+                  <figcaption><strong>Вячеслав Дьяков</strong><time datetime="2014-09">Сентябрь 2014</time></figcaption>
+                </figure>
+                <p class="event-description">Алексей Козырь вспоминает, что именно на Калетоне он рассказал Вячеславу Дьякову об острове Панган.</p>
+              </div>
               <button class="related-event" type="button" data-related-event="phangan-diakov" aria-controls="event-detail">Вячеслав Дьяков на Пангане →</button>
             </div>
           </article>
