@@ -219,6 +219,39 @@
         top: 50%;
         transform: translateY(-50%);
       }
+      /* На обзоре Москвы между Малой Ордынкой и Пятницкой меньше ширины кнопки. */
+      .split-ordynka [data-place="ordynka"] { translate: -1.25rem 0; }
+      .split-ordynka [data-place="pyatnitskaya"] { translate: 1.25rem 0; }
+      .split-ordynka :is([data-place="ordynka"], [data-place="pyatnitskaya"])::before {
+        content: "";
+        position: absolute;
+        width: .86rem;
+        height: 1px;
+        background: var(--gold);
+        pointer-events: none;
+      }
+      .split-ordynka [data-place="ordynka"]::before { right: .125rem; }
+      .split-ordynka [data-place="pyatnitskaya"]::before { left: .125rem; }
+      .split-ordynka [data-place="ordynka"] .flight-label {
+        left: auto;
+        right: calc(100% - .35rem);
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      .split-ordynka [data-place="pyatnitskaya"] .flight-label {
+        left: calc(100% - .35rem);
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      @container (max-width: 25rem) {
+        .split-ordynka :is([data-place="ordynka"], [data-place="pyatnitskaya"]) .flight-label {
+          max-width: 28cqw;
+          white-space: normal;
+          text-align: center;
+          text-wrap: balance;
+          padding: .2rem .35rem;
+        }
+      }
       @container (max-height: 15rem) {
         .flight-marker:is([data-place="yo-space"], [data-place="ansuya"]).has-card .flight-label {
           left: auto;
@@ -396,7 +429,7 @@
       .event-detail .street { display: block; }
       .event-detail h2 { margin: .4rem 0 .55rem; font-size: clamp(1.42rem, 2.5vw, 1.85rem); }
       #spb-yo-space-title, #chisinau-ansuya-title, #phangan-diakov-title, #odesa-caleton-title,
-      #moscow-alfa-gravity-club-title, #zaporizhzhia-sefir-title { text-wrap: balance; }
+      #moscow-alfa-gravity-club-title, #moscow-kursov-school-title, #zaporizhzhia-sefir-title { text-wrap: balance; }
       .event-detail .date { font-size: .95rem; }
 
       .event-detail .coordinates {
@@ -605,52 +638,54 @@
       .sefir-links { border-top: 1px solid var(--line); }
       .sefir-links .related-event { display: block; margin: 0; }
 
-      #moscow-alfa-gravity-club {
+      article.moscow-story {
         grid-template-columns: minmax(0, 1fr);
         gap: 1rem;
         text-wrap: pretty;
       }
-      #moscow-alfa-gravity-club .place { padding: 0; line-height: 1.4; }
-      #moscow-alfa-gravity-club .street { color: var(--muted); padding-right: 1.75rem; text-wrap: balance; }
+      article.moscow-story .place { padding: 0; line-height: 1.4; }
+      article.moscow-story .street { color: var(--muted); padding-right: 1.75rem; text-wrap: balance; }
+      .moscow-story h3 .street { font: .87rem/1.45 system-ui, sans-serif; margin-top: .25rem; }
       #moscow-alfa-gravity-club-title span { display: block; font-size: .87em; }
-      #moscow-alfa-gravity-club figcaption { line-height: 1.4; }
-      #moscow-alfa-gravity-club .archive-photo {
+      article.moscow-story figcaption { line-height: 1.4; }
+      article.moscow-story .archive-photo {
         width: min(100%, 23rem);
         justify-self: center;
         margin-inline: auto;
       }
       @media (max-width: 42rem) and (orientation: portrait) {
-        .event-detail:has(> #moscow-alfa-gravity-club:not([hidden])) { max-height: min(56dvh, 26rem); }
-        #moscow-alfa-gravity-club { gap: .8rem; }
-        #moscow-alfa-gravity-club header { padding-top: .15rem; }
-        #moscow-alfa-gravity-club .street { font-size: .8rem; padding-right: 1.25rem; }
-        #moscow-alfa-gravity-club header + .archive-photo { max-width: clamp(10rem, 74dvh - 15rem, 23rem); }
+        .event-detail:has(> article.moscow-story:not([hidden])) { max-height: min(56dvh, 26rem); }
+        article.moscow-story { gap: .8rem; }
+        article.moscow-story header { padding-top: .15rem; }
+        article.moscow-story .street { font-size: .8rem; padding-right: 1.25rem; }
+        article.moscow-story header + .archive-photo { max-width: clamp(10rem, 74dvh - 15rem, 23rem); }
       }
       @media (max-width: 42rem) and (max-height: 38rem) and (orientation: portrait) {
-        #moscow-alfa-gravity-club { gap: .5rem; }
-        #moscow-alfa-gravity-club-title { margin-block: .2rem; font-size: 1.28rem; }
-        #moscow-alfa-gravity-club .street { padding-right: 1.95rem; }
-        #moscow-alfa-gravity-club header + .archive-photo { max-width: 29dvh; }
+        article.moscow-story { gap: .5rem; }
+        article.moscow-story h2 { margin-block: .2rem; font-size: 1.28rem; }
+        article.moscow-story .street { padding-right: 1.95rem; }
+        article.moscow-story header + .archive-photo { max-width: 29dvh; }
       }
       @media (min-width: 35.5rem) and (max-width: 42rem) and (max-height: 30rem) {
-        .atlas:has(#moscow-alfa-gravity-club:not([hidden])) { grid-template-rows: auto minmax(0, 1fr) auto; }
-        .stage:has(#moscow-alfa-gravity-club:not([hidden])) {
+        .atlas:has(article.moscow-story:not([hidden])) { grid-template-rows: auto minmax(0, 1fr) auto; }
+        .stage:has(article.moscow-story:not([hidden])) {
           grid-template-columns: minmax(0, 1fr) 18rem;
           grid-template-rows: minmax(0, 1fr);
         }
-        .event-detail:has(> #moscow-alfa-gravity-club:not([hidden])) {
+        .event-detail:has(> article.moscow-story:not([hidden])) {
           max-height: none;
           border-block-start: 0;
           border-inline-start: 1px solid var(--line);
           padding: .6rem .8rem;
         }
-        #moscow-alfa-gravity-club { gap: .6rem; }
-        #moscow-alfa-gravity-club .street { font-size: .78rem; }
-        #moscow-alfa-gravity-club-title { margin-block: .2rem; font-size: 1.24rem; }
-        #moscow-alfa-gravity-club header + .archive-photo { max-width: clamp(8rem, 140dvh - 24rem, 15rem); }
+        article.moscow-story { gap: .6rem; }
+        article.moscow-story .street { font-size: .78rem; }
+        article.moscow-story h2 { margin-block: .2rem; font-size: 1.24rem; }
+        article.moscow-story header + .archive-photo { max-width: clamp(8rem, 140dvh - 24rem, 15rem); }
       }
       @container (max-height: 15rem) {
-        .flight-marker[data-place="novoslobodskaya"].has-card .flight-label {
+        .flight-marker:is([data-place="novoslobodskaya"], [data-place="ordynka"]).has-card .flight-label {
+          width: max-content;
           top: 50%;
           left: auto;
           right: calc(100% - .35rem);
@@ -662,6 +697,20 @@
           font-size: .75rem;
         }
       }
+      .kursov-quote {
+        margin: 0;
+        padding-left: .8rem;
+        border-left: 2px solid var(--gold);
+        font: 500 1.16rem/1.32 Georgia, "Times New Roman", serif;
+      }
+      .kursov-quote footer { margin-top: .4rem; font: .82rem/1.4 system-ui, sans-serif; color: var(--gold); }
+      .kursov-founder {
+        display: grid;
+        grid-template-columns: minmax(5rem, 34%) minmax(0, 1fr);
+        gap: .85rem;
+        align-items: center;
+      }
+      #moscow-kursov-school .kursov-flight { width: min(100%, 17.5rem, 32dvh); }
       .club-intro, .club-ending { font: 500 1.16rem/1.32 Georgia, "Times New Roman", serif; }
       #moscow-alfa-gravity-club .club-intro p { font: inherit; }
       .club-scene, .club-links { border-top: 1px solid var(--line); }
@@ -3853,6 +3902,10 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
               </div>
               <figcaption>Из публикаций Leonid Tolstoy от <time datetime="2015-02-07">7 февраля</time> и Ксении Зенковой от <time datetime="2015-11-10">10 ноября 2015 года</time>.</figcaption>
             </figure>
+            <div class="gallery-lead" id="phangan-kursov" tabindex="-1">
+              <p class="event-description">Алексей Козырь, который когда-то рассказал Славе о Пангане, направил к нему на остров Владимира Курсова. Здесь, на полётах у Славы, Владимир познакомился с AlfaGravity.</p>
+              <button class="related-event" type="button" data-related-event="moscow-kursov-school" aria-controls="event-detail">Школа Владимира Курсова в Москве →</button>
+            </div>
             <p class="event-description gallery-lead">В феврале 2016 года Слава перенёс занятия в сад у водоёма в Чалокламе, неподалёку от водопада Paradise Waterfall. В марте он уже приглашал гостей в Gravy Garden на вечерние полёты и кино. Фильмы показывали с проектора.</p>
             <figure class="archive-photo gallery-lead">
               <div class="event-gallery phangan-garden">
@@ -3948,7 +4001,49 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
               <button class="related-event" type="button" data-related-event="odesa-uspenska" aria-controls="event-detail">← Дмитрий Пиратовский на Успенской,&nbsp;66</button>
             </div>
           </article>
-          <article class="event-card--photo dynamics-story" data-place="novoslobodskaya" id="moscow-alfa-gravity-club" aria-labelledby="moscow-alfa-gravity-club-title" hidden>
+          <article class="event-card--photo dynamics-story moscow-story" data-place="ordynka" id="moscow-kursov-school" aria-labelledby="moscow-kursov-school-title" hidden>
+            <header>
+              <p class="place">Москва, Россия</p>
+              <h2 id="moscow-kursov-school-title">Школа Владимира Курсова в Москве</h2>
+              <p class="date"><time datetime="2015">2015 год</time> · основание школы</p>
+            </header>
+            <figure class="archive-photo">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фото Владимира Курсова и Вячеслава Дьякова">
+                <img src="assets/moscow-kursov-diakov.jpg" width="1680" height="1120" loading="lazy" alt="Владимир Курсов и Вячеслав Дьяков беседуют у окна" />
+              </button>
+              <figcaption>Владимир Курсов берёт интервью у Вячеслава Дьякова для AlfaGravity.guru.</figcaption>
+            </figure>
+            <p class="event-description">Владимир спросил Славу, как тот попал на Панган. В ответ услышал имя их общего друга — Алексея Козыря.</p>
+            <blockquote class="kursov-quote" cite="https://web.archive.org/web/20170422143711/http://alfagravity.guru/interview-slava">
+              <p>«Потому что к тебе меня, можно сказать, Леша отправил».</p>
+              <footer>Владимир Курсов</footer>
+            </blockquote>
+            <div>
+              <p class="event-description">Однажды на одесском пляже «Калетон» Алексей рассказал Славе о тайском острове Панган. Там, по его словам, чуть ли не половина острова занимается йогой и другими практиками. «Верёвочки» пришлись бы там очень кстати.</p>
+              <p class="event-description">В Одессе Слава сам приходил на открытые AG-полёты к Владимиру Езерскому в студию «Атмосфера». А в январе 2015 года уже вёл полёты под открытым небом на Пангане.</p>
+              <p class="event-description">А потом Алексей направил на Панган к Славе Владимира Курсова. Так Владимир познакомился с AlfaGravity.</p>
+            </div>
+            <div class="kursov-founder">
+              <figure class="archive-photo">
+                <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить портрет Владимира Курсова">
+                  <img src="assets/moscow-kursov-portrait.jpg" width="500" height="500" loading="lazy" alt="Владимир Курсов. Портрет со страницы преподавателей школы" />
+                </button>
+              </figure>
+              <p class="event-description">В <time datetime="2015">2015 году</time> Владимир Курсов основал в Москве «Первую школу Альфа Гравити».</p>
+            </div>
+            <section class="club-scene">
+              <h3>Малая Ордынка, 25 <span class="street">Студия FlyFit · 2-й этаж, зал 203 · 2016 год</span></h3>
+              <p class="event-description"><time datetime="2016-10-01">1 октября 2016 года</time> команда студии FlyFit, в которой работал Владимир, устроила день открытых дверей. С десяти утра до пяти вечера здесь можно было полетать бесплатно.</p>
+              <figure class="archive-photo kursov-flight">
+                <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фото занятия на Малой Ордынке">
+                  <img src="assets/moscow-kursov-7sisters-2017-01-31.jpg" width="660" height="953" loading="lazy" alt="Владимир Курсов поддерживает Ольгу Кулыгину в полёте в зале FlyFit" />
+                </button>
+                <figcaption>Владимир Курсов ведёт занятие для журналистки Ольги Кулыгиной. <time datetime="2017-01-31">31 января 2017 года</time>. Из репортажа 7Sisters.</figcaption>
+              </figure>
+            </section>
+            <button class="related-event" type="button" data-related-event="phangan-diakov" data-related-focus="phangan-kursov" aria-controls="event-detail">← Вячеслав Дьяков на Пангане</button>
+          </article>
+          <article class="event-card--photo dynamics-story moscow-story" data-place="novoslobodskaya" id="moscow-alfa-gravity-club" aria-labelledby="moscow-alfa-gravity-club-title" hidden>
             <header>
               <p class="place">Москва, Россия <span class="street">2-й Щемиловский переулок, 4, офис 102</span></p>
               <h2 id="moscow-alfa-gravity-club-title">Alfa Gravity Club <span>на Новослободской</span></h2>
@@ -4421,6 +4516,9 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         const odesaArea = [30.74951, 46.46122];
         // Дом 4 во 2-м Щемиловском переулке. https://www.openstreetmap.org/relation/9620165
         const moscowAlfaGravityClub = [37.6085518, 55.7767093];
+        // Малая Ордынка, 25, зал 203. Метка школы и FlyFit в 2016 году.
+        // https://web.archive.org/web/20161120063817/http://alfagravity.school/
+        const moscowOrdynka = [37.625819, 55.735027];
         const moscowDancePoint = [37.65801454, 55.67916457];
         // Пятницкая, 71/5, стр. 2. Адресный перечень Москвы, запись 25575.
         const moscowPyatnitskaya = [37.62755139, 55.73145209];
@@ -4473,6 +4571,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           totem: { area: "kyiv", center: kyivTotem, name: "Totem Dance", label: "Киев · II курс", position: "label-above", css: "kyiv-marker" },
           tipova: { area: "tipova", center: tipovaCenter, name: "Цыпово", label: "Цыпово · VI курс", eventZoom: 11.5, position: "label-left" },
           ansuya: { area: "chisinau", center: ansuyaCiuflea, name: "Кишинёв", selectedLabel: "Ansuya Yoga" },
+          ordynka: { area: "moscow", center: moscowOrdynka, name: "Школа Курсова", selectedLabel: "Малая Ордынка, 25" },
           novoslobodskaya: { area: "moscow", center: moscowAlfaGravityClub, name: "Alfa Gravity Club", label: "Новослободская · 2016", selectedLabel: "Новослободская" },
           dancepoint: { area: "moscow", center: moscowDancePoint, name: "Dance Point", label: "Москва · I курс", position: "label-above" },
           "yo-space": { area: "petersburg", center: yoSpaceGoncharnaya, name: "Санкт-Петербург", selectedLabel: "Yo Space" },
@@ -4846,6 +4945,8 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             const visible = node.inView && zoom >= node.minZoom && zoom < node.hideAtZoom;
             (node.anchor || node.marker).hidden = !visible;
           }
+          mapElement.classList.toggle("split-ordynka",
+            zoom < 12.5 && !places.ordynka.marker.hidden && !places.pyatnitskaya.marker.hidden);
         }
 
         function refresh() {
