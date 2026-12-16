@@ -232,6 +232,11 @@
         top: 50%;
         transform: translateY(-50%);
       }
+      @container (max-width: 42rem) or (max-height: 42rem) {
+        #atlas-map:has(.emirates-marker:not([hidden])) .moldova-marker .flight-label {
+          left: calc(50% - 1.65rem);
+        }
+      }
       /* Разводим кнопки стран на небольшом глобусе, не смещая точки самих занятий. */
       @container (max-width: 36rem) or (max-height: 36rem) {
         .atlas:has([data-projection="globe"][aria-pressed="true"]) #atlas-map:has(.indonesia-marker:not([hidden])) .thailand-marker {
@@ -242,14 +247,35 @@
         }
       }
       @container (max-height: 32rem) {
-        .indonesia-marker .flight-label {
+        #atlas-map:not(:has(.emirates-marker:not([hidden]))) .indonesia-marker .flight-label {
           left: auto;
           right: 100%;
           top: 50%;
           transform: translateY(-50%);
         }
       }
-      @container (max-width: 24rem) or (max-height: 24rem) {
+      @container (max-height: 20rem) and (min-width: 32rem) {
+        .atlas:has([data-projection="mercator"][aria-pressed="true"]) #atlas-map:has(.emirates-marker:not([hidden])) .indonesia-marker {
+          translate: 1.15rem -1.75rem;
+        }
+      }
+      @container (max-height: 32rem) and (min-width: 32rem) {
+        #atlas-map:has(.emirates-marker:not([hidden])) .indonesia-marker .flight-label {
+          left: calc(100% - .25rem);
+          top: 50%;
+          transform: translateY(-50%);
+        }
+      }
+      @container (max-width: 29rem) {
+        .atlas:has([data-projection="globe"][aria-pressed="true"]) #atlas-map:has(.emirates-marker:not([hidden])) .moldova-marker {
+          translate: -1rem 1.4rem;
+        }
+        .atlas:has([data-projection="globe"][aria-pressed="true"]) .thailand-marker .flight-label {
+          left: calc(50% + .9rem);
+        }
+        .indonesia-marker .flight-label { left: calc(50% - .65rem); }
+      }
+      @container (max-width: 29rem) or (max-height: 24rem) {
         .ukraine-marker .flight-label { left: 10%; }
       }
       /* На обзоре Москвы между Малой Ордынкой и Пятницкой меньше ширины кнопки. */
@@ -286,7 +312,7 @@
         }
       }
       @container (max-height: 15rem) {
-        .flight-marker:is([data-place="yo-space"], [data-place="ansuya"], [data-place="liana"], [data-place="ubud"], [data-place="valitskaya"], [data-place="mudra"], [data-place="zhemchuzhina"]).has-card .flight-label {
+        .flight-marker:is([data-place="yo-space"], [data-place="ansuya"], [data-place="liana"], [data-place="ubud"], [data-place="valitskaya"], [data-place="mudra"], [data-place="zhemchuzhina"], [data-place="park-avenue"]).has-card .flight-label {
           left: auto;
           right: calc(100% - .25rem);
           top: 50%;
@@ -469,7 +495,7 @@
       .event-detail h2 { margin: .4rem 0 .55rem; font-size: clamp(1.42rem, 2.5vw, 1.85rem); }
       #spb-yo-space-title, #chisinau-ansuya-title, #phangan-diakov-title, #odesa-caleton-title,
       #moscow-alfa-gravity-club-title, #moscow-kursov-school-title, #zaporizhzhia-sefir-title,
-      #yekaterinburg-liana-title, #kyiv-valitskaya-title, #chernihiv-mudra-title, #sochi-kedrovskiy-title { text-wrap: balance; }
+      #yekaterinburg-liana-title, #kyiv-valitskaya-title, #chernihiv-mudra-title, #sochi-kedrovskiy-title, #dubai-mazina-title { text-wrap: balance; }
       .event-detail .date { font-size: .95rem; }
 
       .event-detail .coordinates {
@@ -779,10 +805,10 @@
       @media (min-width: 42.01rem) {
         #chernihiv-mudra .mudra-flight { width: min(100%, 16rem, max(12rem, 30dvh)); }
       }
-      #chernihiv-mudra figcaption a { color: inherit; text-underline-offset: .15em; }
+      #chernihiv-mudra figcaption a, #dubai-mazina figcaption a { color: inherit; text-underline-offset: .15em; }
       #chernihiv-mudra .archive-photo figcaption { text-wrap: pretty; }
-      #chernihiv-mudra .place, #sochi-kedrovskiy .place { padding-right: 1.75rem; }
-      #chernihiv-mudra .street, #sochi-kedrovskiy .street { padding-right: 0; }
+      #chernihiv-mudra .place, #sochi-kedrovskiy .place, #dubai-mazina .place { padding-right: 1.75rem; }
+      #chernihiv-mudra .street, #sochi-kedrovskiy .street, #dubai-mazina .street { padding-right: 0; }
       #ubud-molodtsov .place { padding-right: 2rem; }
       .ubud-intro {
         display: grid;
@@ -792,7 +818,8 @@
       }
       .ubud-intro figcaption { text-align: center; }
       .photo-dialog:has(img[src$="/tim-samarskiy.jpg"]) { max-width: 16rem; }
-      #yekaterinburg-liana .event-description a, #kyiv-valitskaya .event-description a, #sochi-kedrovskiy .event-description a { color: var(--gold); text-underline-offset: .2em; }
+      #yekaterinburg-liana .event-description a, #kyiv-valitskaya .event-description a, #sochi-kedrovskiy .event-description a,
+      #dubai-mazina .event-description a { color: var(--gold); text-underline-offset: .2em; }
       .club-intro, .club-ending { font: 500 1.16rem/1.32 Georgia, "Times New Roman", serif; }
       #moscow-alfa-gravity-club .club-intro p { font: inherit; }
       .club-scene, .club-links { border-top: 1px solid var(--line); }
@@ -1264,6 +1291,20 @@
         #show-events .noun { display: none; }
         #years button { min-width: 2.95rem; flex-basis: 2.95rem; }
         .timeline > button { padding-inline: .55rem; }
+      }
+      /* В горизонтальном обзоре на телефоне оставляем место для южных меток. */
+      @media (min-width: 34rem) and (max-height: 26rem) {
+        .atlas:has(.emirates-marker:not([hidden])) {
+          grid-template-rows: auto minmax(16.5rem, 1fr) auto;
+        }
+        .atlas:has(.emirates-marker:not([hidden])) .toolbar {
+          display: flex;
+          padding-block: .25rem;
+          gap: .4rem;
+        }
+        .atlas:has(.emirates-marker:not([hidden])) .toolbar h1 { font-size: 1.05rem; }
+        .atlas:has(.emirates-marker:not([hidden])) .modes { width: auto; }
+        .atlas:has(.emirates-marker:not([hidden])) .modes button { padding-inline: .45rem; font-size: .81rem; }
       }
       @media (max-height: 41rem) {
         .timeline { padding-block: .13rem max(.13rem, env(safe-area-inset-bottom)); }
@@ -3759,6 +3800,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             <nav class="sefir-links" aria-label="Связанные истории">
               <button class="related-event" type="button" data-related-event="stationary-device" aria-controls="event-detail">← Двор в Солнечном</button>
               <button class="related-event" type="button" data-related-event="moscow-alfa-gravity-club" aria-controls="event-detail">Сергей Михайлов в Москве · Alfa Gravity Club →</button>
+              <button class="related-event" type="button" data-related-event="dubai-mazina" aria-controls="event-detail">Алина Мазина в Дубае →</button>
             </nav>
           </article>
           <article data-place="kopernyka" id="lutsk-device" aria-labelledby="lutsk-device-title" hidden>
@@ -4153,6 +4195,48 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             </div>
             <nav class="sefir-links" aria-label="Связанные истории">
               <button class="related-event" type="button" data-related-event="chernihiv-mudra" aria-controls="event-detail">← Слава и Лариса в черниговской «МудРа»</button>
+            </nav>
+          </article>
+          <article class="event-card--photo dynamics-story moscow-story" data-place="park-avenue" id="dubai-mazina" aria-labelledby="dubai-mazina-title" hidden>
+            <header>
+              <p class="place">Дубай, Объединённые Арабские Эмираты<span class="street">Dubai Silicon Oasis · Park Avenue Commercial Tower, офис 906</span></p>
+              <h2 id="dubai-mazina-title">Алина Мазина. Из Запорожья в Дубай</h2>
+              <p class="date"><time datetime="2015">2015 год</time></p>
+            </header>
+            <figure class="archive-photo">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фотографию занятия AlfaGravity в Дубае">
+                <img data-cover src="assets/dubai-2016-anna-nielsen.jpg" width="800" height="450" loading="lazy" alt="Две участницы в полёте у панорамных окон. В зеркале отражаются подвесы и зал." />
+              </button>
+              <figcaption>AlfaGravity в Дубае. Фото Анны Нильсен для <a href="https://www.thenationalnews.com/arts/the-yoga-lution-six-diverse-yoga-practices-to-try-in-the-uae-1.142533" target="_blank" rel="noopener noreferrer" lang="en">The&nbsp;National</a>. Публикация от <time datetime="2016-04-21">21 апреля 2016 года</time>.</figcaption>
+            </figure>
+            <div>
+              <p class="event-description">Соня Васильева из Дубая 2 августа 2015 года написала Владимиру Езерскому. Она открывала студию AlfaGravity и прислала ему короткое видео. Пустой зал, почти сто квадратных метров, окна во всю стену.</p>
+              <p class="event-description">Владимир прикинул, что в зале можно разместить от восьми до десяти подвесов. В дальнем углу он предложил оставить место для воды, чая и музыки.</p>
+            </div>
+            <figure class="archive-photo archive-film">
+              <video controls playsinline muted preload="none" width="640" height="368"
+                src="assets/dubai-studio-2015-08-02.mp4" poster="assets/dubai-studio-2015-08-02.jpg"
+                aria-label="Панорама будущего зала в Дубае. 14 секунд без звука">
+                <a href="assets/dubai-studio-2015-08-02.mp4">Открыть видео будущего зала</a>
+              </video>
+              <figcaption>Будущая студия. Из видео, которое Соня прислала <time datetime="2015-08-02">2 августа 2015 года</time>.</figcaption>
+            </figure>
+            <div>
+              <p class="event-description">Соне нужен был инструктор, который мог бы вести занятия на английском. С девушкой из Украины она уже договорилась.</p>
+              <p class="event-description">2 сентября о будущей студии Владимиру написала и Алина Мазина. Именно она приехала из Запорожья в Дубай вести полёты.</p>
+              <p class="event-description">В <a href="https://www.youtube.com/watch?v=_9P9ATZYNEQ&amp;t=44s" target="_blank" rel="noopener noreferrer">ролике, которым Владимир поделился 30 сентября</a>, Алина сидит с лиловой чашкой в руках. За её спиной — верёвочки.</p>
+            </div>
+            <figure class="archive-photo">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить кадр с Алиной Мазиной">
+                <img src="assets/dubai-alina-mazina-2015.jpg" width="1268" height="713" loading="lazy" alt="Алина Мазина с лиловой чашкой в зале с подвесами AlfaGravity." />
+              </button>
+              <figcaption>Алина Мазина. Кадр из видео, сентябрь 2015 года.</figcaption>
+            </figure>
+            <div>
+              <p class="event-description">В Дубае занятие длилось около сорока минут. Большинство приходило за фитнесом, а кто-то, по словам Алины, за «перезагрузкой головы».</p>
+            </div>
+            <nav class="sefir-links" aria-label="Связанные истории">
+              <button class="related-event" type="button" data-related-event="zaporizhzhia-sefir" aria-controls="event-detail">← Вторая волна AlfaGravity в Запорожье</button>
             </nav>
           </article>
           <article class="event-card--photo dynamics-story moscow-story" data-place="ubud" id="ubud-molodtsov" aria-labelledby="ubud-molodtsov-title" hidden>
@@ -4856,6 +4940,8 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         const ubudStudio = [115.2475662, -8.5160866];
         // Площадка у моря, адрес первого зала неизвестен. https://plyazhi-sochi.ru/zhemchuzhina
         const sochiBeach = [39.7306, 43.5693];
+        // Метка студии в Park Avenue Commercial Tower. https://www.citysearch.ae/alfa-gravity-dubai
+        const dubaiParkAvenue = [55.38365, 25.11182];
         const worldCenter = [60, 41];
         const zaporizhzhiaArea = [35.13, 47.78];
 
@@ -4864,6 +4950,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           ua: { name: "Украина", center: [30.4, 49.25], position: "label-above", css: "ukraine-marker" },
           md: { name: "Молдова", center: [28.5, 47.1], css: "moldova-marker" },
           ru: { name: "Россия", center: [82, 60], position: "label-above", overviewZoom: 1.8 },
+          ae: { name: "ОАЭ", center: dubaiParkAvenue, css: "emirates-marker" },
           th: { name: "Таиланд", center: [101, 15.5], position: "label-above", css: "thailand-marker" },
           id: { name: "Индонезия", center: ubudStudio, css: "indonesia-marker" }
         };
@@ -4879,6 +4966,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           petersburg: { name: "Санкт-Петербург", country: "ru" },
           yekaterinburg: { name: "Екатеринбург", country: "ru" },
           sochi: { name: "Сочи", country: "ru" },
+          dubai: { name: "Дубай", country: "ae" },
           phangan: { name: "Панган", country: "th" },
           ubud: { name: "Убуд", country: "id" },
           moscow: { name: "Москва", country: "ru", center: [37.6428, 55.7053], zoom: 9.6, maxZoom: 11.5, position: "label-above", css: "moscow-marker" }
@@ -4906,6 +4994,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           "yo-space": { area: "petersburg", center: yoSpaceGoncharnaya, name: "Санкт-Петербург", selectedLabel: "Yo Space" },
           zhemchuzhina: { area: "sochi", center: sochiBeach, name: "Пляж «Жемчужины»", label: "Сочи", selectedLabel: "«Жемчужина»", position: "label-above", eventZoom: 15 },
           liana: { area: "yekaterinburg", center: yekaterinburgLiana, name: "Екатеринбург", selectedLabel: "«Лиана» · Ерёмина, 12Б" },
+          "park-avenue": { area: "dubai", center: dubaiParkAvenue, name: "Park Avenue", label: "Дубай · 2015", selectedLabel: "Park Avenue", position: "label-above", eventZoom: 16.5 },
           phangan: { area: "phangan", center: phanganCenter, name: "Панган", label: "Панган · январь 2015", eventZoom: 10.25 },
           ubud: { area: "ubud", center: ubudStudio, name: "Убуд", label: "Убуд · 2015", selectedLabel: "Убуд · Бали", eventZoom: 13.5 },
           pyatnitskaya: { area: "moscow", center: moscowPyatnitskaya, name: "Пятницкая", label: "Пятницкая · 2016" }
