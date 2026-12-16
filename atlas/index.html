@@ -286,7 +286,7 @@
         }
       }
       @container (max-height: 15rem) {
-        .flight-marker:is([data-place="yo-space"], [data-place="ansuya"], [data-place="liana"], [data-place="ubud"]).has-card .flight-label {
+        .flight-marker:is([data-place="yo-space"], [data-place="ansuya"], [data-place="liana"], [data-place="ubud"], [data-place="valitskaya"]).has-card .flight-label {
           left: auto;
           right: calc(100% - .25rem);
           top: 50%;
@@ -468,7 +468,7 @@
       .event-detail h2 { margin: .4rem 0 .55rem; font-size: clamp(1.42rem, 2.5vw, 1.85rem); }
       #spb-yo-space-title, #chisinau-ansuya-title, #phangan-diakov-title, #odesa-caleton-title,
       #moscow-alfa-gravity-club-title, #moscow-kursov-school-title, #zaporizhzhia-sefir-title,
-      #yekaterinburg-liana-title { text-wrap: balance; }
+      #yekaterinburg-liana-title, #kyiv-valitskaya-title { text-wrap: balance; }
       .event-detail .date { font-size: .95rem; }
 
       .event-detail .coordinates {
@@ -698,6 +698,10 @@
         article.moscow-story header { padding-top: .15rem; }
         article.moscow-story .street { font-size: .8rem; padding-right: 1.25rem; }
         article.moscow-story header + .archive-photo { max-width: clamp(10rem, 74dvh - 15rem, 23rem); }
+        /* Квадратный коллаж под заголовком целиком помещается над шкалой лет. */
+        #kyiv-valitskaya header + .archive-photo {
+          max-width: clamp(8rem, 100dvh - 30rem - env(safe-area-inset-bottom), 17rem);
+        }
       }
       @media (max-width: 42rem) and (max-height: 38rem) and (orientation: portrait) {
         article.moscow-story { gap: .5rem; }
@@ -750,7 +754,7 @@
         align-items: center;
       }
       #moscow-kursov-school .kursov-flight { width: min(100%, 17.5rem, 32dvh); }
-      #ubud-molodtsov-title span { display: block; }
+      #ubud-molodtsov-title span, #kyiv-valitskaya-title span { display: block; }
       #ubud-molodtsov .place { padding-right: 2rem; }
       .ubud-intro {
         display: grid;
@@ -760,7 +764,7 @@
       }
       .ubud-intro figcaption { text-align: center; }
       .photo-dialog:has(img[src$="/tim-samarskiy.jpg"]) { max-width: 16rem; }
-      #yekaterinburg-liana .event-description a { color: var(--gold); text-underline-offset: .2em; }
+      #yekaterinburg-liana .event-description a, #kyiv-valitskaya .event-description a { color: var(--gold); text-underline-offset: .2em; }
       .club-intro, .club-ending { font: 500 1.16rem/1.32 Georgia, "Times New Roman", serif; }
       #moscow-alfa-gravity-club .club-intro p { font: inherit; }
       .club-scene, .club-links { border-top: 1px solid var(--line); }
@@ -3777,6 +3781,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             <div>
               <p class="event-description">В этом зале открыли занятия AlfaGravity для всех желающих. Владимир Езерский поблагодарил Ростислава Максимчука за распространение практики в Луцке.</p>
               <p class="archive-credit">Фото из архива Владимира Езерского</p>
+              <button class="related-event" type="button" data-related-event="kyiv-valitskaya" aria-controls="event-detail">Как Ростислав помог оборудовать зал в Киеве →</button>
             </div>
           </article>
           <article class="event-card--photo" data-place="dolphin" id="odesa-dolphin" data-note="Дельфин" aria-labelledby="odesa-dolphin-title" hidden>
@@ -3858,7 +3863,46 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             <div class="gallery-lead">
               <p class="event-description">В 2014 году по утрам Владимир Езерский бесплатно проводил здесь открытые AG-полёты. Среди тех, кто приходил летать, был Вячеслав Дьяков.</p>
               <button class="related-event" type="button" data-related-event="phangan-diakov" aria-controls="event-detail">Вячеслав Дьяков на Пангане →</button>
+              <button class="related-event" type="button" data-related-event="kyiv-valitskaya" aria-controls="event-detail">Ирина Руппа и Наталья Валицкая · Киев →</button>
             </div>
+          </article>
+          <article class="event-card--photo dynamics-story moscow-story" data-place="valitskaya" id="kyiv-valitskaya" aria-labelledby="kyiv-valitskaya-title" hidden>
+            <header>
+              <p class="place">Киев, Украина · метка города</p>
+              <h2 id="kyiv-valitskaya-title">Наталья Валицкая. <span>Первые полёты в Киеве</span></h2>
+              <p class="date"><time datetime="2014-04">Апрель 2014 года</time></p>
+            </header>
+            <figure class="archive-photo">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить коллаж с Натальей Валицкой в «Атмосфере»">
+                <img data-cover src="assets/kyiv-valitskaya-atmosfera-2014-04-08.jpg" width="843" height="843" loading="lazy" alt="Четыре кадра с утренней практики Натальи Валицкой в одесской «Атмосфере»" />
+              </button>
+              <figcaption>Наталья Валицкая в студии «Атмосфера». Одесса, <time datetime="2014-04-08">8 апреля 2014 года</time>.</figcaption>
+            </figure>
+            <div>
+              <p class="event-description">На <a href="https://www.youtube.com/watch?v=DufOhgxJi00" target="_blank" rel="noopener noreferrer">квартирнике у Кати Чалой</a> в Одессе Ирина Руппа познакомилась с Владимиром Езерским.</p>
+              <p class="event-description">«Верёвочки превзошли все мои ожидания», — написала Ирина Владимиру 11 марта 2014 года после полёта в «Атмосфере». А потом привела туда Наталью Валицкую.</p>
+              <p class="event-description">В «Атмосфере» с шести до восьми утра Владимир летал сам и бесплатно помогал летать тем, кто приходил в зал. Наталья побывала у него на нескольких таких практиках. А 27 марта попросила показать, как крепится снаряжение.</p>
+            </div>
+            <blockquote class="kursov-quote">
+              <p>— Хочу это сделать в Киеве) Поможешь?</p>
+              <p>— Конечно помогу :-)</p>
+              <footer>Наталья Валицкая и Владимир Езерский. Между сообщениями прошло 14 секунд.</footer>
+            </blockquote>
+            <div>
+              <p class="event-description">В Киеве у Натальи уже была своя студия. Для полётов она присмотрела комнату в пятнадцать квадратных метров.</p>
+              <p class="event-description">За снаряжением они с Владимиром пошли в альпинистский магазин. А сандалии и пальцепы Владимир подарил ей свои.</p>
+              <p class="event-description">Для установки Наталья нашла мастера в Киеве. Владимир попросил Ростислава Максимчука помочь с монтажом.</p>
+              <p class="event-description">17 апреля подвесы ещё провисали. Наталья рассказывала Владимиру, что посоветовал Ростислав. А через два дня уже спрашивала, как ему начало AlfaGravity в её студии.</p>
+              <p class="event-description">«Супер», — ответил Владимир.</p>
+            </div>
+            <div>
+              <p class="event-description">В марте Наталья опубликовала фильм <a href="https://www.youtube.com/watch?v=kyxnCqfEyH4" target="_blank" rel="noopener noreferrer">«Здесь Мастер»</a> об утренних полётах в Одессе. В мае она показала <a href="https://www.youtube.com/watch?v=YoEeT53MCCA" target="_blank" rel="noopener noreferrer">свой полёт в Киеве</a>.</p>
+              <p class="event-description">В августе на фестивале «Гармония» Вячеслав Кедровский попал на мастер-класс Натальи. Затем приехал к ней в Киев учиться. А вскоре уже сам пригласил Наталью в Чернигов — провести три дня мастер-классов.</p>
+            </div>
+            <nav class="sefir-links" aria-label="Связанные истории">
+              <button class="related-event" type="button" data-related-event="odesa-atmosfera" aria-controls="event-detail">← Утренние полёты в «Атмосфере»</button>
+              <button class="related-event" type="button" data-related-event="lutsk-opening" aria-controls="event-detail">← Ростислав Максимчук в Луцке</button>
+            </nav>
           </article>
           <article class="event-card--photo" data-place="octopus" id="odesa-octopus" aria-labelledby="odesa-octopus-title" hidden>
             <header>
@@ -4663,6 +4707,8 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         const yoSpaceGoncharnaya = [30.364817, 59.928068];
         // Ерёмина, 12Б. Адрес из архива vk.com/alfagravity_ekb, центр здания СК «Динамо» (OSM way 38410994).
         const yekaterinburgLiana = [60.5985456, 56.8458917];
+        // Указан город. Адрес студии Натальи в 2014 году пока неизвестен.
+        const kyivCity = [30.523, 50.45];
         const kyivTotem = [30.48877, 50.4934];
         // Координаты города по данным горсовета. Точный адрес не установлен.
         const khmelnytskyiCity = [27, 49 + 25 / 60];
@@ -4690,7 +4736,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           zaporizhzhia: { name: "Запорожская область", country: "ua", center: zaporizhzhiaArea, zoom: 7.5, maxZoom: 8.5, position: "label-above", css: "region-marker" },
           lutsk: { name: "Луцк", country: "ua", center: lutskArea, zoom: 10.8, position: "label-above" },
           odesa: { name: "Одесса", country: "ua", center: odesaArea, zoom: 10.8, position: "label-right", css: "odesa-marker" },
-          kyiv: { name: "Киев", country: "ua" },
+          kyiv: { name: "Киев", country: "ua", center: [30.506, 50.4717], zoom: 10.5, maxZoom: 11.8, position: "label-above", css: "kyiv-marker" },
           khmelnytskyi: { name: "Хмельницкий", country: "ua" },
           tipova: { name: "Цыпово", country: "md" },
           chisinau: { name: "Кишинёв", country: "md" },
@@ -4712,7 +4758,8 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           uspenska: { area: "odesa", center: odesaUspenska, name: "Успенская, 66", position: "label-above" },
           "odesa-inber": { area: "odesa", center: odesaInber, name: "Веры Инбер, 5", label: "Вера Инбер" },
           khmelnytskyi: { area: "khmelnytskyi", center: khmelnytskyiCity, name: "Хмельницкий", eventZoom: 11, notesMinZoom: 9 },
-          totem: { area: "kyiv", center: kyivTotem, name: "Totem Dance", label: "Киев · II курс", position: "label-above", css: "kyiv-marker" },
+          valitskaya: { area: "kyiv", center: kyivCity, name: "Наталья Валицкая", label: "Валицкая · 2014", position: "label-below", eventZoom: 11.6 },
+          totem: { area: "kyiv", center: kyivTotem, name: "Totem Dance", label: "Киев · II курс", position: "label-above" },
           tipova: { area: "tipova", center: tipovaCenter, name: "Цыпово", label: "Цыпово · VI курс", eventZoom: 11.5, position: "label-left" },
           ansuya: { area: "chisinau", center: ansuyaCiuflea, name: "Кишинёв", selectedLabel: "Ansuya Yoga" },
           ordynka: { area: "moscow", center: moscowOrdynka, name: "Школа Курсова", selectedLabel: "Малая Ордынка, 25" },
@@ -5004,7 +5051,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           node.marker = marker;
           if (node.css) marker.classList.add(node.css);
           if (node.kind === "country") marker.classList.add("country-marker");
-          if (node.kind === "area" || node.css === "kyiv-marker") marker.classList.add("overview-city");
+          if (node.kind === "area") marker.classList.add("overview-city");
           if (isPoint(node)) {
             marker.dataset.place = node.id;
             if (node.items.length > 1) {
