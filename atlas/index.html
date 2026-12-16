@@ -232,11 +232,6 @@
         top: 50%;
         transform: translateY(-50%);
       }
-      @container (max-width: 42rem) or (max-height: 42rem) {
-        #atlas-map:has(.emirates-marker:not([hidden])) .moldova-marker .flight-label {
-          left: calc(50% - 1.65rem);
-        }
-      }
       /* Разводим кнопки стран на небольшом глобусе, не смещая точки самих занятий. */
       @container (max-width: 36rem) or (max-height: 36rem) {
         .atlas:has([data-projection="globe"][aria-pressed="true"]) #atlas-map:has(.indonesia-marker:not([hidden])) .thailand-marker {
@@ -267,9 +262,6 @@
         }
       }
       @container (max-width: 29rem) {
-        .atlas:has([data-projection="globe"][aria-pressed="true"]) #atlas-map:has(.emirates-marker:not([hidden])) .moldova-marker {
-          translate: -1rem 1.4rem;
-        }
         .atlas:has([data-projection="globe"][aria-pressed="true"]) .thailand-marker .flight-label {
           left: calc(50% + .9rem);
         }
@@ -312,7 +304,7 @@
         }
       }
       @container (max-height: 15rem) {
-        .flight-marker:is([data-place="yo-space"], [data-place="ansuya"], [data-place="liana"], [data-place="ubud"], [data-place="valitskaya"], [data-place="mudra"], [data-place="zhemchuzhina"], [data-place="park-avenue"]).has-card .flight-label {
+        .flight-marker:is([data-place="yo-space"], [data-place="ansuya"], [data-place="liana"], [data-place="ubud"], [data-place="valitskaya"], [data-place="mudra"], [data-place="zhemchuzhina"], [data-place="park-avenue"], [data-place="haifa"]).has-card .flight-label {
           left: auto;
           right: calc(100% - .25rem);
           top: 50%;
@@ -343,7 +335,25 @@
         }
       }
 
+      /* Разводим соседние подписи стран на общем плане. Точки городов остаются на месте. */
+      #atlas-map:has(.israel-marker:not([hidden])) .moldova-marker .flight-label {
+        left: auto;
+        right: calc(100% - .25rem);
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      #atlas-map:has(.moldova-marker:not([hidden])) .israel-marker { translate: 0 2.2rem; }
+      @container (max-width: 26rem) or (max-height: 25rem) {
+        #atlas-map:has(.israel-marker:not([hidden])) .emirates-marker .flight-label {
+          left: calc(50% + .7rem);
+        }
+      }
       @container (max-height: 22rem) and (min-width: 32rem) {
+        #atlas-map:has(.emirates-marker:not([hidden])) .israel-marker { translate: -.7rem 2.2rem; }
+        .ukraine-marker .flight-label { left: 0; }
+        .atlas:has([data-projection="globe"][aria-pressed="true"]) .thailand-marker .flight-label {
+          left: calc(50% + 1.4rem);
+        }
         .flight-marker[data-place="mudra"]:not(.has-card) .flight-label {
           left: calc(100% - .25rem);
           top: 50%;
@@ -352,6 +362,10 @@
         }
       }
       @container (max-width: 29rem) {
+        #atlas-map:has(.israel-marker:not([hidden])) :is(.moldova-marker, .israel-marker) .flight-label {
+          font-size: .8rem;
+          padding-inline: .35rem;
+        }
         .flight-marker[data-place="lviv"]:not(.has-card) .flight-label {
           font-size: .74rem;
           padding-inline: .25rem;
@@ -800,7 +814,7 @@
       .lviv-dialogue footer { text-wrap: balance; }
       .lviv-dialogue time { display: block; }
       #moscow-kursov-school .kursov-flight { width: min(100%, 17.5rem, 32dvh); }
-      #ubud-molodtsov-title span, #kyiv-valitskaya-title span, #lviv-ezra-title span { display: block; }
+      #ubud-molodtsov-title span, #kyiv-valitskaya-title span, #lviv-ezra-title span, #haifa-ezra-title span { display: block; }
       #chernihiv-mudra header + .archive-photo { max-width: 100%; text-align: center; }
       #chernihiv-mudra .interview-page {
         margin-inline: auto;
@@ -824,9 +838,9 @@
       @media (min-width: 42.01rem) {
         #chernihiv-mudra .mudra-flight { width: min(100%, 16rem, max(12rem, 30dvh)); }
       }
-      #chernihiv-mudra figcaption a, #dubai-mazina figcaption a, #lviv-ezra figcaption a { color: inherit; text-underline-offset: .15em; }
+      #chernihiv-mudra figcaption a, #dubai-mazina figcaption a, #lviv-ezra figcaption a, #haifa-ezra figcaption a { color: inherit; text-underline-offset: .15em; }
       #chernihiv-mudra .archive-photo figcaption { text-wrap: pretty; }
-      #chernihiv-mudra .place, #sochi-kedrovskiy .place, #dubai-mazina .place, #lviv-ezra .place { padding-right: 1.75rem; }
+      #chernihiv-mudra .place, #sochi-kedrovskiy .place, #dubai-mazina .place, #lviv-ezra .place, #haifa-ezra .place { padding-right: 1.75rem; }
       #chernihiv-mudra .street, #sochi-kedrovskiy .street, #dubai-mazina .street { padding-right: 0; }
       #ubud-molodtsov .place { padding-right: 2rem; }
       .ubud-intro {
@@ -838,7 +852,7 @@
       .ubud-intro figcaption { text-align: center; }
       .photo-dialog:has(img[src$="/tim-samarskiy.jpg"]) { max-width: 16rem; }
       #yekaterinburg-liana .event-description a, #kyiv-valitskaya .event-description a, #sochi-kedrovskiy .event-description a,
-      #dubai-mazina .event-description a, #lviv-ezra .event-description a { color: var(--gold); text-underline-offset: .2em; }
+      #dubai-mazina .event-description a, #lviv-ezra .event-description a, #haifa-ezra .event-description a { color: var(--gold); text-underline-offset: .2em; }
       .club-intro, .club-ending { font: 500 1.16rem/1.32 Georgia, "Times New Roman", serif; }
       #moscow-alfa-gravity-club .club-intro p { font: inherit; }
       .club-scene, .club-links { border-top: 1px solid var(--line); }
@@ -4145,6 +4159,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             <nav class="sefir-links" aria-label="Связанные истории">
               <button class="related-event" type="button" data-related-event="odesa-atmosfera" aria-controls="event-detail">← Анна Малярова и «Атмосфера» в Одессе</button>
               <button class="related-event" type="button" data-related-event="kyiv-valitskaya" aria-controls="event-detail">← Наталья Валицкая в Киеве</button>
+              <button class="related-event" type="button" data-related-event="haifa-ezra" aria-controls="event-detail">Эзра Щебальский в Хайфе · Израиль →</button>
             </nav>
           </article>
           <article class="event-card--photo" data-place="uspenska" id="odesa-uspenska" aria-labelledby="odesa-uspenska-title" hidden>
@@ -4589,6 +4604,46 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
               <button class="related-event" type="button" data-related-event="moscow-course" aria-controls="event-detail">← I курс · Москва, февраль 2016</button>
             </div>
           </article>
+          <article class="event-card--photo dynamics-story moscow-story" data-place="haifa" id="haifa-ezra" aria-labelledby="haifa-ezra-title" hidden>
+            <header>
+              <p class="place">Хайфа, Израиль · метка города</p>
+              <h2 id="haifa-ezra-title">Эзра Щебальский. <span>AlfaGravity в Хайфе</span></h2>
+              <p class="date"><time datetime="2016-04">Апрель 2016 года</time></p>
+            </header>
+            <figure class="archive-photo">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить кадр из «Эволюции Alfa Gravity»">
+                <img data-cover src="assets/haifa-ezra-2016-evolution.jpg" width="916" height="515" loading="lazy" alt="Ведущий перед плакатом с летящими птицами и надписью Yoga Haifa." />
+              </button>
+              <figcaption>Кадр из видео <a href="https://www.youtube.com/watch?v=Iu0DJjjp6pg&amp;t=9s" target="_blank" rel="noopener noreferrer">«Эволюция Alfa Gravity»</a>. GraVitiYoga Haifa, <time datetime="2016-12-18">18 декабря 2016 года</time>.</figcaption>
+            </figure>
+            <p class="event-description">На сайте Владимира Езерского Эзра Щебальский нашёл список городов, где уже работали студии AlfaGravity. В списке не хватало одной строчки.</p>
+            <blockquote class="kursov-quote">
+              <p>«Можешь смело добавить Хайфу, Израиль».</p>
+              <footer>Эзра Щебальский — Владимиру Езерскому, <time datetime="2016-04-09">9 апреля 2016 года</time></footer>
+            </blockquote>
+            <div>
+              <p class="event-description">Почти два года назад в одесской «Атмосфере» Владимир снимал <a href="https://www.youtube.com/watch?v=Q1h53PKWQ6g&amp;t=27s" target="_blank" rel="noopener noreferrer">первый полёт Эзры</a>. Эзра висел вниз головой и смеялся в камеру. К декабрю 2014-го у него уже летали во Львове.</p>
+              <p class="event-description">Теперь у Эзры работала студия в Хайфе. Он рассказывал, что к ним приходят и местные израильтяне, и те, кто недавно переехал из Украины и России, «и американцы, и даже аргентинцы :)».</p>
+            </div>
+            <blockquote class="kursov-quote">
+              <p>— А ты как называешь там, в Израиле?</p>
+              <p>— Верёвочки, Гравити :)</p>
+              <footer>Владимир и Эзра, <time datetime="2016-04-10">10 апреля 2016 года</time></footer>
+            </blockquote>
+            <div>
+              <p class="event-description">А <time datetime="2016-05-02">2 мая</time> Владимир уже писал о ГраVitiЙоге как об одной из практик, которым AlfaGravity помогла родиться.</p>
+              <p class="event-description">С <time datetime="2016-06-21">21 июня</time> в Хайфе <a href="https://www.facebook.com/events/1710967235822779/" target="_blank" rel="noopener noreferrer">приглашали на регулярные занятия</a> с Эзрой и Лилией Кивенной в зал Fifth Element на улице Леон Блюм, 46. В афише Эзра был указан как Эдмунд Щебальский.</p>
+            </div>
+            <figure class="archive-photo">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить кадр с полётом Ассоль">
+                <img src="assets/haifa-ezra-2016-assol.jpg" width="712" height="401" loading="lazy" alt="Ассоль в полёте у окна. В зеркале отражаются подвесы и зал." />
+              </button>
+              <figcaption>Кадр из видео <a href="https://www.youtube.com/watch?v=KDE-U9hvLCc&amp;t=11s" target="_blank" rel="noopener noreferrer">«Исследуя себя. Ассоль»</a>. GraVitiYoga Haifa, <time datetime="2016-12-18">18 декабря 2016 года</time>.</figcaption>
+            </figure>
+            <nav class="sefir-links" aria-label="Связанные истории">
+              <button class="related-event" type="button" data-related-event="lviv-ezra" aria-controls="event-detail">← Эзра Щебальский. AlfaGravity во Львове</button>
+            </nav>
+          </article>
           <article class="event-card--photo dynamics-story" data-place="odesa-inber" id="odesa-course" data-note="III курс" aria-labelledby="odesa-course-title" hidden>
             <header>
               <p class="place">Одесса, Украина<span class="street">ул. Веры Инбер, 5</span></p>
@@ -4988,6 +5043,8 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         const kyivCity = [30.523, 50.45];
         // Ул. Ивана Рутковича, 6 по афише студии. Координаты дома по Визикому, ADR3K72H2VR5PJ6P8M.
         const lvivEzra = [24.031931, 49.828114];
+        // Метка города. Леон Блюм, 46 подтверждён только для июньских занятий. https://www.geonames.org/294801/haifa.html
+        const haifaCity = [34.99928, 32.81303];
         // ДК «Строителей» по адресу на афише «МудРа», ул. Князя Чёрного, 4.
         const chernihivMudra = [31.293204, 51.487055];
         const kyivTotem = [30.48877, 50.4934];
@@ -5015,6 +5072,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           md: { name: "Молдова", center: [28.5, 47.1], css: "moldova-marker" },
           ru: { name: "Россия", center: [82, 60], position: "label-above", overviewZoom: 1.8 },
           ae: { name: "ОАЭ", center: dubaiParkAvenue, css: "emirates-marker" },
+          il: { name: "Израиль", center: haifaCity, position: "label-left", css: "israel-marker" },
           th: { name: "Таиланд", center: [101, 15.5], position: "label-above", css: "thailand-marker" },
           id: { name: "Индонезия", center: ubudStudio, css: "indonesia-marker" }
         };
@@ -5032,6 +5090,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           yekaterinburg: { name: "Екатеринбург", country: "ru" },
           sochi: { name: "Сочи", country: "ru" },
           dubai: { name: "Дубай", country: "ae" },
+          haifa: { name: "Хайфа", country: "il" },
           phangan: { name: "Панган", country: "th" },
           ubud: { name: "Убуд", country: "id" },
           moscow: { name: "Москва", country: "ru", center: [37.6428, 55.7053], zoom: 9.6, maxZoom: 11.5, position: "label-above", css: "moscow-marker" }
@@ -5051,6 +5110,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           mudra: { area: "chernihiv", center: chernihivMudra, name: "МудРа", label: "Чернигов", selectedLabel: "«МудРа» · 2014", position: "label-above", eventZoom: 15.5 },
           valitskaya: { area: "kyiv", center: kyivCity, name: "Наталья Валицкая", label: "Валицкая · 2014", position: "label-below", eventZoom: 11.6 },
           lviv: { area: "lviv", center: lvivEzra, name: "Львов", selectedLabel: "Эзра · 2014", position: "label-left", eventZoom: 16.5 },
+          haifa: { area: "haifa", center: haifaCity, name: "Хайфа", selectedLabel: "Хайфа · 2016", position: "label-above", eventZoom: 11.5 },
           totem: { area: "kyiv", center: kyivTotem, name: "Totem Dance", label: "Киев · II курс", position: "label-above" },
           tipova: { area: "tipova", center: tipovaCenter, name: "Цыпово", label: "Цыпово · VI курс", eventZoom: 11.5, position: "label-left" },
           ansuya: { area: "chisinau", center: ansuyaCiuflea, name: "Кишинёв", selectedLabel: "Ansuya Yoga" },
