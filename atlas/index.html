@@ -838,9 +838,23 @@
       @media (min-width: 42.01rem) {
         #chernihiv-mudra .mudra-flight { width: min(100%, 16rem, max(12rem, 30dvh)); }
       }
-      #chernihiv-mudra figcaption a, #dubai-mazina figcaption a, #lviv-ezra figcaption a, #haifa-ezra figcaption a { color: inherit; text-underline-offset: .15em; }
+      #first-flight figcaption a, #chernihiv-mudra figcaption a, #dubai-mazina figcaption a, #lviv-ezra figcaption a, #haifa-ezra figcaption a { color: inherit; text-underline-offset: .15em; }
       #chernihiv-mudra .archive-photo figcaption { text-wrap: pretty; }
-      #chernihiv-mudra .place, #sochi-kedrovskiy .place, #dubai-mazina .place, #lviv-ezra .place, #haifa-ezra .place { padding-right: 1.75rem; }
+      #first-flight .place, #chernihiv-mudra .place, #sochi-kedrovskiy .place, #dubai-mazina .place, #lviv-ezra .place, #haifa-ezra .place { padding-right: 1.75rem; }
+      #first-flight .coordinates { margin-top: 0; }
+      #first-flight .club-ending { margin-block: 0; }
+      @media (min-width: 35.5rem) and (max-height: 28rem) {
+        #first-flight { gap: .5rem; }
+        #first-flight .place { font-size: .8rem; line-height: 1.25; }
+        #first-flight h2 { font-size: 1.25rem; margin-block: .2rem; }
+        #first-flight header + .archive-photo { max-width: clamp(8rem, 130dvh - 20rem, 16rem); }
+      }
+      @media (min-width: 35.5rem) and (max-height: 22rem) {
+        #first-flight { grid-template-columns: 38% 1fr; }
+        #first-flight header + .archive-photo { grid-area: 1 / 1; align-self: start; }
+        #first-flight header { grid-column: 2; }
+        #first-flight .coordinates { grid-column: 1 / -1; }
+      }
       #chernihiv-mudra .street, #sochi-kedrovskiy .street, #dubai-mazina .street { padding-right: 0; }
       #ubud-molodtsov .place { padding-right: 2rem; }
       .ubud-intro {
@@ -1299,6 +1313,8 @@
       }
       #index-body button[aria-current] { border-left: 2px solid var(--gold); }
       #index-body button.more { justify-content: center; color: var(--gold); min-height: 2.75rem; }
+
+      #index-body img[src$="/first-flight-how-it-began.png"], img.cm-thumb[src$="/first-flight-how-it-began.png"] { height: auto; }
 
       /* В «Лиане» показываем верхние 500 из 538 пикселей архивного снимка. */
       :is(.photo-trigger, .photo-dialog, #index-body) img[src$="/yekaterinburg-liana.jpg"],
@@ -3721,11 +3737,37 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         <aside class="event-detail" id="event-detail" aria-label="Карточка события" hidden>
           <button class="close" id="close-detail" type="button" aria-label="Закрыть карточку">×</button>
           <nav class="studio-nav" id="place-nav" aria-label="События этого места" hidden></nav>
-          <article data-place="lysogorka" id="first-flight" aria-labelledby="flight-title" hidden>
-            <p class="place">Село Лысогорка, Запорожский район, Запорожская область, Украина</p>
-            <h2 id="flight-title">Первый полёт AlfaGravity</h2>
-            <p class="date"><time datetime="2007-10-13">13 октября 2007 года</time> · около обеда</p>
-            <p>Владимир Езерский</p>
+          <article class="event-card--photo dynamics-story moscow-story" data-place="lysogorka" id="first-flight" aria-labelledby="flight-title" hidden>
+            <header>
+              <p class="place">Село Лысогорка, Запорожский район, Запорожская область, Украина</p>
+              <h2 id="flight-title">Первый полёт AlfaGravity</h2>
+              <p class="date"><time datetime="2007-10-13">13 октября 2007 года</time> · около обеда</p>
+            </header>
+            <figure class="archive-photo">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить обложку «AlfaGravity. Как всё началось»">
+                <img data-cover src="assets/first-flight-how-it-began.png" width="1672" height="941" loading="lazy" alt="Два мужских портрета рядом с надписью «AlfaGravity. Как всё началось»." />
+              </button>
+            </figure>
+            <div class="gallery-lead">
+              <p class="event-description">Создатель AlfaGravity Владимир Езерский осуществил свой первый полёт.</p>
+              <p class="event-description">Место для полёта оборудовали на базе отдыха у его товарища (Друида). Между четырьмя берёзами из верёвок соорудили подвесную конструкцию.</p>
+              <p class="event-description">Тогда ещё не было ни специальных сандалий, ни пальцепов. Были только петли на концах верёвок, в которые вставляли руки и ноги.</p>
+              <p class="event-description">Да и само имя AlfaGravity родится через год полётов.</p>
+            </div>
+            <div class="club-ending gallery-lead">
+              <p>Как утверждает Владимир Езерский, у AlfaGravity есть папа и мама. И мама — он сам.</p>
+              <p>А папа — тоже Владимир. Только другой — Владимир Кирилович Фалько.</p>
+            </div>
+            <p class="event-description gallery-lead">Именно он рассказал Езерскому о четырёх верёвочках.</p>
+            <figure class="archive-photo archive-film gallery-lead">
+              <video controls playsinline preload="none" width="960" height="540"
+                src="assets/first-flight-falko-2016.mp4" poster="assets/first-flight-falko-2016.jpg"
+                aria-label="Владимир Езерский и Владимир Фалько о первом полёте. 40 секунд со звуком">
+                <track kind="captions" src="assets/first-flight-falko-2016.ru.vtt" srclang="ru" label="Русский" />
+                <a href="assets/first-flight-falko-2016.mp4">Смотреть видео о первом полёте</a>
+              </video>
+              <figcaption>Из <a href="https://www.youtube.com/watch?v=nJ8vf6ZZ7fU" target="_blank" rel="noopener noreferrer">разговора со Стасом Домбровским</a>.<br />Май 2016 года · 40 секунд</figcaption>
+            </figure>
             <p class="coordinates"><span>47°39′27.59″N</span><span>35°06′24.95″E</span></p>
           </article>
           <article class="event-card--photo" data-place="sunny" id="stationary-device" aria-labelledby="device-title" hidden>
