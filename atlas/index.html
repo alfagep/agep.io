@@ -343,6 +343,23 @@
         }
       }
 
+      @container (max-height: 22rem) and (min-width: 32rem) {
+        .flight-marker[data-place="mudra"]:not(.has-card) .flight-label {
+          left: calc(100% - .25rem);
+          top: 50%;
+          bottom: auto;
+          transform: translateY(-50%);
+        }
+      }
+      @container (max-width: 29rem) {
+        .flight-marker[data-place="lviv"]:not(.has-card) .flight-label {
+          font-size: .74rem;
+          padding-inline: .25rem;
+        }
+      }
+      @container (max-width: 22rem) {
+        .kyiv-marker .flight-label { left: 82%; }
+      }
       /* Оставляем место между подписями соседних городов. */
       .place-anchor:not(.is-open) [data-place="khmelnytskyi"] .flight-label {
         left: auto;
@@ -774,14 +791,16 @@
         font: 500 1.16rem/1.32 Georgia, "Times New Roman", serif;
       }
       .kursov-quote footer { margin-top: .4rem; font: .82rem/1.4 system-ui, sans-serif; color: var(--gold); }
-      .kursov-founder {
+      .kursov-founder, .lviv-dialogue {
         display: grid;
         grid-template-columns: minmax(5rem, 34%) minmax(0, 1fr);
         gap: .85rem;
         align-items: center;
       }
+      .lviv-dialogue footer { text-wrap: balance; }
+      .lviv-dialogue time { display: block; }
       #moscow-kursov-school .kursov-flight { width: min(100%, 17.5rem, 32dvh); }
-      #ubud-molodtsov-title span, #kyiv-valitskaya-title span { display: block; }
+      #ubud-molodtsov-title span, #kyiv-valitskaya-title span, #lviv-ezra-title span { display: block; }
       #chernihiv-mudra header + .archive-photo { max-width: 100%; text-align: center; }
       #chernihiv-mudra .interview-page {
         margin-inline: auto;
@@ -805,9 +824,9 @@
       @media (min-width: 42.01rem) {
         #chernihiv-mudra .mudra-flight { width: min(100%, 16rem, max(12rem, 30dvh)); }
       }
-      #chernihiv-mudra figcaption a, #dubai-mazina figcaption a { color: inherit; text-underline-offset: .15em; }
+      #chernihiv-mudra figcaption a, #dubai-mazina figcaption a, #lviv-ezra figcaption a { color: inherit; text-underline-offset: .15em; }
       #chernihiv-mudra .archive-photo figcaption { text-wrap: pretty; }
-      #chernihiv-mudra .place, #sochi-kedrovskiy .place, #dubai-mazina .place { padding-right: 1.75rem; }
+      #chernihiv-mudra .place, #sochi-kedrovskiy .place, #dubai-mazina .place, #lviv-ezra .place { padding-right: 1.75rem; }
       #chernihiv-mudra .street, #sochi-kedrovskiy .street, #dubai-mazina .street { padding-right: 0; }
       #ubud-molodtsov .place { padding-right: 2rem; }
       .ubud-intro {
@@ -819,7 +838,7 @@
       .ubud-intro figcaption { text-align: center; }
       .photo-dialog:has(img[src$="/tim-samarskiy.jpg"]) { max-width: 16rem; }
       #yekaterinburg-liana .event-description a, #kyiv-valitskaya .event-description a, #sochi-kedrovskiy .event-description a,
-      #dubai-mazina .event-description a { color: var(--gold); text-underline-offset: .2em; }
+      #dubai-mazina .event-description a, #lviv-ezra .event-description a { color: var(--gold); text-underline-offset: .2em; }
       .club-intro, .club-ending { font: 500 1.16rem/1.32 Georgia, "Times New Roman", serif; }
       #moscow-alfa-gravity-club .club-intro p { font: inherit; }
       .club-scene, .club-links { border-top: 1px solid var(--line); }
@@ -1294,17 +1313,17 @@
       }
       /* В горизонтальном обзоре на телефоне оставляем место для южных меток. */
       @media (min-width: 34rem) and (max-height: 26rem) {
-        .atlas:has(.emirates-marker:not([hidden])) {
+        .atlas:has(.emirates-marker:not([hidden]), [data-place="lviv"]:not([hidden], .has-card)) {
           grid-template-rows: auto minmax(16.5rem, 1fr) auto;
         }
-        .atlas:has(.emirates-marker:not([hidden])) .toolbar {
+        .atlas:has(.emirates-marker:not([hidden]), [data-place="lviv"]:not([hidden], .has-card)) .toolbar {
           display: flex;
           padding-block: .25rem;
           gap: .4rem;
         }
-        .atlas:has(.emirates-marker:not([hidden])) .toolbar h1 { font-size: 1.05rem; }
-        .atlas:has(.emirates-marker:not([hidden])) .modes { width: auto; }
-        .atlas:has(.emirates-marker:not([hidden])) .modes button { padding-inline: .45rem; font-size: .81rem; }
+        .atlas:has(.emirates-marker:not([hidden]), [data-place="lviv"]:not([hidden], .has-card)) .toolbar h1 { font-size: 1.05rem; }
+        .atlas:has(.emirates-marker:not([hidden]), [data-place="lviv"]:not([hidden], .has-card)) .modes { width: auto; }
+        .atlas:has(.emirates-marker:not([hidden]), [data-place="lviv"]:not([hidden], .has-card)) .modes button { padding-inline: .45rem; font-size: .81rem; }
       }
       @media (max-height: 41rem) {
         .timeline { padding-block: .13rem max(.13rem, env(safe-area-inset-bottom)); }
@@ -3932,11 +3951,13 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
               </button>
               <figcaption>Из архива Владимира Езерского. <time datetime="2013-12-05">5 декабря 2013 года</time> AG-полёты в «Атмосфере».</figcaption>
             </figure>
-            <p class="event-description gallery-lead">На пляже «Дельфин» Дмитрий Ромасенко познакомился с AlfaGravity. Вместе с женой Анной Моляровой они открыли студию «Атмосфера» на проспекте Гагарина. Первыми в этой студии начали практиковаться AG-полёты. Затем в «Атмосфере» стали расширяться развивающиеся направления.</p>
+            <p class="event-description gallery-lead">На пляже «Дельфин» Дмитрий Ромасенко познакомился с AlfaGravity. Вместе с женой Анной Маляровой они открыли студию «Атмосфера» на проспекте Гагарина. Первыми в этой студии начали практиковаться AG-полёты. Затем в «Атмосфере» стали расширяться развивающиеся направления.</p>
             <div class="gallery-lead">
               <p class="event-description">В 2014 году по утрам Владимир Езерский бесплатно проводил здесь открытые AG-полёты. Среди тех, кто приходил летать, был Вячеслав Дьяков.</p>
               <button class="related-event" type="button" data-related-event="phangan-diakov" aria-controls="event-detail">Вячеслав Дьяков на Пангане →</button>
               <button class="related-event" type="button" data-related-event="kyiv-valitskaya" aria-controls="event-detail">Ирина Руппа и Наталья Валицкая · Киев →</button>
+              <p class="event-description">В апреле Анна предложила Владимиру познакомиться с Эзрой Щебальским. Через три дня он уже летал в «Атмосфере». А в декабре Анна сообщила Владимиру, что теперь летают и у Эзры во Львове.</p>
+              <button class="related-event" type="button" data-related-event="lviv-ezra" aria-controls="event-detail">Анна Малярова и Эзра Щебальский · Львов →</button>
             </div>
           </article>
           <article class="event-card--photo dynamics-story moscow-story" data-place="valitskaya" id="kyiv-valitskaya" aria-labelledby="kyiv-valitskaya-title" hidden>
@@ -3976,6 +3997,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
               <button class="related-event" type="button" data-related-event="odesa-atmosfera" aria-controls="event-detail">← Утренние полёты в «Атмосфере»</button>
               <button class="related-event" type="button" data-related-event="lutsk-opening" aria-controls="event-detail">← Ростислав Максимчук в Луцке</button>
               <button class="related-event" type="button" data-related-event="chernihiv-mudra" aria-controls="event-detail">Вячеслав Кедровский и «МудРа» в Чернигове →</button>
+              <button class="related-event" type="button" data-related-event="lviv-ezra" aria-controls="event-detail">Наталья Валицкая и Эзра Щебальский · Львов →</button>
             </nav>
           </article>
           <article class="event-card--photo" data-place="octopus" id="odesa-octopus" aria-labelledby="odesa-octopus-title" hidden>
@@ -4083,6 +4105,46 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
               <button class="related-event" type="button" data-related-event="odesa-bettagravi" aria-controls="event-detail">Рождение BettaGravi в Одессе →</button>
               <button class="related-event" type="button" data-related-event="kyiv-course" aria-controls="event-detail">Лариса на II курсе в Киеве →</button>
               <button class="related-event" type="button" data-related-event="sochi-kedrovskiy" aria-controls="event-detail">Вячеслав Кедровский в Сочи →</button>
+            </nav>
+          </article>
+          <article class="event-card--photo dynamics-story moscow-story" data-place="lviv" id="lviv-ezra" aria-labelledby="lviv-ezra-title" hidden>
+            <header>
+              <p class="place">Львов, Украина<span class="street">ул. Ивана Рутковича, 6</span></p>
+              <h2 id="lviv-ezra-title">Эзра Щебальский. <span>AlfaGravity во Львове</span></h2>
+              <p class="date"><time datetime="2014">2014 год</time></p>
+            </header>
+            <figure class="archive-photo">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фотографию занятия в студии Эзры во Львове">
+                <img data-cover src="assets/lviv-ezra-2014-children.jpg" width="656" height="600" loading="lazy" alt="Девочка в полёте на подвесах в львовском зале Эзры." />
+              </button>
+              <figcaption><a href="https://www.facebook.com/groups/aviryogalviv/posts/1565632460319555/" target="_blank" rel="noopener noreferrer">Детская группа</a> в студии Эзры. Львов, <time datetime="2014">2014 год</time>.</figcaption>
+            </figure>
+            <div>
+              <p class="event-description">10 апреля 2014 года Анна Малярова предложила Владимиру Езерскому познакомиться с Эдмундом Щебальским.</p>
+              <p class="event-description">«А кто это?» — спросил Владимир.</p>
+              <p class="event-description">Эдмунд, он же Эзра, руководил во Львове центром «Мацьопа». Анна сказала, что утром он, возможно, заглянет на «верёвочки».</p>
+              <p class="event-description">В одесской «Атмосфере», которую Анна открыла вместе с Дмитрием Ромасенко, Владимир по утрам проводил бесплатные открытые занятия AlfaGravity.</p>
+              <p class="event-description">Через три дня после разговора с Анной Владимир уже снимал, как <a href="https://www.youtube.com/watch?v=Q1h53PKWQ6g" target="_blank" rel="noopener noreferrer" title="Первый полёт Эзры в «Атмосфере». Одесса, 13 апреля 2014 года">Эзра, повиснув вниз головой, смеётся в камеру</a>.</p>
+            </div>
+            <p class="event-description">В декабре Анна снова написала Владимиру об Эзре. Он добавил её в группу в Facebook, и теперь у Анны была новость из Львова.</p>
+            <div class="lviv-dialogue">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить портрет Анны Маляровой">
+                <img src="assets/anna-malyarova.jpg" width="1536" height="2048" loading="lazy" alt="Анна Малярова" />
+              </button>
+              <blockquote class="kursov-quote">
+                <p>— Во Львове у Эзры верёвочки открылись. Знаешь? :)</p>
+                <p>— Нет.</p>
+                <footer>Анна Малярова и Владимир Езерский, <time datetime="2014-12-22">22 декабря 2014 года</time></footer>
+              </blockquote>
+            </div>
+            <div>
+              <p class="event-description">В мае 2015 года Владимира спросили, где именно во Львове можно найти AlfaGravity.</p>
+              <p class="event-description">«А вот и не знаю, знаю, что у Эзры в центре», — ответил он.</p>
+              <p class="event-description">А на <a href="https://www.facebook.com/groups/aviryogalviv/posts/1565467707002697/" target="_blank" rel="noopener noreferrer">афише</a> из декабрьского сообщения Анны уже стоял адрес студии — улица Рутковича, 6.</p>
+            </div>
+            <nav class="sefir-links" aria-label="Связанные истории">
+              <button class="related-event" type="button" data-related-event="odesa-atmosfera" aria-controls="event-detail">← Анна Малярова и «Атмосфера» в Одессе</button>
+              <button class="related-event" type="button" data-related-event="kyiv-valitskaya" aria-controls="event-detail">← Наталья Валицкая в Киеве</button>
             </nav>
           </article>
           <article class="event-card--photo" data-place="uspenska" id="odesa-uspenska" aria-labelledby="odesa-uspenska-title" hidden>
@@ -4924,6 +4986,8 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         const yekaterinburgLiana = [60.5985456, 56.8458917];
         // Указан город. Адрес студии Натальи в 2014 году пока неизвестен.
         const kyivCity = [30.523, 50.45];
+        // Ул. Ивана Рутковича, 6 по афише студии. Координаты дома по Визикому, ADR3K72H2VR5PJ6P8M.
+        const lvivEzra = [24.031931, 49.828114];
         // ДК «Строителей» по адресу на афише «МудРа», ул. Князя Чёрного, 4.
         const chernihivMudra = [31.293204, 51.487055];
         const kyivTotem = [30.48877, 50.4934];
@@ -4960,6 +5024,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           odesa: { name: "Одесса", country: "ua", center: odesaArea, zoom: 10.8, position: "label-right", css: "odesa-marker" },
           kyiv: { name: "Киев", country: "ua", center: [30.506, 50.4717], zoom: 10.5, maxZoom: 11.8, position: "label-below", css: "kyiv-marker" },
           chernihiv: { name: "Чернигов", country: "ua" },
+          lviv: { name: "Львов", country: "ua" },
           khmelnytskyi: { name: "Хмельницкий", country: "ua" },
           tipova: { name: "Цыпово", country: "md" },
           chisinau: { name: "Кишинёв", country: "md" },
@@ -4985,6 +5050,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           khmelnytskyi: { area: "khmelnytskyi", center: khmelnytskyiCity, name: "Хмельницкий", eventZoom: 11, notesMinZoom: 9 },
           mudra: { area: "chernihiv", center: chernihivMudra, name: "МудРа", label: "Чернигов", selectedLabel: "«МудРа» · 2014", position: "label-above", eventZoom: 15.5 },
           valitskaya: { area: "kyiv", center: kyivCity, name: "Наталья Валицкая", label: "Валицкая · 2014", position: "label-below", eventZoom: 11.6 },
+          lviv: { area: "lviv", center: lvivEzra, name: "Львов", selectedLabel: "Эзра · 2014", position: "label-left", eventZoom: 16.5 },
           totem: { area: "kyiv", center: kyivTotem, name: "Totem Dance", label: "Киев · II курс", position: "label-above" },
           tipova: { area: "tipova", center: tipovaCenter, name: "Цыпово", label: "Цыпово · VI курс", eventZoom: 11.5, position: "label-left" },
           ansuya: { area: "chisinau", center: ansuyaCiuflea, name: "Кишинёв", selectedLabel: "Ansuya Yoga" },
