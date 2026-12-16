@@ -286,7 +286,7 @@
         }
       }
       @container (max-height: 15rem) {
-        .flight-marker:is([data-place="yo-space"], [data-place="ansuya"], [data-place="liana"], [data-place="ubud"], [data-place="valitskaya"], [data-place="mudra"]).has-card .flight-label {
+        .flight-marker:is([data-place="yo-space"], [data-place="ansuya"], [data-place="liana"], [data-place="ubud"], [data-place="valitskaya"], [data-place="mudra"], [data-place="zhemchuzhina"]).has-card .flight-label {
           left: auto;
           right: calc(100% - .25rem);
           top: 50%;
@@ -469,7 +469,7 @@
       .event-detail h2 { margin: .4rem 0 .55rem; font-size: clamp(1.42rem, 2.5vw, 1.85rem); }
       #spb-yo-space-title, #chisinau-ansuya-title, #phangan-diakov-title, #odesa-caleton-title,
       #moscow-alfa-gravity-club-title, #moscow-kursov-school-title, #zaporizhzhia-sefir-title,
-      #yekaterinburg-liana-title, #kyiv-valitskaya-title, #chernihiv-mudra-title { text-wrap: balance; }
+      #yekaterinburg-liana-title, #kyiv-valitskaya-title, #chernihiv-mudra-title, #sochi-kedrovskiy-title { text-wrap: balance; }
       .event-detail .date { font-size: .95rem; }
 
       .event-detail .coordinates {
@@ -605,7 +605,7 @@
       /* Разные пропорции кадров. Сохраняем полную высоту полёта в обеих миниатюрах. */
       .event-gallery.phangan-season { grid-template-columns: 1fr 2fr; }
       .event-gallery.phangan-garden { grid-template-columns: 1fr 1.24fr; }
-      #phangan-diakov .event-gallery img { aspect-ratio: auto; }
+      #phangan-diakov .event-gallery img, #sochi-kedrovskiy .event-gallery img { aspect-ratio: auto; }
       #phangan-diakov .event-gallery .photo-trigger { align-content: center; }
       .caleton-story {
         display: grid;
@@ -773,7 +773,7 @@
         #chernihiv-mudra header + figure { grid-area: 1 / 1; align-self: center; }
         #chernihiv-mudra header + figure figcaption { display: none; }
         #chernihiv-mudra h2 { margin-block: .2rem; font-size: 1.05rem; }
-        #chernihiv-mudra .place { font-size: .75rem; }
+        #chernihiv-mudra .place, #sochi-kedrovskiy .place { font-size: .75rem; }
       }
       #chernihiv-mudra .mudra-flight { width: min(100%, clamp(9rem, 30dvh - 4.5rem, 12rem)); }
       @media (min-width: 42.01rem) {
@@ -781,8 +781,8 @@
       }
       #chernihiv-mudra figcaption a { color: inherit; text-underline-offset: .15em; }
       #chernihiv-mudra .archive-photo figcaption { text-wrap: pretty; }
-      #chernihiv-mudra .place { padding-right: 1.75rem; }
-      #chernihiv-mudra .street { padding-right: 0; }
+      #chernihiv-mudra .place, #sochi-kedrovskiy .place { padding-right: 1.75rem; }
+      #chernihiv-mudra .street, #sochi-kedrovskiy .street { padding-right: 0; }
       #ubud-molodtsov .place { padding-right: 2rem; }
       .ubud-intro {
         display: grid;
@@ -792,7 +792,7 @@
       }
       .ubud-intro figcaption { text-align: center; }
       .photo-dialog:has(img[src$="/tim-samarskiy.jpg"]) { max-width: 16rem; }
-      #yekaterinburg-liana .event-description a, #kyiv-valitskaya .event-description a { color: var(--gold); text-underline-offset: .2em; }
+      #yekaterinburg-liana .event-description a, #kyiv-valitskaya .event-description a, #sochi-kedrovskiy .event-description a { color: var(--gold); text-underline-offset: .2em; }
       .club-intro, .club-ending { font: 500 1.16rem/1.32 Georgia, "Times New Roman", serif; }
       #moscow-alfa-gravity-club .club-intro p { font: inherit; }
       .club-scene, .club-links { border-top: 1px solid var(--line); }
@@ -4040,6 +4040,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
               <button class="related-event" type="button" data-related-event="kyiv-valitskaya" aria-controls="event-detail">← Наталья Валицкая в Киеве</button>
               <button class="related-event" type="button" data-related-event="odesa-bettagravi" aria-controls="event-detail">Рождение BettaGravi в Одессе →</button>
               <button class="related-event" type="button" data-related-event="kyiv-course" aria-controls="event-detail">Лариса на II курсе в Киеве →</button>
+              <button class="related-event" type="button" data-related-event="sochi-kedrovskiy" aria-controls="event-detail">Вячеслав Кедровский в Сочи →</button>
             </nav>
           </article>
           <article class="event-card--photo" data-place="uspenska" id="odesa-uspenska" aria-labelledby="odesa-uspenska-title" hidden>
@@ -4107,6 +4108,52 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
               </div>
               <figcaption>Из объявления Вячеслава Дьякова о переезде, <time datetime="2016-02-15">15 февраля 2016 года</time>.</figcaption>
             </figure>
+          </article>
+          <article class="event-card--photo dynamics-story moscow-story" data-place="zhemchuzhina" id="sochi-kedrovskiy" aria-labelledby="sochi-kedrovskiy-title" hidden>
+            <header>
+              <p class="place">Сочи, Краснодарский край, Россия<span class="street">Метка у пляжа «Жемчужины»</span></p>
+              <h2 id="sochi-kedrovskiy-title">Слава Кедровский открывает студию AlfaGravity в Сочи</h2>
+              <p class="date"><time datetime="2015">2015 год</time></p>
+            </header>
+            <figure class="archive-photo">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить снимок полёта у моря">
+                <img data-cover src="assets/sochi-kedrovskiy-sea.jpg" width="1067" height="600" loading="lazy" alt="Мужчина в продольном шпагате в воздухе. За ним пляжные зонты, пирс и Чёрное море." />
+              </button>
+              <figcaption>Полёт на пляже «Жемчужины». Сочи.</figcaption>
+            </figure>
+            <blockquote class="kursov-quote">
+              <p>— Я правильно понимаю, что ваши верёвочки можно попробовать в Сочи?</p>
+              <p>— Да, Кедровский там.</p>
+              <footer>Из переписки Владимира Езерского, <time datetime="2015-09-04">4 сентября 2015 года</time></footer>
+            </blockquote>
+            <div>
+              <p class="event-description">В апреле 2015 года друзья пригласили Вячеслава Кедровского в Сочи участвовать в проекте «Здоров без докторов». В Чернигове занятия в «МудРа» продолжила Лариса Неймеровец. А Слава открыл в Сочи студию AlfaGravity.</p>
+            </div>
+            <figure class="archive-photo">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить снимок парного полёта в студии">
+                <img src="assets/sochi-kedrovskiy-studio.jpg" width="1067" height="600" loading="lazy" alt="Двое летят навстречу друг другу над синими и красными матами. У окна раскрыта стремянка." />
+              </button>
+              <figcaption>Парный полёт в первом сочинском зале Славы.</figcaption>
+            </figure>
+            <p class="event-description">Затем у Славы появилась ещё одна площадка — на самом берегу Чёрного моря. На пляже «Жемчужины» верёвочки свисали прямо с белых балок навеса.</p>
+            <figure class="archive-photo">
+              <div class="event-gallery">
+                <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фотографию занятия на пляже">
+                  <img src="assets/sochi-kedrovskiy-lesson.jpg" width="1067" height="600" loading="lazy" alt="Мужчина летит над красным ковриком, рядом с ним стоит инструктор." />
+                </button>
+                <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить общий вид площадки на пляже">
+                  <img src="assets/sochi-kedrovskiy-beach.jpg" width="1067" height="600" loading="lazy" alt="Площадка для полётов под белым навесом у самого моря." />
+                </button>
+              </div>
+              <figcaption>Фотографии из архива Ларисы Неймеровец.</figcaption>
+            </figure>
+            <div>
+              <p class="event-description">Как <a href="https://www.kedrovski.com/?page=master" target="_blank" rel="noopener noreferrer">вспоминает Слава</a>, за год он помог открыть в Сочи три студии гравитационных практик.</p>
+              <p class="event-description">Самого Славу учила летать в Киеве Наталья Валицкая. А с Владимиром Езерским, который уже направлял к нему людей в Сочи, Слава тогда был знаком только заочно.</p>
+            </div>
+            <nav class="sefir-links" aria-label="Связанные истории">
+              <button class="related-event" type="button" data-related-event="chernihiv-mudra" aria-controls="event-detail">← Слава и Лариса в черниговской «МудРа»</button>
+            </nav>
           </article>
           <article class="event-card--photo dynamics-story moscow-story" data-place="ubud" id="ubud-molodtsov" aria-labelledby="ubud-molodtsov-title" hidden>
             <header>
@@ -4807,6 +4854,8 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         const phanganCenter = [100.02914, 9.75778];
         // Место занятий в Убуде. Медиана геометок семи снимков с ноября 2015 по январь 2016 года.
         const ubudStudio = [115.2475662, -8.5160866];
+        // Площадка у моря, адрес первого зала неизвестен. https://plyazhi-sochi.ru/zhemchuzhina
+        const sochiBeach = [39.7306, 43.5693];
         const worldCenter = [60, 41];
         const zaporizhzhiaArea = [35.13, 47.78];
 
@@ -4829,6 +4878,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           chisinau: { name: "Кишинёв", country: "md" },
           petersburg: { name: "Санкт-Петербург", country: "ru" },
           yekaterinburg: { name: "Екатеринбург", country: "ru" },
+          sochi: { name: "Сочи", country: "ru" },
           phangan: { name: "Панган", country: "th" },
           ubud: { name: "Убуд", country: "id" },
           moscow: { name: "Москва", country: "ru", center: [37.6428, 55.7053], zoom: 9.6, maxZoom: 11.5, position: "label-above", css: "moscow-marker" }
@@ -4854,6 +4904,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           novoslobodskaya: { area: "moscow", center: moscowAlfaGravityClub, name: "Alfa Gravity Club", label: "Новослободская · 2016", selectedLabel: "Новослободская" },
           dancepoint: { area: "moscow", center: moscowDancePoint, name: "Dance Point", label: "Москва · I курс", position: "label-above" },
           "yo-space": { area: "petersburg", center: yoSpaceGoncharnaya, name: "Санкт-Петербург", selectedLabel: "Yo Space" },
+          zhemchuzhina: { area: "sochi", center: sochiBeach, name: "Пляж «Жемчужины»", label: "Сочи", selectedLabel: "«Жемчужина»", position: "label-above", eventZoom: 15 },
           liana: { area: "yekaterinburg", center: yekaterinburgLiana, name: "Екатеринбург", selectedLabel: "«Лиана» · Ерёмина, 12Б" },
           phangan: { area: "phangan", center: phanganCenter, name: "Панган", label: "Панган · январь 2015", eventZoom: 10.25 },
           ubud: { area: "ubud", center: ubudStudio, name: "Убуд", label: "Убуд · 2015", selectedLabel: "Убуд · Бали", eventZoom: 13.5 },
