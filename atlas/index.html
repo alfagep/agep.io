@@ -286,10 +286,11 @@
         }
       }
       @container (max-height: 15rem) {
-        .flight-marker:is([data-place="yo-space"], [data-place="ansuya"], [data-place="liana"], [data-place="ubud"], [data-place="valitskaya"]).has-card .flight-label {
+        .flight-marker:is([data-place="yo-space"], [data-place="ansuya"], [data-place="liana"], [data-place="ubud"], [data-place="valitskaya"], [data-place="mudra"]).has-card .flight-label {
           left: auto;
           right: calc(100% - .25rem);
           top: 50%;
+          bottom: auto;
           transform: translateY(-50%);
         }
         .flight-marker[data-place="liana"].has-card .flight-label {
@@ -468,7 +469,7 @@
       .event-detail h2 { margin: .4rem 0 .55rem; font-size: clamp(1.42rem, 2.5vw, 1.85rem); }
       #spb-yo-space-title, #chisinau-ansuya-title, #phangan-diakov-title, #odesa-caleton-title,
       #moscow-alfa-gravity-club-title, #moscow-kursov-school-title, #zaporizhzhia-sefir-title,
-      #yekaterinburg-liana-title, #kyiv-valitskaya-title { text-wrap: balance; }
+      #yekaterinburg-liana-title, #kyiv-valitskaya-title, #chernihiv-mudra-title { text-wrap: balance; }
       .event-detail .date { font-size: .95rem; }
 
       .event-detail .coordinates {
@@ -755,6 +756,33 @@
       }
       #moscow-kursov-school .kursov-flight { width: min(100%, 17.5rem, 32dvh); }
       #ubud-molodtsov-title span, #kyiv-valitskaya-title span { display: block; }
+      #chernihiv-mudra header + .archive-photo { max-width: 100%; text-align: center; }
+      #chernihiv-mudra .interview-page {
+        margin-inline: auto;
+        max-width: clamp(5rem, 48dvh - 6.75rem, 17rem);
+      }
+      @media (max-width: 42rem) and (orientation: portrait) {
+        #chernihiv-mudra .interview-page {
+          max-width: clamp(5rem, 44dvh - 11.5rem - env(safe-area-inset-bottom), 10.5rem);
+        }
+      }
+      @media (min-width: 35.5rem) and (max-height: 23rem) {
+        #chernihiv-mudra { grid-template-columns: 4rem minmax(0, 1fr); gap: .6rem; }
+        #chernihiv-mudra > * { grid-column: 1 / -1; }
+        #chernihiv-mudra header { grid-column: 2; }
+        #chernihiv-mudra header + figure { grid-area: 1 / 1; align-self: center; }
+        #chernihiv-mudra header + figure figcaption { display: none; }
+        #chernihiv-mudra h2 { margin-block: .2rem; font-size: 1.05rem; }
+        #chernihiv-mudra .place { font-size: .75rem; }
+      }
+      #chernihiv-mudra .mudra-flight { width: min(100%, clamp(9rem, 30dvh - 4.5rem, 12rem)); }
+      @media (min-width: 42.01rem) {
+        #chernihiv-mudra .mudra-flight { width: min(100%, 16rem, max(12rem, 30dvh)); }
+      }
+      #chernihiv-mudra figcaption a { color: inherit; text-underline-offset: .15em; }
+      #chernihiv-mudra .archive-photo figcaption { text-wrap: pretty; }
+      #chernihiv-mudra .place { padding-right: 1.75rem; }
+      #chernihiv-mudra .street { padding-right: 0; }
       #ubud-molodtsov .place { padding-right: 2rem; }
       .ubud-intro {
         display: grid;
@@ -846,6 +874,9 @@
         height: auto;
         max-height: calc(100dvh - 5rem);
         object-fit: contain;
+      }
+      .photo-dialog:has(img[src$="/chernihiv-mudra-page24.png"]) {
+        max-width: calc((100dvh - 5.5rem) * 421 / 600 + 1.3rem + 2px);
       }
 
       .close {
@@ -3902,6 +3933,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             <nav class="sefir-links" aria-label="Связанные истории">
               <button class="related-event" type="button" data-related-event="odesa-atmosfera" aria-controls="event-detail">← Утренние полёты в «Атмосфере»</button>
               <button class="related-event" type="button" data-related-event="lutsk-opening" aria-controls="event-detail">← Ростислав Максимчук в Луцке</button>
+              <button class="related-event" type="button" data-related-event="chernihiv-mudra" aria-controls="event-detail">Вячеслав Кедровский и «МудРа» в Чернигове →</button>
             </nav>
           </article>
           <article class="event-card--photo" data-place="octopus" id="odesa-octopus" aria-labelledby="odesa-octopus-title" hidden>
@@ -3959,6 +3991,56 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
               </div>
               <button class="related-event" type="button" data-related-event="phangan-diakov" aria-controls="event-detail">Вячеслав Дьяков на Пангане →</button>
             </div>
+          </article>
+          <article class="event-card--photo dynamics-story moscow-story" data-place="mudra" id="chernihiv-mudra" aria-labelledby="chernihiv-mudra-title" hidden>
+            <header>
+              <p class="place">Чернигов, Украина<span class="street">ДК «Строителей», ул. Князя Чёрного, 4</span></p>
+              <h2 id="chernihiv-mudra-title">«МудРа». Первые полёты в Чернигове</h2>
+              <p class="date"><time datetime="2014-11">Ноябрь 2014 года</time></p>
+            </header>
+            <figure class="archive-photo">
+              <button class="photo-trigger interview-page" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить первую страницу интервью с Вячеславом Кедровским">
+                <img src="assets/chernihiv-mudra-page24.png" width="421" height="600" loading="lazy" alt="Страница 24. Вячеслав Кедровский в полёте над текстом интервью об AlfaGravity." />
+              </button>
+              <figcaption>Интервью с Вячеславом Кедровским</figcaption>
+            </figure>
+            <div>
+              <p class="event-description">В августе 2014 года на фестивале «Гармония» Вячеслав Кедровский познакомился с AlfaGravity благодаря Наталье Валицкой.</p>
+              <p class="event-description">Затем Слава ездил в Киев к Наталье, чтобы более плотно познакомиться с AlfaGravity.</p>
+              <p class="event-description">В конце сентября Лариса Неймеровец поехала в Карпаты на семинар к своему учителю йоги. Им был тот самый Слава Кедровский.</p>
+              <p class="event-description">В Сходнице они поселились в бревенчатом доме. На балконе Слава закрепил «верёвочки». Здесь Лариса впервые полетела.</p>
+            </div>
+            <blockquote class="kursov-quote">
+              <p>«Это придумали для меня!!! Боже как же круто!!!»</p>
+              <footer>Лариса Неймеровец о первом полёте</footer>
+            </blockquote>
+            <div>
+              <p class="event-description">Все три недели семинара они летали дважды в день — утром и вечером.</p>
+              <p class="event-description">Теперь уже Слава пригласил Наталью Валицкую к себе. На афише в Чернигове стояли три даты — 14, 15 и 16 ноября.</p>
+              <p class="event-description">Как вспоминала Лариса, Слава открыл в Чернигове студию «МудРа», а Наталья три дня подряд проводила в ней мастер-классы.</p>
+            </div>
+            <figure class="archive-photo">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фотографию ДК «Строителей» в Чернигове">
+                <img src="assets/chernihiv-dk-2015.jpg" width="3200" height="2400" loading="lazy" alt="Двор и фасад красно-белого здания ДК «Строителей» в Чернигове." />
+              </button>
+              <figcaption>ДК «Строителей». В «МудРа» поднимались на второй этаж, в аудиторию № 62.<br>Фото <a href="https://commons.wikimedia.org/wiki/File:%D0%91%D0%9A_%D0%B1%D1%83%D0%B4%D1%96%D0%B2%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D1%96%D0%B2%2C_%D0%A7%D0%B5%D1%80%D0%BD%D1%96%D0%B3%D1%96%D0%B2.JPG" target="_blank" rel="noopener noreferrer">Star61</a>, 29 сентября 2015 года · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener noreferrer">CC BY-SA 4.0</a></figcaption>
+            </figure>
+            <figure class="archive-photo mudra-flight">
+              <button class="photo-trigger" type="button" aria-haspopup="dialog" aria-controls="photo-dialog" aria-label="Увеличить фотографию парного полёта в «МудРа»">
+                <img data-cover src="assets/chernihiv-mudra.jpg" width="843" height="1499" loading="lazy" alt="В зале «МудРа» участница в полёте опирается стопами на стопы партнёра, лежащего на коврике." />
+              </button>
+              <figcaption>Парный полёт в «МудРа». Из архива Ларисы Неймеровец.</figcaption>
+            </figure>
+            <div id="mudra-bettagravi" tabindex="-1">
+              <p class="event-description">В апреле 2015 года Славу пригласили в Сочи. «Студия остаётся на мне», — вспоминала Лариса.</p>
+              <p class="event-description">В июне Лариса приехала в Одессу познакомиться с Владимиром Езерским. У него она освоила BettaGravi и тут же привезла новую динамику в «МудРа».</p>
+              <p class="event-description">В марте 2016 года в Киев учиться поехала уже Лариса. Там Владимир проводил второй курс инструкторов AlfaGravity.</p>
+            </div>
+            <nav class="sefir-links" aria-label="Связанные истории">
+              <button class="related-event" type="button" data-related-event="kyiv-valitskaya" aria-controls="event-detail">← Наталья Валицкая в Киеве</button>
+              <button class="related-event" type="button" data-related-event="odesa-bettagravi" aria-controls="event-detail">Рождение BettaGravi в Одессе →</button>
+              <button class="related-event" type="button" data-related-event="kyiv-course" aria-controls="event-detail">Лариса на II курсе в Киеве →</button>
+            </nav>
           </article>
           <article class="event-card--photo" data-place="uspenska" id="odesa-uspenska" aria-labelledby="odesa-uspenska-title" hidden>
             <header>
@@ -4077,6 +4159,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             <div class="gallery-lead">
               <p class="event-description dynamics-question">Ноги уже не касаются пола. Где теперь опора?</p>
               <p class="event-description">В BettaGravi верёвки свободно движутся через блоки. Руки и ноги становятся опорой друг для друга. Чуть переносишь вес — и всё тело ищет новое равновесие.</p>
+              <button class="related-event" type="button" data-related-event="chernihiv-mudra" data-related-focus="mudra-bettagravi" aria-controls="event-detail">Как BettaGravi попала в Чернигов →</button>
             </div>
           </article>
           <article class="event-card--photo dynamics-story" data-place="odesa-inber" id="odesa-gammagravi" aria-labelledby="odesa-gammagravi-title" hidden>
@@ -4307,6 +4390,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
             </figure>
             <div class="gallery-lead">
               <p class="event-description">Лариса Неймеровец приехала на курс из Чернигова. С апреля 2015 года она самостоятельно вела там студию «МудРа». По воспоминаниям Ларисы, студию открыл Вячеслав Кедровский. Позже он открыл студию и в Сочи.</p>
+              <button class="related-event" type="button" data-related-event="chernihiv-mudra" aria-controls="event-detail">← Лариса и черниговская студия «МудРа»</button>
               <p class="event-description">В этой же команде была Наталья Персиянова из Хмельницкого. Через три недели она приехала на третий курс в Одессу вместе с мужем Вадимом Гаврилюком.</p>
               <button class="related-event" type="button" data-related-event="odesa-course" aria-controls="event-detail">Наталья и Вадим · III курс в Одессе →</button>
               <button class="related-event" type="button" data-related-event="moscow-course" aria-controls="event-detail">← I курс · Москва, февраль 2016</button>
@@ -4709,6 +4793,8 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         const yekaterinburgLiana = [60.5985456, 56.8458917];
         // Указан город. Адрес студии Натальи в 2014 году пока неизвестен.
         const kyivCity = [30.523, 50.45];
+        // ДК «Строителей» по адресу на афише «МудРа», ул. Князя Чёрного, 4.
+        const chernihivMudra = [31.293204, 51.487055];
         const kyivTotem = [30.48877, 50.4934];
         // Координаты города по данным горсовета. Точный адрес не установлен.
         const khmelnytskyiCity = [27, 49 + 25 / 60];
@@ -4736,7 +4822,8 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           zaporizhzhia: { name: "Запорожская область", country: "ua", center: zaporizhzhiaArea, zoom: 7.5, maxZoom: 8.5, position: "label-above", css: "region-marker" },
           lutsk: { name: "Луцк", country: "ua", center: lutskArea, zoom: 10.8, position: "label-above" },
           odesa: { name: "Одесса", country: "ua", center: odesaArea, zoom: 10.8, position: "label-right", css: "odesa-marker" },
-          kyiv: { name: "Киев", country: "ua", center: [30.506, 50.4717], zoom: 10.5, maxZoom: 11.8, position: "label-above", css: "kyiv-marker" },
+          kyiv: { name: "Киев", country: "ua", center: [30.506, 50.4717], zoom: 10.5, maxZoom: 11.8, position: "label-below", css: "kyiv-marker" },
+          chernihiv: { name: "Чернигов", country: "ua" },
           khmelnytskyi: { name: "Хмельницкий", country: "ua" },
           tipova: { name: "Цыпово", country: "md" },
           chisinau: { name: "Кишинёв", country: "md" },
@@ -4758,6 +4845,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
           uspenska: { area: "odesa", center: odesaUspenska, name: "Успенская, 66", position: "label-above" },
           "odesa-inber": { area: "odesa", center: odesaInber, name: "Веры Инбер, 5", label: "Вера Инбер" },
           khmelnytskyi: { area: "khmelnytskyi", center: khmelnytskyiCity, name: "Хмельницкий", eventZoom: 11, notesMinZoom: 9 },
+          mudra: { area: "chernihiv", center: chernihivMudra, name: "МудРа", label: "Чернигов", selectedLabel: "«МудРа» · 2014", position: "label-above", eventZoom: 15.5 },
           valitskaya: { area: "kyiv", center: kyivCity, name: "Наталья Валицкая", label: "Валицкая · 2014", position: "label-below", eventZoom: 11.6 },
           totem: { area: "kyiv", center: kyivTotem, name: "Totem Dance", label: "Киев · II курс", position: "label-above" },
           tipova: { area: "tipova", center: tipovaCenter, name: "Цыпово", label: "Цыпово · VI курс", eventZoom: 11.5, position: "label-left" },
