@@ -1,21 +1,26 @@
 // Public contributions. The moderator interface is served separately by the Worker.
 function createAtlasCommunity({ events, online, getContext }) {
+  const {t} = atlasLanguage;
   const byId = id => document.getElementById(id);
   const dialog = byId("community"), body = byId("cm-body"), foot = byId("cm-foot");
   const heading = byId("community-title"), back = byId("cm-back"), launch = byId("contribute");
   const catalog = new Map();
-  for (const [id, {card, place, title, date, image}] of events) {
-    const location = card.querySelector(".place")?.textContent.trim().replace(/\s+/g, " ");
-    catalog.set(id, {id, title, image, meta: [...new Set([date, place.parent.name, place.name])].join(" · "),
-      keywords: [location, place.label, card.dataset.note, card.textContent].join(" ")});
+  function updateCatalog() {
+    catalog.clear();
+    for (const [id, {card, place, title, date, image}] of events) {
+      const location = card.querySelector(".place")?.textContent.trim().replace(/\s+/g, " ");
+      catalog.set(id, {id, title, image, meta: [...new Set([date, place.parent.name, place.name])].join(" · "),
+        keywords: [location, place.label, card.dataset.note, card.textContent].join(" ")});
+    }
+    for (const entry of online.catalog) catalog.set(entry.id, entry);
   }
-  for (const entry of online.catalog) catalog.set(entry.id, entry);
+  updateCatalog();
   const isNew = data => data.kind === "new";
   const compact = text => text.length > 78 ? text.slice(0,75) + "…" : text;
   const titleFor = data => data.title?.trim() || compact(data.text.trim().split("\n")[0]);
-  const locationFor = data => [data.when, data.online ? "Онлайн" : data.where].filter(Boolean).join(" · ");
-  const displayName = data => isNew(data) ? titleFor(data) : catalog.get(data.target)?.title || "Карточка недоступна";
-  const normalize = value => value.toLowerCase().replaceAll("ё","е").replaceAll(/[^а-яa-z0-9ієґї]+/g," ").trim();
+  const locationFor = data => [data.when, data.online ? t("Онлайн") : data.where].filter(Boolean).join(" · ");
+  const displayName = data => isNew(data) ? titleFor(data) : catalog.get(data.target)?.title || t("Карточка недоступна");
+  const normalize = value => value.toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();
   let draft, picker, dirty = false, saving = false;
   const cleanup = [];
 
@@ -101,7 +106,7 @@ function createAtlasCommunity({ events, online, getContext }) {
   }
   function close() {
     if (saving) return;
-    if (!dirty || window.confirm("Закрыть форму? Несохранённые изменения исчезнут.")) finish();
+    if (!dirty || window.confirm(t("Закрыть форму? Несохранённые изменения исчезнут."))) finish();
   }
   byId("cm-close").onclick = close;
   dialog.addEventListener("cancel", e => { e.preventDefault(); close(); });
@@ -119,27 +124,27 @@ function createAtlasCommunity({ events, online, getContext }) {
     return b;
   }
   function home() {
-    page("Дополнить Атлас");
-    body.append(el("p","Что ты хочешь добавить к истории AlfaGravity?","cm-lead"));
+    page(t("Дополнить Атлас"));
+    body.append(el("p",t("Что ты хочешь добавить к истории AlfaGravity?"),"cm-lead"));
     const choices = el("div","","cm-choice");
     choices.append(
-      choice("add","Предложить новую карточку","Расскажи о встрече, человеке или месте, которого ещё нет в Атласе.", () => start(null, home)),
-      choice("write","Дополнить или уточнить карточку","Поделись воспоминанием, добавь фотографию или уточни детали события.", selectTarget)
+      choice("add",t("Предложить новую карточку"),t("Расскажи о встрече, человеке или месте, которого ещё нет в Атласе."), () => start(null, home)),
+      choice("write",t("Дополнить или уточнить карточку"),t("Поделись воспоминанием, добавь фотографию или уточни детали события."), selectTarget)
     );
     body.append(choices);
     const info=el("div","","cm-footnote");
-    info.append(icon("lock"),"Для подтверждения понадобится Telegram. В Атлас оно попадёт после модерации.");
+    info.append(icon("lock"),t("Для подтверждения понадобится Telegram. В Атлас оно попадёт после модерации."));
     foot.append(info);
   }
   function selectTarget() {
-    search("Выбери карточку", id => start(id, selectTarget), home);
+    search(t("Выбери карточку"), id => start(id, selectTarget), home);
   }
   function search(title, onChoose, previous, exclude = "") {
     page(title, previous);
     const query = el("input");
     query.type = "search";
-    query.placeholder = "Место, событие, имя или год";
-    query.setAttribute("aria-label","Поиск по карточкам");
+    query.placeholder = t("Место, событие, имя или год");
+    query.setAttribute("aria-label",t("Поиск по карточкам"));
     const list = el("div");
     const results = note("");
     results.setAttribute("aria-live","polite");
@@ -164,8 +169,8 @@ function createAtlasCommunity({ events, online, getContext }) {
         b.append(text);
         list.append(b);
       }
-      results.textContent = list.childElementCount ? "Карточек найдено · " + list.childElementCount :
-        "Совпадений нет. Попробуй другое название или год.";
+      results.textContent = list.childElementCount ? t("Карточек найдено · ") + list.childElementCount :
+        t("Совпадений нет. Попробуй другое название или год.");
     }
     query.oninput = filter;
     body.append(group(query,results,list));
@@ -175,10 +180,10 @@ function createAtlasCommunity({ events, online, getContext }) {
   function subject(id, change) {
     const item = catalog.get(id);
     const text = el("div");
-    text.append(caption(item?.meta),el("strong",item?.title || "Карточка недоступна"));
+    text.append(caption(item?.meta),el("strong",item?.title || t("Карточка недоступна")));
     const box = row(text);
     box.classList.add("cm-target");
-    if (change) box.append(link("Изменить", change));
+    if (change) box.append(link(t("Изменить"), change));
     return box;
   }
 
@@ -245,27 +250,27 @@ function createAtlasCommunity({ events, online, getContext }) {
     file.hidden = true;
     file.accept = "image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime";
     const list = el("div","","cm-files");
-    const add = btn("＋  Добавить фото или видео", () => file.click(), "cm-file");
+    const add = btn(t("＋  Добавить фото или видео"), () => file.click(), "cm-file");
     function render() {
       list.replaceChildren();
       draft.files.forEach((f,i) => {
         const remove = btn("×", () => {draft.files.splice(i,1); dirty = true; render();}, "cm-icon");
-        remove.setAttribute("aria-label","Убрать " + f.name);
+        remove.setAttribute("aria-label",t("Убрать ") + f.name);
         list.append(row(media(f, cleanup,true),el("span",f.name),remove));
       });
     }
     file.onchange = () => {
       const files = [...draft.files, ...file.files];
       file.value = "";
-      if (files.length>10 || files.some(f=>!f.size || f.name.length>255)) return error("Выбери до 10 непустых файлов с короткими названиями.");
-      if (files.some(f => !file.accept.split(",").includes(f.type))) return error("Выбери фото JPG, PNG, WebP, GIF или видео MP4, WebM, MOV.");
-      if (files.reduce((n,f) => n + f.size,0) > 50*1024*1024) return error("Выбери файлы общим размером до 50 МБ.");
+      if (files.length>10 || files.some(f=>!f.size || f.name.length>255)) return error(t("Выбери до 10 непустых файлов с короткими названиями."));
+      if (files.some(f => !file.accept.split(",").includes(f.type))) return error(t("Выбери фото JPG, PNG, WebP, GIF или видео MP4, WebM, MOV."));
+      if (files.reduce((n,f) => n + f.size,0) > 50*1024*1024) return error(t("Выбери файлы общим размером до 50 МБ."));
       draft.files = files;
       dirty = true;
       body.querySelector(".cm-error")?.remove();
       render();
     };
-    box.append(file,add,list,el("small","До 10 файлов и 50 МБ в сумме. Ссылку можно оставить в рассказе."));
+    box.append(file,add,list,el("small",t("До 10 файлов и 50 МБ в сумме. Ссылку можно оставить в рассказе.")));
     render();
     return box;
   }
@@ -282,32 +287,32 @@ function createAtlasCommunity({ events, online, getContext }) {
     compose();
   }
   function leaveForm() {
-    if (dirty && !window.confirm("Вернуться без сохранения предложения?")) return;
+    if (dirty && !window.confirm(t("Вернуться без сохранения предложения?"))) return;
     dirty = false;
     draft = null;
     returnTo();
   }
   function compose() {
     const d = draft;
-    page(isNew(d) ? "Новая карточка" : "Дополнить историю", leaveForm);
+    page(isNew(d) ? t("Новая карточка") : t("Дополнить историю"), leaveForm);
     const fields = group();
     body.append(fields);
     if (isNew(d)) {
       fields.append(
-        input(d, "text", "Что произошло?", "Расскажи своими словами. Можно начать с одного предложения.", 4),
-        input(d, "when", "Когда?", "Например, лето 2013 года"),
-        options({place:"Место на карте", online:"Онлайн"}, d.online ? "online" : "place", mode => {
+        input(d, "text", t("Что произошло?"), t("Расскажи своими словами. Можно начать с одного предложения."), 4),
+        input(d, "when", t("Когда?"), t("Например, лето 2013 года")),
+        options({place:t("Место на карте"), online:t("Онлайн")}, d.online ? "online" : "place", mode => {
           d.online = mode === "online";
           dirty = true;
           compose();
-        }, "Где произошло событие?")
+        }, t("Где произошло событие?"))
       );
       if (!d.online) {
-        const place = input(d, "where", "Где?", "Страна, город, место или адрес");
-        const pin = link(d.coords ? "Изменить точку" : "Указать точку на карте", locate);
+        const place = input(d, "where", t("Где?"), t("Страна, город, место или адрес"));
+        const pin = link(d.coords ? t("Изменить точку") : t("Указать точку на карте"), locate);
         const location = el("div");
         location.append(place);
-        if (d.coords) location.append(el("small",coordinates(d.coords)),row(pin,link("Убрать точку", () => {
+        if (d.coords) location.append(el("small",coordinates(d.coords)),row(pin,link(t("Убрать точку"), () => {
           d.coords = null;
           dirty = true;
           compose();
@@ -317,35 +322,35 @@ function createAtlasCommunity({ events, online, getContext }) {
       }
       const more = el("details");
       more.open = !!(d.people || d.before || d.after || d.title || d.related);
-      more.append(el("summary","Участники и связи с другими событиями"), group(
-        input(d,"people","Кто участвовал?", "Имена людей"),
-        input(d,"before","Что этому предшествовало?", "Как всё началось?",3),
-        input(d,"after","Чему это дало начало?", "Что произошло потом?",3),
+      more.append(el("summary",t("Участники и связи с другими событиями")), group(
+        input(d,"people",t("Кто участвовал?"), t("Имена людей")),
+        input(d,"before",t("Что этому предшествовало?"), t("Как всё началось?"),3),
+        input(d,"after",t("Чему это дало начало?"), t("Что произошло потом?"),3),
         relatedPicker(d),
-        input(d,"title","Название карточки", "Если хочешь предложить своё название")
+        input(d,"title",t("Название карточки"), t("Если хочешь предложить своё название"))
       ));
       fields.append(more);
     } else {
-      fields.append(subject(d.target,() => search("Выбери карточку", id => {
+      fields.append(subject(d.target,() => search(t("Выбери карточку"), id => {
         d.target = id;
         if (id === d.related) d.related = null;
         compose();
       },compose)));
-      fields.append(options({story:"Воспоминание", fix:"Уточнение", link:"Связь"}, d.kind, kind => {
+      fields.append(options({story:t("Воспоминание"), fix:t("Уточнение"), link:t("Связь")}, d.kind, kind => {
         d.kind = kind;
         compose();
-      }, "Вид дополнения"));
+      }, t("Вид дополнения")));
       if (d.kind === "link") fields.append(relatedPicker(d));
       const prompt = {
-        story:["Что ты помнишь?", d.target.startsWith("ag") ? "Что тебе запомнилось на курсе? Что изменилось после него?" : "Возможно, ты был здесь или узнал кого-то на фотографии…"],
-        fix:["Что нужно уточнить?", "Напиши, что именно стоит изменить и откуда ты об этом знаешь."],
-        link:["Что связывает эти события?", "Кто участвовал в обеих историях? Как одна встреча привела к другой?"]
+        story:[t("Что ты помнишь?"), d.target.startsWith("ag") ? t("Что тебе запомнилось на курсе? Что изменилось после него?") : t("Возможно, ты был здесь или узнал кого-то на фотографии…")],
+        fix:[t("Что нужно уточнить?"), t("Напиши, что именно стоит изменить и откуда ты об этом знаешь.")],
+        link:[t("Что связывает эти события?"), t("Кто участвовал в обеих историях? Как одна встреча привела к другой?")]
       }[d.kind];
       fields.append(input(d,"text",...prompt,5));
     }
     fields.append(attachments());
     if (!isNew(d)) {
-      fields.append(link("Создать связанную карточку →", () => {
+      fields.append(link(t("Создать связанную карточку →"), () => {
         d.related = d.target;
         d.target = null;
         d.kind = "new";
@@ -355,57 +360,58 @@ function createAtlasCommunity({ events, online, getContext }) {
         compose();
       }));
     }
-    foot.append(note("Шаг 1 из 3"),primary("Далее →", () => {
-      if (!d.text.trim()) return error("Добавь хотя бы одну фразу об этой истории.", body.querySelector('[name=text]'));
-      if (d.kind === "link" && !d.related) return error("Выбери вторую карточку, чтобы показать связь.");
+    foot.append(note(t("Шаг 1 из 3")),primary(t("Далее →"), () => {
+      if (!d.text.trim()) return error(t("Добавь хотя бы одну фразу об этой истории."), body.querySelector('[name=text]'));
+      if (d.kind === "link" && !d.related) return error(t("Выбери вторую карточку, чтобы показать связь."));
       author();
     }));
   }
   function relatedPicker(d) {
-    const pick = () => search("Связать с карточкой", id => {
+    const pick = () => search(t("Связать с карточкой"), id => {
       d.related = id;
       dirty = true;
       compose();
     },compose,d.target);
-    if (!d.related) return link("＋  Связать с карточкой Атласа",pick);
-    return group(subject(d.related,pick),link("Убрать связь",() => { d.related = null; dirty = true; compose(); }));
+    if (!d.related) return link(t("＋  Связать с карточкой Атласа"),pick);
+    return group(subject(d.related,pick),link(t("Убрать связь"),() => { d.related = null; dirty = true; compose(); }));
   }
   function coordinates([lng,lat]) {
     return lat.toFixed(5) + ", " + lng.toFixed(5);
   }
   function locate() {
-    page("Точка на карте",compose);
+    page(t("Точка на карте"),compose);
     const box = el("div");
     box.id = "cm-map";
-    const help = note("Передвигай карту под меткой или нажми на нужное место.");
+    const help = note(t("Передвигай карту под меткой или нажми на нужное место."));
     const context = getContext();
     const value = {point:draft.coords ? coordinates(draft.coords) : ""};
-    const field = input(value,"point","Широта и долгота","47.65766, 35.10693");
+    const field = input(value,"point",t("Широта и долгота"),"47.65766, 35.10693");
     const control = field.querySelector("input");
     const parse = () => {
       const pair = value.point.trim().split(/[,;\s]+/).map(v => v ? Number(v) : NaN);
       return pair.length === 2 && Math.abs(pair[0]) <= 90 && Math.abs(pair[1]) <= 180 ? [pair[1],pair[0]] : null;
     };
     body.append(group(help,box,field));
-    foot.append(primary("Сохранить точку", () => {
+    foot.append(primary(t("Сохранить точку"), () => {
       const point = parse();
-      if (!point) return error("Введи широту и долготу через запятую или передвинь карту.",control);
+      if (!point) return error(t("Введи широту и долготу через запятую или передвинь карту."),control);
       draft.coords = point;
       dirty = true;
       compose();
     }));
     function fallback() {
       box.hidden = true;
-      help.textContent = "Карта недоступна. Можно ввести координаты вручную или вернуться и указать место словами.";
+      help.textContent = t("Карта недоступна. Можно ввести координаты вручную или вернуться и указать место словами.");
     }
     if (!window.maplibregl) return fallback();
     try {
       picker = new maplibregl.Map({
-        container:box, style:"https://tiles.openfreemap.org/styles/fiord",
+        container:box, locale:atlasLanguage.mapLocale(), style:"https://tiles.openfreemap.org/styles/fiord",
         center:draft.coords || context.center, zoom:draft.coords ? 15 : context.zoom,
         dragRotate:false, pitchWithRotate:false, maxZoom:18
       });
       const map = picker;
+      map.once("load", () => atlasLanguage.mapLabels(map));
       box.append(el("span","","cm-pin"));
       map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-right");
       map.on("click", e => map.jumpTo({center:e.lngLat}));
@@ -419,32 +425,32 @@ function createAtlasCommunity({ events, online, getContext }) {
   }
   function author() {
     const d = draft;
-    page("Автор предложения", compose);
-    const name = input(d,"author","Как тебя подписать?", "Имя или псевдоним");
+    page(t("Автор предложения"), compose);
+    const name = input(d,"author",t("Как тебя подписать?"), t("Имя или псевдоним"));
     const overview = el("details");
-    overview.append(el("summary","Посмотреть предложение"), content(d,cleanup));
+    overview.append(el("summary",t("Посмотреть предложение")), content(d,cleanup));
     const instance=el("div");
-    const step=note("Шаг 2 из 3");
+    const step=note(t("Шаг 2 из 3"));
     body.append(group(
       isNew(d) ? el("strong",compact(titleFor(d)),"cm-target") : subject(d.target),
       name, overview,
-      check(d,"consent","Разрешаю опубликовать рассказ, подпись и вложения в Атласе после проверки. У меня есть право поделиться этими материалами."),
-      note("Подтверди отправку через бота «Связной AlfaGravity» (@agep_bot). Там же можно будет обсудить предложение с Владимиром. Переписка сохранится в закрытой Мастерской. Твой контакт и переписка не публикуются.")
+      check(d,"consent",t("Разрешаю опубликовать рассказ, подпись и вложения в Атласе после проверки. У меня есть право поделиться этими материалами.")),
+      note(t("Подтверди отправку через бота «Связной AlfaGravity» (@agep_bot). Там же можно будет обсудить предложение с Владимиром. Переписка сохранится в закрытой Мастерской. Твой контакт и переписка не публикуются."))
     ));
     body.append(instance);
     const remote=createWorkshopSubmission({instance,cleanup,announce:text=>{step.textContent=text;}});
     step.setAttribute("role","status");
-    foot.append(step,primary("К подтверждению →", async () => {
+    foot.append(step,primary(t("К подтверждению →"), async () => {
       if(saving)return;
-      if (!d.author.trim()) return error("Укажи имя или псевдоним для подписи.",body.querySelector("[name=author]"));
-      if (!d.consent) return error("Подтверди согласие на публикацию после проверки.",body.querySelector("[name=consent]"));
+      if (!d.author.trim()) return error(t("Укажи имя или псевдоним для подписи."),body.querySelector("[name=author]"));
+      if (!d.consent) return error(t("Подтверди согласие на публикацию после проверки."),body.querySelector("[name=consent]"));
       const clean = {...d, text:d.text.trim(), author:d.author.trim()};
       if (clean.online || !isNew(clean)) { clean.coords = null; clean.where = ""; }
       if (!isNew(clean)) { clean.when = ""; clean.online = false; }
       if (!isNew(clean) && clean.kind !== "link") clean.related = null;
       if (!remote.ready()) {
         instance.scrollIntoView({block:"nearest"});
-        return error("Дождись завершения проверки или повтори её.");
+        return error(t("Дождись завершения проверки или повтори её."));
       }
       saving=true;
       body.querySelector(".cm-error")?.remove();
@@ -459,18 +465,18 @@ function createAtlasCommunity({ events, online, getContext }) {
         telegramStep(ticket,clean);
       } catch(e) {
         const reason={
-          "400":"Проверь введённые данные и названия файлов.",
-          "403":"Обнови проверку и повтори отправку.",
-          "409":"Вложения ещё не загружены полностью. Повтори отправку.",
-          "410":"Срок подтверждения истёк. Попробуй ещё раз, чтобы получить новую ссылку.",
-          "413":"Общий размер вложений превышает 50 МБ.",
-          "415":"Не удалось прочитать файл. Проверь формат вложений.",
-          "422":"Связанная карточка недоступна. Выбери другую.",
-          "429":"Слишком много попыток. Попробуй через минуту.",
-          "507":"В Мастерской пока нет места для новых вложений. Можно оставить ссылку в тексте."
+          "400":t("Проверь введённые данные и названия файлов."),
+          "403":t("Обнови проверку и повтори отправку."),
+          "409":t("Вложения ещё не загружены полностью. Повтори отправку."),
+          "410":t("Срок подтверждения истёк. Попробуй ещё раз, чтобы получить новую ссылку."),
+          "413":t("Общий размер вложений превышает 50 МБ."),
+          "415":t("Не удалось прочитать файл. Проверь формат вложений."),
+          "422":t("Связанная карточка недоступна. Выбери другую."),
+          "429":t("Слишком много попыток. Попробуй через минуту."),
+          "507":t("В Мастерской пока нет места для новых вложений. Можно оставить ссылку в тексте.")
         }[e.message];
-        step.textContent="Шаг 2 из 3";
-        error(reason || "Не удалось подтвердить отправку. Текст остался в форме. Попробуй ещё раз.");
+        step.textContent=t("Шаг 2 из 3");
+        error(reason || t("Не удалось подтвердить отправку. Текст остался в форме. Попробуй ещё раз."));
       } finally {
         saving=false; back.disabled=false; body.inert=false; sendButton.disabled=false;
         dialog.removeAttribute("aria-busy");
@@ -478,37 +484,37 @@ function createAtlasCommunity({ events, online, getContext }) {
     }));
   }
   function telegramStep(ticket,data) {
-    const number="Предложение № "+ticket.id.slice(0,8).toUpperCase();
+    const number=t("Предложение №").trimEnd()+(atlasLanguage.lang === "en" ? "" : " ")+ticket.id.slice(0,8).toUpperCase();
     function accepted() {
       draft=null;
-      page("Предложение принято");
-      body.append(group(el("p","Спасибо, "+data.author+"!","cm-success"),
-        el("p","Предложение передано Владимиру на проверку. Продолжить разговор можно в @agep_bot.","cm-lead"),
+      page(t("Предложение принято"));
+      body.append(group(el("p",t("Спасибо, ")+data.author+"!","cm-success"),
+        el("p",t("Предложение передано Владимиру на проверку. Продолжить разговор можно в @agep_bot."),"cm-lead"),
         caption(number)));
-      foot.append(primary("К Атласу",finish));
+      foot.append(primary(t("К Атласу"),finish));
     }
     if(ticket.confirmed)return accepted();
-    page("Подтверждение в Telegram");
-    const open=el("a","Открыть @agep_bot ↗","cm-primary cm-telegram");
+    page(t("Подтверждение в Telegram"));
+    const open=el("a",t("Открыть @agep_bot ↗"),"cm-primary cm-telegram");
     open.href=ticket.url;
     open.target="_blank";
     open.rel="noopener noreferrer";
-    const state=note("Ждём подтверждения…");
+    const state=note(t("Ждём подтверждения…"));
     state.setAttribute("role","status");
-    const copy=link("Скопировать личную ссылку",async()=>{
+    const copy=link(t("Скопировать личную ссылку"),async()=>{
       try {
         await navigator.clipboard.writeText(ticket.url);
-        copy.textContent="Ссылка скопирована";
-      }catch{copy.textContent="Скопируй ссылку с кнопки ниже";}
+        copy.textContent=t("Ссылка скопирована");
+      }catch{copy.textContent=t("Скопируй ссылку с кнопки ниже");}
     });
     const instructions=group(caption(number),el("strong",compact(displayName(data)),"cm-target"),
-      el("p","Открой «Связного AlfaGravity» и нажми «Старт».","cm-lead"),
-      el("p","Бот передаст предложение Владимиру и пришлёт тебе подтверждение. Возвращаться на сайт не нужно."),
-      note("Ссылка личная. Не делись ею. Через сутки неподтверждённый черновик и вложения удалятся."),
+      el("p",t("Открой «Связного AlfaGravity» и нажми «Старт»."),"cm-lead"),
+      el("p",t("Бот передаст предложение Владимиру и пришлёт тебе подтверждение. Возвращаться на сайт не нужно.")),
+      note(t("Ссылка личная. Не делись ею. Через сутки неподтверждённый черновик и вложения удалятся.")),
       state,copy);
     instructions.classList.add("cm-confirm");
     body.append(instructions);
-    foot.append(note("Шаг 3 из 3"),open);
+    foot.append(note(t("Шаг 3 из 3")),open);
     let active=true,timer,checking=false,delay=3000;
     async function poll(){
       clearTimeout(timer);
@@ -518,16 +524,16 @@ function createAtlasCommunity({ events, online, getContext }) {
         const result=await ticket.check();
         if(!active)return;
         if(result.confirmed)return accepted();
-        state.textContent="Ждём подтверждения…";
+        state.textContent=t("Ждём подтверждения…");
       } catch(e){
         if(!active)return;
         if(e.message==="410"||e.message==="404"){
-          page("Срок ссылки истёк");
-          body.append(el("p","Проверь предложение и получи новую ссылку для подтверждения.","cm-lead"));
-          foot.append(primary("Вернуться к предложению",author));
+          page(t("Срок ссылки истёк"));
+          body.append(el("p",t("Проверь предложение и получи новую ссылку для подтверждения."),"cm-lead"));
+          foot.append(primary(t("Вернуться к предложению"),author));
           return;
         }
-        state.textContent="Не удалось проверить статус. Подтверждение придёт в Telegram.";
+        state.textContent=t("Не удалось проверить статус. Подтверждение придёт в Telegram.");
       } finally {checking=false;}
       if(active&&!document.hidden){
         timer=setTimeout(poll,delay);
@@ -551,7 +557,7 @@ function createAtlasCommunity({ events, online, getContext }) {
       if (data.coords && !data.online) article.append(note(coordinates(data.coords)));
     }
     article.append(el("p",data.text,"cm-copy"));
-    for (const [key,title] of [["people","Участники"],["before","Что этому предшествовало"],["after","Чему это дало начало"]]) {
+    for (const [key,title] of [["people",t("Участники")],["before",t("Что этому предшествовало")],["after",t("Чему это дало начало")]]) {
       if (data[key]?.trim()) {
         const block = el("div");
         block.append(caption(title),el("p",data[key],"cm-copy"));
@@ -564,12 +570,12 @@ function createAtlasCommunity({ events, online, getContext }) {
   }
 
   function decorate(node,id) {
-    const add=btn("Дополнить эту историю",()=>start(id,finish),"contribute cm-add");
+    const add=btn(t("Дополнить эту историю"),()=>start(id,finish),"contribute cm-add");
     add.setAttribute("aria-haspopup","dialog");
     add.setAttribute("aria-controls","community");
     node.replaceChildren(add);
   }
   launch.onclick=home;
   launch.hidden=false;
-  return {decorate};
+  return {decorate, updateCatalog};
 }

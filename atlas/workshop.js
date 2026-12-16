@@ -1,5 +1,6 @@
 // Submit drafts only after the author gives consent. The personal Telegram link stays in this tab.
 function createWorkshopSubmission({instance,cleanup,announce}) {
+  const {t} = atlasLanguage;
   const service="https://agep-consultations.agep.workers.dev/workshop/";
   const sitekey="0x4AAAAAAGtZBM_BVNguwbRp";
   let widget,proof="",closed=false,epoch=0,timeout;
@@ -8,7 +9,7 @@ function createWorkshopSubmission({instance,cleanup,announce}) {
   const box=document.createElement("div");
   instance.className="cm-challenge";
   label.setAttribute("role","status");
-  retry.type="button";retry.textContent="Повторить проверку";
+  retry.type="button";retry.textContent=t("Повторить проверку");
   retry.className="cm-link";
   retry.onclick=refresh;
   instance.append(label,box,retry);
@@ -35,19 +36,19 @@ function createWorkshopSubmission({instance,cleanup,announce}) {
     if(closed)return;
     const ticket=++epoch;
     release();
-    label.textContent="Проверка перед отправкой…";
+    label.textContent=t("Проверка перед отправкой…");
     retry.hidden=true;
     const failed=()=>{
       if(closed||ticket!==epoch)return;
       clearTimeout(timeout);proof="";
-      label.textContent="Проверка не завершилась.";
+      label.textContent=t("Проверка не завершилась.");
       retry.hidden=false;
     };
     timeout=setTimeout(failed,35000);
     try{
       await prepare();
       if(closed||ticket!==epoch)return;
-      widget=turnstile.render(box,{sitekey,action:"atlas_workshop",language:"ru",theme:"dark",
+      widget=turnstile.render(box,{sitekey,action:"atlas_workshop",language:atlasLanguage.lang,theme:"dark",
         size:instance.clientWidth<305?"compact":"flexible",appearance:"interaction-only",
         "response-field":false,retry:"never","before-interactive-callback":()=>{
           if(closed||ticket!==epoch)return;
@@ -86,7 +87,7 @@ function createWorkshopSubmission({instance,cleanup,announce}) {
           payload.when=String(d.when||"");
         }
         for(const f of files){
-          announce("Готовлю вложения…");
+          announce(t("Готовлю вложения…"));
           const bytes=await crypto.subtle.digest("SHA-256",await f.arrayBuffer());
           const sha256=Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,"0")).join("");
           payload.files.push({name:f.name,type:f.type,size:f.size,sha256});
@@ -97,7 +98,7 @@ function createWorkshopSubmission({instance,cleanup,announce}) {
           claim:Array.from(crypto.getRandomValues(new Uint8Array(24)),x=>x.toString(16).padStart(2,"0")).join("")
         });
         const {id,claim}=draftIds.get(d.key);
-        announce("Готовлю предложение…");
+        announce(t("Готовлю предложение…"));
         let ack=await post("submit",{id,claim,proposal:payload,challenge});
         if(!ack.ready){
           const size=files.reduce((n,f)=>n+f.size,0);
@@ -108,7 +109,7 @@ function createWorkshopSubmission({instance,cleanup,announce}) {
               const blob=f.slice(offset,offset+262144);
               await post("upload/"+id+"/"+i+"/"+offset/262144,blob,true);
               sent+=blob.size;
-              announce("Вложения · "+Math.round(sent*100/size)+"%");
+              announce(t("Вложения · ")+Math.round(sent*100/size)+"%");
             }
           }
           ack=await post("complete/"+id,{claim});

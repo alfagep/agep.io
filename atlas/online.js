@@ -447,6 +447,8 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
   ];
 
   const byId = id => document.getElementById(id);
+  const {t} = atlasLanguage;
+  atlasLanguage.bindData(editions);
   const atlas = mapElement.closest(".atlas");
   const toggle = byId("online-mode");
   const scene = byId("anniversaries");
@@ -487,7 +489,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
       point.addEventListener("click", () => show(i));
     } else {
       point.disabled = true;
-      point.title = "Карточка готовится";
+      point.title = t("Карточка готовится");
     }
     point.setAttribute("aria-label", id.toUpperCase() + " · " + year + " · " + (entry?.title ?? point.title));
     point.append(element("b", id.toUpperCase()), element("span", year));
@@ -1459,7 +1461,11 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
       }
     }
   };
-  const countryNames = new Intl.DisplayNames('ru', {type:'region'});
+  const countryNames = {
+    ru: new Intl.DisplayNames("ru", {type:"region"}),
+    en: new Intl.DisplayNames("en", {type:"region"})
+  };
+  atlasLanguage.bindData(roster.people);
 
   function participant(member, person, entry) {
     const row = element("li");
@@ -1478,14 +1484,14 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
     }
     const label = element("span");
     label.append(element("strong", person.name));
-    if (member.country) label.append(element("small", countryNames.of(member.country)));
+    if (member.country) label.append(element("small", countryNames[atlasLanguage.lang].of(member.country)));
     const role = entry.memberRoles?.[member.id];
     if (role) label.append(element("small", role, "ann-role"));
     head.append(avatar, label);
     if (details) {
-      head.title = "Другие события";
+      head.title = t("Другие события");
       const more = element("div", "", "ann-person-links");
-      more.append(element("strong", "Другие события"));
+      more.append(element("strong", t("Другие события")));
       for (const link of links) {
         const target = element("a", link.year + " · " + link.title);
         target.href = "#" + link.anchor;
@@ -1502,8 +1508,8 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
     if (!group?.members.length || !destination.isConnected) return;
     const block = element("section", "", "ann-members");
     block.tabIndex = -1;
-    block.setAttribute("aria-label", "Участники");
-    const participantHeading = group.complete ? "Участники · " + group.members.length : "Участники";
+    block.setAttribute("aria-label", t("Участники"));
+    const participantHeading = group.complete ? t("Участники · ") + group.members.length : t("Участники");
     block.append(element("h3", participantHeading));
     const list = element("ul");
     for (const member of group.members) {
@@ -1523,12 +1529,12 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
     prev.hidden = next.hidden = editions.length === 1;
     prev.disabled = current === 0;
     next.disabled = current === editions.length - 1;
-    const title = element("h2", entry.invitation ? "«" + entry.title + "»." : entry.title);
+    const title = element("h2", entry.invitation && atlasLanguage.lang === "ru" ? "«" + entry.title + "»." : entry.title);
     title.id = "online-title";
     const question = element("p", entry.question, "ann-question");
     const cover = anniversaryCover(Number(entry.id.slice(2)));
     const actions = element("div", "", "ann-actions");
-    const archive = element("button", "Из архива", "ann-archive");
+    const archive = element("button", t("Из архива"), "ann-archive");
     archive.type = "button";
     archive.title = entry.image + " · " + entry.posted;
     archive.setAttribute("aria-haspopup", "dialog");
@@ -1536,7 +1542,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
       const embedded = byId(entry.id + "-photo")?.content?.querySelector("img");
       enlargedPhoto.src = embedded?.src ?? ("assets/online/" + (entry.archiveFile ?? entry.id + ".jpg"));
       enlargedPhoto.alt = entry.image;
-      const credit = element("p", "Из архива Владимира Езерского · " + entry.posted, "ann-credit");
+      const credit = element("p", t("Из архива Владимира Езерского · ") + entry.posted, "ann-credit");
       let second;
       if (entry.secondSlide) {
         second = element("img");
@@ -1552,9 +1558,9 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         second?.remove();
         photo.classList.remove("ann-pair");
       }, {once:true});
-      photo.showModal();
+      atlasLanguage.showPhoto(photo, entry.id);
     });
-    const shortcut = element("button", "Участники ↓", "ann-skip");
+    const shortcut = element("button", t("Участники ↓"), "ann-skip");
     shortcut.type = "button";
     shortcut.hidden = true;
     actions.append(archive, shortcut);
@@ -1564,7 +1570,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
     } else {
       story.append(title, element("p", entry.date + "  ·  " + entry.format, "ann-date"), actions);
       if (entry.lead) story.append(element("p", entry.lead, "ann-lead"));
-      if (entry.coreDates) story.append(element("h3", "Ядерный курс", "ann-stage"), element("p", entry.coreDates, "ann-date"));
+      if (entry.coreDates) story.append(element("h3", t("Ядерный курс"), "ann-stage"), element("p", entry.coreDates, "ann-date"));
       story.append(question);
     }
     for (const block of entry.text) {
@@ -1584,7 +1590,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
     if (entry.introduction) story.append(element("p", entry.introduction));
     if (entry.steps) {
       const table = element("dl");
-      table.setAttribute("aria-label", "Темы по номерам встреч");
+      table.setAttribute("aria-label", t("Темы по номерам встреч"));
       let from = 1;
       entry.steps.forEach((topic, i) => {
         const count = entry.meetingsPerStep ?? (i + 1);
@@ -1599,17 +1605,17 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
       const program = element("details", "", "ann-program");
       const titles = element("ol");
       for (const topic of entry.program) titles.append(element("li", topic));
-      program.append(element("summary", entry.programLabel ?? "Программа всех " + entry.program.length + " дней"), titles);
+      program.append(element("summary", entry.programLabel ?? t("Программа всех ") + entry.program.length + t(" дней")), titles);
       story.append(program);
     }
-    if (entry.annualDates) story.append(element("h3", "Годовая программа", "ann-stage"), element("p", entry.annualDates, "ann-date"));
+    if (entry.annualDates) story.append(element("h3", t("Годовая программа"), "ann-stage"), element("p", entry.annualDates, "ann-date"));
     if (entry.after) story.append(element("p", entry.after));
     if (entry.annualText) story.append(element("p", entry.annualText));
     if (entry.last) story.append(element("p", entry.last, "ann-question"));
     if (entry.annualProgram) {
       const plan = element("details", "", "ann-program ann-year");
       const total = entry.annualProgram.reduce((n, stage) => n + stage.topics.length, 0);
-      plan.append(element("summary", entry.annualLabel ?? total + " актов годовой программы"));
+      plan.append(element("summary", entry.annualLabel ?? total + t(" актов годовой программы")));
       let start = 1;
       for (const stage of entry.annualProgram) {
         const topics = element("ol");
@@ -1628,16 +1634,16 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
         for (const country of entry.countries) {
           list.append(element("dt", country.name), element("dd", country.count));
         }
-        const plural = new Intl.PluralRules("ru");
-        const people = {one: "участник", few: "участника", many: "участников"};
+        const plural = new Intl.PluralRules(atlasLanguage.lang);
+        const people = {one: t("участник"), few: t("участника"), many: t("участников"), other: t("участников")};
         const n = entry.countries.length;
-        const heading = total + " " + people[plural.select(total)] + " из " + n +
-          (plural.select(n) === "one" ? " страны" : " стран");
-        const names = {one: "имя", few: "имени", many: "имён"};
-        const caption = "В списке курса · " + total + " " + names[plural.select(total)] + " из " + n + (plural.select(n) === "one" ? " страны" : " стран");
+        const heading = total + " " + people[plural.select(total)] + t(" из ") + n +
+          (plural.select(n) === "one" ? t(" страны") : t(" стран"));
+        const names = {one: t("имя"), few: t("имени"), many: t("имён"), other: t("имён")};
+        const caption = t("В списке курса · ") + total + " " + names[plural.select(total)] + t(" из ") + n + (plural.select(n) === "one" ? t(" страны") : t(" стран"));
         geo.append(element("h3", entry.partial ? caption : heading), list);
       } else {
-        geo.append(element("h3", "География участников"), element("p", entry.geography));
+        geo.append(element("h3", t("География участников")), element("p", entry.geography));
       }
       if (entry.related) {
         const link = element("a", entry.related[1] + " ↗");
@@ -1654,7 +1660,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
     }
     const following = editions[current + 1];
     const link = element("a");
-    const label = following ? following.id.toUpperCase() + " · " + following.year + " →" : "К началу · 13 октября 2007 →";
+    const label = following ? following.id.toUpperCase() + " · " + following.year + " →" : t("К началу · 13 октября 2007 →");
     link.href = following ? "#" + following.id : "#first-flight";
     if (entry.invitation) {
       link.textContent = label;
@@ -1662,7 +1668,7 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
       story.append(actions);
     } else {
       link.className = "ann-follow";
-      link.append(element("span", label), element("strong", following ? following.question : "Первый полёт AlfaGravity"));
+      link.append(element("span", label), element("strong", following ? following.question : t("Первый полёт AlfaGravity")));
       story.append(link);
     }
     story.scrollTop = 0;
@@ -1798,13 +1804,27 @@ function createOnlineAtlas({ mapElement, modes, photo, enlargedPhoto, reducedMot
   prev.addEventListener("click", () => show(current - 1));
   next.addEventListener("click", () => show(current + 1));
   const api = {
-    catalog: editions.map(({id, title, year, date, text, question}) => {
+    updateLanguage() {
+      editions.forEach((entry, i) => points[i].setAttribute("aria-label",
+        entry.id.toUpperCase() + " · " + entry.year + " · " + entry.title));
+      if (!active() || !editions[current]) {
+        story.replaceChildren();
+        return;
+      }
+      const scroll = story.scrollTop;
+      const open = Array.from(story.querySelectorAll("details"), node => node.open);
+      renderStory(editions[current]);
+      story.querySelectorAll("details").forEach((node, i) => { node.open = open[i]; });
+      story.scrollTop = scroll;
+      locate();
+    },
+    get catalog() { return editions.map(({id, title, year, date, text, question}) => {
       const members = roster.courses[id]?.members || [];
       return {
-        id, title: id.toUpperCase() + " · " + title, meta: "Онлайн · " + year,
+        id, title: id.toUpperCase() + " · " + title, meta: t("Онлайн · ") + year,
         keywords: [date, question, ...(text || []), ...members.map(m => roster.people[m.id]?.name)].join(" ")
       };
-    }),
+    }); },
     get active() { return active(); },
     back: () => current >= 0 ? show(-1) : exit(),
     route, exit, mapReady

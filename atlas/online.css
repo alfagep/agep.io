@@ -123,6 +123,9 @@
   content: "Карта недоступна";
   font-size: clamp(.68rem, 2.8cqw, .97rem);
 }
+:lang(en).is-online:not(.earth-ready) #atlas-status.is-error::after {
+  content: "Map unavailable";
+}
 .ann-place {
   width: .65rem;
   height: .65rem;
@@ -264,6 +267,19 @@
 .ann-program summary { cursor: pointer; color: var(--gold); font-weight: 600; padding: .8rem 0; }
 .photo-dialog.ann-pair { width:min(58rem, calc(100% - 1.25rem), calc((100dvh - 9.5rem) * .889 + 1.3rem)); min-width:min(24rem, calc(100% - 1.25rem)); }
 .photo-dialog.ann-pair img + img { margin-top:.5rem; }
+.archive-translation {
+  margin: .85rem auto .25rem;
+  padding: .7rem .2rem 0;
+  border-top: 1px solid var(--line);
+  max-width: 66ch;
+  font-size: .97rem;
+  line-height: 1.45;
+  white-space: pre-line;
+  text-wrap: pretty;
+}
+.archive-translation::first-line { font-weight: 600; color: var(--gold); }
+.photo-dialog:has(.archive-translation) img { max-height: max(12rem, calc(100dvh - 15rem)); }
+.photo-dialog.ann-pair:has(.archive-translation) img { max-height: max(8rem, calc(50dvh - 10rem)); }
 .ann-person .ann-role { color:var(--gold); font-size:.8rem; }
 .ann-year h4 { margin: .85rem 0 .35rem; color: var(--text); font-size: 1rem; }
 .ann-program ol { padding-left: 2rem; margin: 0 0 .9rem; }

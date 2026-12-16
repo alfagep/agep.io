@@ -219,3 +219,62 @@ body:has(#community[open]) { overflow: hidden; }
   #community .cm-confirm .cm-target { padding-block: .5rem; }
   #cm-body:has(.cm-confirm) { padding-block: .8rem; }
 }
+
+/* Keep both language choices visible, including when the card panel is open. */
+.atlas-language {
+  display: flex;
+  flex: none;
+  padding: .18rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--panel);
+}
+.atlas-language button {
+  padding: .4rem .55rem;
+  min-height: 2.52rem;
+  min-width: 2.55rem;
+  border: 1px solid transparent;
+  border-radius: .45rem;
+  color: var(--muted);
+  background: transparent;
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .045em;
+}
+.atlas-language button:hover { color: var(--text); background: #ffffff0a; }
+.atlas-language button[aria-pressed="true"] {
+  color: #f4d59d;
+  border-color: #e0be7e60;
+  background: #e0be7e18;
+}
+@media (max-width: 54rem) {
+  .toolbar { padding-inline: .75rem; gap: .45rem; }
+  .toolbar .modes button { padding-inline: .6rem; }
+  .atlas-language button { min-width: 2.3rem; min-height: 2.34rem; padding-inline: .4rem; }
+  #contribute { padding-inline: .58rem; font-size: .84rem; }
+}
+@media (max-width: 46rem) {
+  .toolbar { grid-template-columns: minmax(0,1fr) auto auto; gap: .4rem; }
+  .toolbar > div:first-child { grid-column: 1; grid-row: 1; }
+  .toolbar #contribute { grid-column: 2/-1; grid-row: 1; }
+  .toolbar .modes { grid-column: 1/3; }
+  .toolbar .atlas-language { grid-row: 2; grid-column: 3; justify-self: end; padding: .125rem; }
+  .atlas-language button { min-width: 2.75rem; }
+}
+@media (max-width: 24rem), (orientation: landscape) and (max-width: 46rem) {
+  .toolbar { padding-inline: .5rem; gap: .32rem; }
+  .atlas-language button { padding-inline: .32rem; min-width: 2.24rem; }
+  .toolbar .modes button { padding-inline: .36rem; font-size: .8rem; }
+  .toolbar #contribute { font-size: .78rem; }
+}
+@media (max-width: 22rem) {
+  .toolbar h1 { font-size: .99rem; }
+  .toolbar #contribute { font-size: .72rem; padding-inline: .32rem; }
+}
+
+@media (orientation: landscape) and (min-width: 34rem) and (max-width: 38rem) {
+  .toolbar { padding-inline: .32rem; }
+  .toolbar .atlas-language button { min-width: 2rem; font-size: .75rem; }
+  .toolbar #contribute { gap: .3rem; padding-inline: .36rem; font-size: .73rem; }
+  .toolbar .modes button { font-size: .76rem; }
+}
