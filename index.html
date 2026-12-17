@@ -18,6 +18,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" as="image" href="assets/hero-threshold.png" />
     <link rel="stylesheet" href="styles.css?v=consultations-1" />
+    <link rel="stylesheet" href="assets/language.css?v=1" />
+    <script defer src="assets/site-en.js?v=1"></script>
+    <script defer src="assets/language.js?v=1"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">К содержанию</a>
@@ -27,7 +30,7 @@
         <span class="brand-mark">AGEP</span>
         <span class="brand-domain">agep.io</span>
       </a>
-      <a class="consult-link" href="consultations/">
+      <a class="consult-link" data-site-link href="consultations/">
         онлайн консультации AlfaGravity
         <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
@@ -37,9 +40,13 @@
         <a href="#freedom">Свобода</a>
         <a href="#genesis">Генезис</a>
         <a href="#ag19">AG19</a>
-        <a href="atlas/" aria-label="Атлас AlfaGravity">Атлас</a>
-        <a href="book/">Абсолютная ставка</a>
+        <a data-site-link href="atlas/" aria-label="Атлас AlfaGravity">Атлас</a>
+        <a hreflang="ru" data-en="Book (RU)" href="book/">Абсолютная ставка</a>
       </nav>
+      <div class="site-language" role="group" aria-label="Язык сайта" hidden>
+        <button type="button" lang="ru" title="Русский" aria-label="Русский" aria-pressed="true">RU</button>
+        <button type="button" lang="en" title="English" aria-label="English" aria-pressed="false">EN</button>
+      </div>
     </header>
 
     <main id="main">
@@ -152,14 +159,14 @@
         <div class="section-inner two-column">
           <div>
             <p class="section-kicker">Художественный вход</p>
-            <h2 id="book-entry-title">Абсолютная ставка</h2>
+            <h2 id="book-entry-title" lang="ru">Абсолютная ставка</h2>
           </div>
           <div class="body-copy">
             <p>
               Что произойдёт, если неслучившемуся помочь случиться? Тогда может родиться чудо. Нечто, чего раньше не
               существовало. А что, если обычная человеческая жизнь – это чудо?
             </p>
-            <a class="secondary-action light-action" href="book/">Открыть книгу</a>
+            <a class="secondary-action light-action" hreflang="ru" href="book/">Открыть книгу</a>
           </div>
         </div>
       </section>

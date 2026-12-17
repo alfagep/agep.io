@@ -1,3 +1,4 @@
+const translate = window.siteLanguage?.t ?? (text => text);
 const book = document.querySelector("#book");
 const consultant = book.dataset.consultant;
 document.body.insertAdjacentHTML("beforeend", `
@@ -52,6 +53,7 @@ document.body.insertAdjacentHTML("beforeend", `
 const dialog = document.querySelector("#booking");
 const title = dialog.querySelector("#booking-title");
 title.textContent = consultant === "vladimir" ? "Запись к Владимиру" : "Запись к Тише";
+window.siteLanguage?.bindCopy(dialog);
 const form = dialog.querySelector("form");
 const { person, place, channel, contact, interest, language } = form.elements;
 const send = dialog.querySelector("#send");
@@ -72,14 +74,14 @@ function contactError() {
   const value = contact.value.trim();
   const phone = /^\+?[\d\s().-]+$/.test(value) && /^\d{7,15}$/.test(value.replace(/\D/g, ""));
   if (channel.value === "WhatsApp" && !phone) {
-    return "Укажи номер WhatsApp с кодом страны.";
+    return translate("Укажи номер WhatsApp с кодом страны.");
   }
   if (channel.value === "Telegram" && !phone &&
       !/^(?:@|(?:https?:\/\/)?t\.me\/)?[a-z][a-z0-9_]{0,31}\/?$/i.test(value)) {
-    return "Укажи имя в Telegram, ссылку t.me или номер телефона.";
+    return translate("Укажи имя в Telegram, ссылку t.me или номер телефона.");
   }
   if (channel.value === "Email" && (contact.validity.typeMismatch || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value))) {
-    return "Укажи адрес электронной почты.";
+    return translate("Укажи адрес электронной почты.");
   }
   return "";
 }
@@ -94,7 +96,7 @@ const fields = [person, place, contact, interest];
 function update() {
   const [type, placeholder, autocomplete] = channels[channel.value];
   if (contact.type !== type) contact.type = type;
-  contact.placeholder = placeholder;
+  contact.placeholder = translate(placeholder);
   contact.autocomplete = autocomplete;
   send.disabled = busy || (production && !challenge) || fields.some(field => !field.value.trim());
 }
@@ -128,16 +130,17 @@ async function verify() {
   update();
   const current = attempt;
   if (!production) {
-    statusText.textContent = "Предпросмотр. Отправка отключена.";
-    send.textContent = "Проверить заполнение";
+    statusText.textContent = translate("Предпросмотр. Отправка отключена.");
+    send.textContent = translate("Проверить заполнение");
     return;
   }
+  send.textContent = translate("Отправить заявку");
   function failed() {
     if (attempt !== current || busy) return;
     clearTimeout(checkTimer);
     challenge = "";
     api = undefined;
-    statusText.textContent = "Проверка не завершена. Попробуй ещё раз.";
+    statusText.textContent = translate("Проверка не завершена. Попробуй ещё раз.");
     retryCheck.hidden = false;
     update();
   }
@@ -148,7 +151,7 @@ async function verify() {
     widget = window.turnstile.render(verification, {
       sitekey: "0x4AAAAAAGtZBM_BVNguwbRp",
       action: "consultation",
-      language: "ru", theme: "dark", appearance: "interaction-only",
+      language: document.documentElement.lang, theme: "dark", appearance: "interaction-only",
       size: verification.clientWidth < 305 ? "compact" : "flexible",
       "response-field": false,
       retry: "never",
@@ -174,6 +177,9 @@ async function verify() {
 
 book.hidden = false;
 book.addEventListener("click", () => {
+  // A draft can be reopened after changing the site language.
+  contact.setCustomValidity("");
+  update();
   dialog.showModal();
   dialog.scrollTop = 0;
   if (!busy && received.hidden) verify();
@@ -198,13 +204,18 @@ form.addEventListener("input", () => {
   if (!busy && retryCheck.hidden && production) statusText.textContent = "";
   update();
 });
+// Use the form’s localised message even when the browser rejects the email first.
+contact.addEventListener("invalid", () => {
+  const message = contactError();
+  if (message) contact.setCustomValidity(message);
+});
 form.addEventListener("submit", async event => {
   event.preventDefault();
   if (busy || send.disabled) return;
   contact.setCustomValidity(contactError());
   if (!contact.reportValidity()) return;
   if (!production) {
-    statusText.textContent = "Форма заполнена. В предпросмотре данные остаются на этом устройстве.";
+    statusText.textContent = translate("Форма заполнена. В предпросмотре данные остаются на этом устройстве.");
     return;
   }
   const payload = {
@@ -213,7 +224,7 @@ form.addEventListener("submit", async event => {
     language: language.value, challenge
   };
   busy = true;
-  send.textContent = "Отправляем…";
+  send.textContent = translate("Отправляем…");
   statusText.textContent = "";
   const controls = form.querySelectorAll("input, textarea");
   controls.forEach(control => { control.disabled = true; });
@@ -227,9 +238,9 @@ form.addEventListener("submit", async event => {
       signal: controller.signal
     });
     if (!response.ok || (await response.json()).ok !== true) {
-      if (response.status === 429) statusText.textContent = "Слишком много попыток. Подожди минуту.";
-      else if (response.status === 400) statusText.textContent = "Проверь заполнение полей и контакт.";
-      else if (response.status === 403) statusText.textContent = "Не удалось пройти проверку. Попробуй ещё раз.";
+      if (response.status === 429) statusText.textContent = translate("Слишком много попыток. Подожди минуту.");
+      else if (response.status === 400) statusText.textContent = translate("Проверь заполнение полей и контакт.");
+      else if (response.status === 403) statusText.textContent = translate("Не удалось пройти проверку. Попробуй ещё раз.");
       else throw new Error();
       return;
     }
@@ -242,12 +253,12 @@ form.addEventListener("submit", async event => {
       received.focus();
     }
   } catch {
-    statusText.textContent = "Не удалось подтвердить отправку. Текст остался в форме. Проверь соединение.";
+    statusText.textContent = translate("Не удалось подтвердить отправку. Текст остался в форме. Проверь соединение.");
   } finally {
     clearTimeout(timer);
     busy = false;
     controls.forEach(control => { control.disabled = false; });
-    send.textContent = "Отправить заявку";
+    send.textContent = translate("Отправить заявку");
     if (dialog.open && received.hidden) verify();
   }
 });

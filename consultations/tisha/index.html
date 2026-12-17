@@ -9,20 +9,27 @@
     <link rel="stylesheet" href="../consultations.css?v=portraits-1" />
     <link rel="stylesheet" href="./tisha.css" />
     <link rel="stylesheet" href="../booking.css?v=1" />
-    <script defer src="../booking.js?v=1"></script>
+    <link rel="stylesheet" href="../../assets/language.css?v=1" />
+    <script defer src="../../assets/site-en.js?v=1"></script>
+    <script defer src="../../assets/language.js?v=1"></script>
+    <script defer src="../booking.js?v=2"></script>
   </head>
   <body class="consult-page">
     <header class="site-header consult-header">
-      <a class="brand" href="../../" aria-label="agep.io">
+      <a class="brand" data-site-link href="../../" aria-label="agep.io">
         <span class="brand-mark">AGEP</span>
         <span class="brand-domain">agep.io</span>
       </a>
-      <a class="back-link" href="../#directions">
+      <a class="back-link" data-site-link href="../#directions">
         <svg width="20" height="16" viewBox="0 0 20 16" fill="none" aria-hidden="true">
           <path d="M7 2 1 8l6 6M1 8h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
         К выбору направления
       </a>
+      <div class="site-language" role="group" aria-label="Язык сайта" hidden>
+        <button type="button" lang="ru" title="Русский" aria-label="Русский" aria-pressed="true">RU</button>
+        <button type="button" lang="en" title="English" aria-label="English" aria-pressed="false">EN</button>
+      </div>
     </header>
 
     <main class="tisha">
