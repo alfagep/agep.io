@@ -45,11 +45,16 @@
 .home-header ~ main .hero-strike p { text-wrap: balance; }
 .home-header ~ main .section h2 { text-wrap: pretty; }
 
-@media (min-width: 981px) and (max-width: 1160px) {
+@media (min-width: 981px) and (max-width: 1230px) {
   .site-header.home-header { padding-inline: 22px; gap: 15px; }
   .home-header .nav-links { gap: 14px; }
   .home-header .brand-domain { display: none; }
   .home-header .consult-link { padding-inline: 12px; }
+}
+@media (min-width: 981px) and (max-width: 1070px) {
+  .site-header.home-header { padding-inline: 16px; gap: 12px; }
+  .home-header .nav-links { gap: 11px; font-size: 13px; }
+  .home-header .consult-link { font-size: 13px; padding-inline: 10px; }
 }
 
 @media (max-width: 980px) {
@@ -79,8 +84,8 @@
   .home-header .brand-mark, .consult-header .brand-mark { font-size: 16px; }
   .site-header.consult-header { gap: 10px; }
   .consult-header .back-link { font-size: 12.5px; }
-  .home-header .nav-links { font-size: clamp(11.5px, 3.3vw, 14px); }
-  .home-header .nav-links a:last-child { max-width: 6.1em; }
+  .home-header .nav-links { font-size: clamp(11px, 3.08vw, 13px); }
+  .home-header .nav-links a:last-child { max-width: 6em; }
   .consult-page:lang(en) .consult-person .family-name { white-space: normal; }
 }
 
